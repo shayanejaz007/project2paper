@@ -8,7 +8,6 @@ Every paper produced in this project, as PDF.
 | `02_TISSUE_report_v2_new_prompts.pdf` | A second project2paper run on TISSUE with the rewritten role prompts. | `runs/tissue-report-v2/paper/main.pdf` |
 | `03_split_federated_learning_paper.pdf` | project2paper on github.com/TIANGeng708/Convergence-Analysis-of-Split-Federated-Learning-on-Heterogeneous-Data, with experiments and code tests run on the local GPU. | `runs/sfl-paper/paper/main.pdf` |
 | `04_computeid_sdk_paper.pdf` | The first test run of project2paper, on github.com/trustedaicompute-ops/computeid-sdk. | `runs/computeid/paper/computeid_paper.pdf` |
-| `05_project2paper_overview.pdf` | Overview of project2paper for the professor, including how to run it. | `project2paper_overview.pdf` |
 
 ## Inputs
 
