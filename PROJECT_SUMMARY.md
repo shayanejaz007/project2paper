@@ -20,9 +20,17 @@ the saved results.
 expression at or above their nominal level on the bundled dataset? And does an agent-built pipeline
 reproduce the direct run exactly?
 
+**Second repository, with more testing.** At the instructor's request, project2paper was then run on the
+split federated learning repository the instructor provided
+(https://github.com/TIANGeng708/Convergence-Analysis-of-Split-Federated-Learning-on-Heterogeneous-Data at
+commit `332a88f`). The agents ran 11 experiments on the local GPU and put every test in the paper:
+correctness tests of the code, three seeds, a Dirichlet heterogeneity sweep and a local-epoch test. Also at
+the instructor's request, the workflow now **stops for the author's approval** of the experiment plan
+before anything runs, and of the results before the paper is written from them.
+
 ## Architecture
 
-The tool is project2paper, a workflow engine of about 4,100 lines of Python. A workflow is a YAML file of
+The tool is project2paper, a workflow engine of about 4,300 lines of Python. A workflow is a YAML file of
 **stages**. Each stage contains **tasks**, and each task is done by an **agent** with a role prompt and a
 tool list. The coordinator is deterministic Python code, not a language model. It works like this:
 
@@ -41,6 +49,12 @@ tool list. The coordinator is deterministic Python code, not a language model. I
 6. **Failures are bounded.** Rejected attempts are retried with the rejection reason fed back. A failed
    tutorial is excluded rather than stopping the whole run. A provider usage limit pauses the run so it can
    be resumed.
+7. **The author approves the plan and the results.** A stage can end with an approval checkpoint. In
+   project2paper, the coordinator shows the experiment plan and waits before any experiment runs, then
+   shows the results and findings and waits before any section is written. The author approves, requests
+   changes (the planner or analyst redoes its work with the author's words, and the author is asked
+   again), or stops. Decisions are saved in `approvals/` with the hashes of what was approved and listed in
+   the run report.
 
 The roles the assignment asks for map onto the two workflows as follows:
 
@@ -95,6 +109,15 @@ and stage reports are in `runs/<run>/reports/`.
   - the negative control;
   - the report-number checker.
 - **The report build** (`report/build_report.py`) and the reproduction materials.
+- **After the instructor's feedback (December):**
+  - author approval of the experiment plan and of the results (`engine.py` `_approve`, the `approve`
+    command, `./p2p plan-show` and `results-show`), with three new tests;
+  - no project code may run before the plan is approved: the scout and planner only read the code;
+  - experiment runners write missing shared code into their own folder instead of giving up, never
+    reinstall working packages, and at most 2 experiments share the GPU. In the first split federated
+    learning attempt, 8 of 11 experiments had been blocked by exactly these problems;
+  - setup pins every package to `uv.lock` and downloads Tectonic, so a fresh clone builds PDFs and passes
+    all 52 tests (checked twice on fresh clones of the GitHub repository).
 
 ## Results
 
@@ -103,6 +126,8 @@ and stage reports are in `runs/<run>/reports/`.
 | Run 1, `runs/tissue` | paper2mcp | 16 | $2.25 | **Failed** Paper2Agent's integrity check: a later stage edited the environment stage's requirements file, so the SHA-256 in the ledger no longer matched. |
 | Run 2, `runs/tissue-run2` | paper2mcp, after the fixes | 19 | $2.63 | **Passed** the integrity check. It delivered an MCP server with 5 tools; the independent verifier passed 30/30 tests, and a clean-environment install passed 13/13 acceptance cases. |
 | Report, `runs/tissue-report` | project2paper | 33 | $3.01 | An 11-page report; the peer reviewer's verdict was "weak accept". |
+| Report v2, `runs/tissue-report-v2` | project2paper, rewritten role prompts | 32 | $3.49 | An 11-page report; 62 of 62 numbers trace to evidence, 27 citations resolve; "weak accept". |
+| Split federated learning, `runs/sfl-paper` | project2paper, 11 GPU experiments | 92 | $12.46 | A 15-page paper; 1,035 of 1,035 numbers trace to evidence, 32 citations resolve; "weak reject", mainly because training ran 15 rounds instead of 200. |
 
 **Validation** (see [validation/VALIDATION.md](validation/VALIDATION.md)) compared three computations:
 
@@ -132,6 +157,22 @@ it openly in a footnote. No result changed, because coverage was always computed
 character. `report/build_report.py` repairs it, and project2paper's section check now rejects such
 characters so later runs cannot ship them.
 
+**Split federated learning tests** (paper 03 in `submission/`; 15 rounds, 10 clients, 1 local epoch on
+CIFAR-10 with ResNet18):
+
+| Final test accuracy (%), mean ± std over 3 seeds | FL | SL | SFL-V1 | SFL-V2 |
+|---|---|---|---|---|
+| IID split | 76.18 ± 1.5 | 86.34 ± 0.81 | 77.49 ± 0.54 | 76.51 ± 0.62 |
+| Repository's non-IID split | 19.64 ± 9.18 | 11.15 ± 1.71 | 17.64 ± 6.43 | 12.88 ± 2.67 |
+
+- Correctness tests: 16 of 17 pass. The client and server halves reproduce the full ResNet18 exactly, every
+  training index appears once in every partition, and the same seed gives identical weights. The one
+  failure is float rounding (5.96e-8) when averaging identical models.
+- Dirichlet sweep (one seed): SFL-V1 falls from 72.63% at alpha 1.0 to 27.76% at alpha 0.1, and SFL-V2
+  from 50.03% to 15.09%.
+- Label skew costs far more accuracy than the choice of algorithm. On the skewed split the seed variation is
+  as large as the differences between algorithms, so the four cannot be ranked at this budget.
+
 ## Limitations and unfinished work
 
 - **Narrow scope:** one dataset (the bundled test data), one held-out gene and one prediction method (SpaGE).
@@ -144,20 +185,32 @@ characters so later runs cannot ship them.
   numbers and citations are checked.
 - **API providers:** OpenAI, Gemini, OpenRouter and Anthropic-key runs were tested only against local
   stand-ins. All the course runs used Claude Code.
+- **Split federated learning:**
+  - training ran 15 rounds and 1 local epoch instead of the repository's 200 rounds and 5 epochs, so the
+    accuracies are not converged values;
+  - the accuracies under strong skew (Dirichlet alpha 0.1) are low. Whether the cause is the short
+    budget, the learning rate, batch normalisation under skew or the harness was not investigated;
+  - the Dirichlet sweep and the local-epoch test use one seed;
+  - the numbers were not compared with those published for the repository's paper (Han et al., NeurIPS
+    2024);
+  - the run predates the approval checkpoints, so it has no approval records.
+- **Approval checkpoints:** covered by automated tests with scripted answers; not yet used in a full real
+  run.
 - **Not done:**
-  - running the agents on a second repository with the fixed engine;
   - testing Tangram and gimVI;
-  - a Linux re-run of the fixed engine (the tests were run on Windows only for this project);
-  - the recorded demo, still to be recorded (outline below).
+  - a Linux re-run of the fixed engine (the tests were run on Windows only for this project).
 
-## Demo outline (about 10 minutes)
+## Demo outline (about 12 minutes)
 
-1. **Architecture (2 min):** the YAML stages of `workflows/paper2mcp.yaml`, ownership, the ledger, and the
-   table above showing what is reused and what is mine.
-2. **Live start (2 min):** `.\p2p.ps1 run paper2mcp -p runs/demo --set repo_url=https://github.com/sunericd/TISSUE -v`.
-   Show the stages, the agent per assignment and the checks, then stop it. Resuming is shown in step 3.
-3. **Recorded runs (2 min):** run 1's failed `verify_workflow` versus run 2's pass, and the ownership fix
-   that explains the difference.
-4. **Validation (2 min):** run `compare_runs.py` (it prints `VALIDATION PASSED`) and the negative control,
-   then run `check_report_numbers.py`, including how it caught the 67%/77% error.
-5. **Report and limits (2 min):** the PDF's tables and figures, then the limitations and unfinished work above.
+1. **Problem and example (1 min):** the TISSUE repository, commit, data, question and expected outputs.
+2. **Architecture (2 min):** the stages of `workflows/paper2mcp.yaml`, ownership, the ledger, and what is
+   reused from Paper2Agent versus my own work.
+3. **Live execution (2 min):** `plan`, then start `run paper2mcp` on TISSUE, stop it, and resume it.
+4. **Completed run (1.5 min):** the ledger of run 2, its logs and intermediate files; run 1 fails and run 2
+   passes `verify_workflow`.
+5. **Validation (2 min):** `compare_runs.py` prints `VALIDATION PASSED`; `check_report_numbers.py` and the
+   67%/77% error it caught.
+6. **Final output (1.5 min):** the TISSUE report's sections, table and figure.
+7. **Second repository and approvals (1.5 min):** the split federated learning paper's tests, and the
+   approval prompt.
+8. **Limits (0.5 min):** the limitations and unfinished work above.
