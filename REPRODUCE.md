@@ -54,14 +54,18 @@ reports, its stage markers and every agent's log under `.project2paper/logs/`.
 Paper2Agent's checker re-hashes every file in the ledger. That includes the agents' whole virtual
 environment (about 28,000 files) and their scratch install checks, more than 2 GB per run, so those are
 not in the package. On the packaged copy, the checker therefore stops at the first missing file
-(`Missing artifact: TISSUE-env/.gitignore`). To re-check a run, use the original run folder, where it
-passes:
+(`Missing artifact: TISSUE-env/.gitignore`). The check is re-run on the original run folder:
 
 ```bash
 .venv/Scripts/python presets/paper2mcp/scripts/verify_workflow.py --project-root runs/tissue-run2 --through complete
 ```
 
-The checker's saved output for both runs is in
+It passed there on 17 November 2026. The ledger also hashes Python's compiled caches (`__pycache__/*.pyc`).
+While the folder was cleaned for submission on 5 December, nine of them were deleted. Five were regenerated
+byte-identical by re-running the verifier's tests, but four could not be (compiled output depends on how the
+tests were invoked). Re-running the checker now stops at the first of those
+(`Missing artifact: notebooks/test_downstream/__pycache__/driver.cpython-310.pyc`). No source file, result
+or log was affected. The checker's saved output from the original runs is the evidence, in
 [validation/pipeline_evidence/](validation/pipeline_evidence/):
 
 | Run | Result | Evidence |
