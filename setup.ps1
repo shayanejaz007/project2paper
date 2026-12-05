@@ -30,6 +30,11 @@ Write-Host '==> installing project2paper + Claude Agent SDK + uv + test tools'
 .\.venv\Scripts\python -m pip install -q --upgrade pip
 .\.venv\Scripts\python -m pip install -q -e '.[dev]'
 if ($LASTEXITCODE -ne 0) { throw 'pip install failed' }
+# Pin every package to uv.lock now. Otherwise the first `uv run` (the workflows' builders use it) re-syncs
+# .venv to the lock in the middle of a run or test, replacing packages such as PyYAML while they are in use.
+Write-Host '==> pinning packages to the versions in uv.lock'
+.\.venv\Scripts\uv sync --all-extras --inexact --quiet
+if ($LASTEXITCODE -ne 0) { throw 'uv sync failed' }
 
 if (-not (Test-Path .env)) { Copy-Item .env.example .env; Write-Host '==> created .env (optional: keys can live there instead of project2paper login)' }
 
