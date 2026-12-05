@@ -1,0 +1,4 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\.venv\Scripts\python.exe' 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/project2paper/scripts/p2p.py' cite-check
+[exit 0]
+cite check passed: 60 distinct paper(s) cited out of 60 in the library, all resolved
+

@@ -1,0 +1,272 @@
+[
+ {
+  "name": "tissue-predict-reference",
+  "tool": "tissue_predict_spatial_gene_expression",
+  "arguments": {
+   "spatial_counts_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/Spatial_count.txt",
+   "spatial_locations_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/Locations.txt",
+   "rnaseq_counts_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/scRNA_count.txt",
+   "target_genes": [
+    "plp1"
+   ],
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream"
+  },
+  "required_inputs": [
+   "spatial_counts_path",
+   "spatial_locations_path",
+   "rnaseq_counts_path",
+   "target_genes"
+  ],
+  "expected_subset": {
+   "n_cells": 3405,
+   "predicted_shape": [
+    3405,
+    32
+   ],
+   "target_genes": [
+    "plp1"
+   ]
+  },
+  "min_artifacts": 2,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream",
+  "unique_artifacts": true
+ },
+ {
+  "name": "tissue-predict-repeat",
+  "tool": "tissue_predict_spatial_gene_expression",
+  "arguments": {
+   "spatial_counts_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/Spatial_count.txt",
+   "spatial_locations_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/Locations.txt",
+   "rnaseq_counts_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/scRNA_count.txt",
+   "target_genes": [
+    "plp1"
+   ],
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream"
+  },
+  "required_inputs": [
+   "spatial_counts_path",
+   "spatial_locations_path",
+   "rnaseq_counts_path",
+   "target_genes"
+  ],
+  "expected_subset": {
+   "predicted_shape": [
+    3405,
+    32
+   ]
+  },
+  "min_artifacts": 2,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream",
+  "unique_artifacts": true
+ },
+ {
+  "name": "tissue-predict-missing-gene",
+  "tool": "tissue_predict_spatial_gene_expression",
+  "arguments": {
+   "spatial_counts_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/Spatial_count.txt",
+   "spatial_locations_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/Locations.txt",
+   "rnaseq_counts_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/scRNA_count.txt",
+   "target_genes": [
+    "notagene"
+   ],
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream"
+  },
+  "required_inputs": [
+   "spatial_counts_path",
+   "spatial_locations_path",
+   "rnaseq_counts_path",
+   "target_genes"
+  ],
+  "error_contains": "not in scRNA"
+ },
+ {
+  "name": "tissue-calibrate-reference",
+  "tool": "tissue_calibrate_prediction_intervals",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/predicted_adata.h5ad",
+   "alpha_level": 0.23,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "expected_subset": {
+   "n_cells": 3405,
+   "alpha_level": 0.23
+  },
+  "min_artifacts": 8,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream",
+  "unique_artifacts": true
+ },
+ {
+  "name": "tissue-calibrate-repeat",
+  "tool": "tissue_calibrate_prediction_intervals",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/predicted_adata.h5ad",
+   "alpha_level": 0.23,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "expected_subset": {
+   "n_cells": 3405
+  },
+  "min_artifacts": 8,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/tissue_upstream",
+  "unique_artifacts": true
+ },
+ {
+  "name": "tissue-calibrate-missing-file",
+  "tool": "tissue_calibrate_prediction_intervals",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_upstream/missing.h5ad"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "error_contains": "missing.h5ad"
+ },
+ {
+  "name": "mi-ttest",
+  "tool": "tissue_test_differential_expression_multiple_imputation",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_downstream/input.h5ad",
+   "imp_method": "spage",
+   "condition": "condition",
+   "group1": "A",
+   "group2": "B",
+   "n_imputations": 3,
+   "seed": 0,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/mi"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method",
+   "condition",
+   "group1"
+  ],
+  "expected_subset": {
+   "n_genes": 32,
+   "n_imputations": 3
+  },
+  "min_artifacts": 1,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/mi",
+  "unique_artifacts": true
+ },
+ {
+  "name": "mi-bad-group",
+  "tool": "tissue_test_differential_expression_multiple_imputation",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_downstream/input.h5ad",
+   "imp_method": "spage",
+   "condition": "condition",
+   "group1": "ZZZ",
+   "group2": "B",
+   "n_imputations": 3,
+   "seed": 0,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/mi_err"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method",
+   "condition",
+   "group1"
+  ],
+  "error_contains": "not found"
+ },
+ {
+  "name": "mi-missing-file",
+  "tool": "tissue_test_differential_expression_multiple_imputation",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/nonexistent.h5ad",
+   "imp_method": "spage",
+   "condition": "condition",
+   "group1": "A",
+   "group2": "B",
+   "n_imputations": 3,
+   "seed": 0,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/mi_err"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method",
+   "condition",
+   "group1"
+  ],
+  "error_contains": "nonexistent"
+ },
+ {
+  "name": "fpca-fraction",
+  "tool": "tissue_filter_uncertain_cells_pca",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_downstream/input.h5ad",
+   "imp_method": "spage",
+   "proportion": "0.05",
+   "n_components": 5,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/fpca"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method"
+  ],
+  "expected_subset": {
+   "n_cells": 3405,
+   "n_kept": 3234,
+   "n_components": 5
+  },
+  "min_artifacts": 3,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/fpca",
+  "unique_artifacts": true
+ },
+ {
+  "name": "fpca-bad-column",
+  "tool": "tissue_filter_uncertain_cells_pca",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_downstream/input.h5ad",
+   "imp_method": "spage",
+   "stratification_column": "nocol",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/fpca_err"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method"
+  ],
+  "error_contains": "not in adata.obs"
+ },
+ {
+  "name": "wpca-default",
+  "tool": "tissue_compute_weighted_pca",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_downstream/input.h5ad",
+   "imp_method": "spage",
+   "n_components": 5,
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/wpca"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method"
+  ],
+  "expected_subset": {
+   "n_cells": 3405,
+   "n_components": 5
+  },
+  "min_artifacts": 2,
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/wpca",
+  "unique_artifacts": true
+ },
+ {
+  "name": "wpca-missing-method",
+  "tool": "tissue_compute_weighted_pca",
+  "arguments": {
+   "data_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tests/data/tissue_downstream/input.h5ad",
+   "imp_method": "nomethod",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue/tmp/outputs/acceptance/wpca_err"
+  },
+  "required_inputs": [
+   "data_path",
+   "imp_method"
+  ],
+  "error_contains": "missing"
+ }
+]

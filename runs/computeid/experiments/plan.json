@@ -1,0 +1,51 @@
+{
+  "mode": "run",
+  "claims_under_test": [
+    "is_trusted() performs a live server check on every call and is False after revocation or if either signature flag is invalid",
+    "PassportOffice holds no trust cache: N tracked passports cost N requests per get_active_agents()",
+    "The SDK maps every HTTP error, timeout, network failure and non-JSON body to ComputeIDError and refuses keyed calls without a key before any network traffic",
+    "The 1.x-style local-flag check is unsafe compared with 2.0.0 live verification (case-study ablation)"
+  ],
+  "experiments": [
+    {"id": "mock_revocation_semantics", "kind": "main",
+     "question": "Does is_trusted() track server-side state changes (active, revoked, one signature flag false) on every call?",
+     "procedure": "Install requests (pip install requests; if no network, stop and report blocked). Write tmp/bench_client.py with a stdlib http.server mock of the agent/device/workload verify, revoke endpoints. Drive the real project/computeid.py through the state matrix {sig,pq} x {active,revoked} and a revoke-then-verify sequence. Record expected vs actual for each case and the server-side request count.",
+     "command": "python -I tmp/bench_client.py --exp revocation",
+     "metric": "Number of state cases where is_trusted() equals the expected value (k of n); HTTP requests observed per is_trusted() call.",
+     "max_minutes": 5},
+    {"id": "mock_error_mapping", "kind": "main",
+     "question": "Are all failure modes surfaced as ComputeIDError with the correct status code and body?",
+     "procedure": "Mock server returns 400, 401, 404, 500, 204, a non-JSON 200, a non-JSON 500, a slow response beyond a 1 s timeout, and a closed port. Also call a keyed method with no api_key and count requests reaching the server (expected 0). Check public verify calls work without a key.",
+     "command": "python -I tmp/bench_client.py --exp errors",
+     "metric": "Per case: exception type, status_code, whether the body was parsed; count of cases mapped correctly out of total; requests received for the no-key case.",
+     "max_minutes": 5},
+    {"id": "mock_request_cost_scaling", "kind": "main",
+     "question": "How does PassportOffice.get_active_agents() cost scale with tracked agents, and what is the SDK overhead per call?",
+     "procedure": "Track N in {1,10,50,100,200} passports against a zero-delay mock, then with a fixed 5 ms injected server delay. Record requests received and wall time, 5 repetitions each; report median and min/max. Also measure raw requests.get latency to the same mock as a baseline to isolate SDK overhead.",
+     "command": "python -I tmp/bench_client.py --exp scaling",
+     "metric": "Requests per call (expect N), median wall time per call in ms, per-request time, overhead of ComputeIDClient.verify_agent vs raw requests.get in ms.",
+     "max_minutes": 10},
+    {"id": "ablation_local_flag_vs_live", "kind": "ablation",
+     "question": "How often would a 1.x-style local-attribute is_trusted() give a wrong answer compared with 2.0.0 after server-side revocation or invalid signatures?",
+     "procedure": "Implement in tmp the 1.x-style check as a baseline that reads only the locally cached status from issuance (per CHANGELOG description). Run both against the mock over a scenario set of 20 events (revocations by another client, signature flag failures, no change) and compare to ground truth.",
+     "command": "python -I tmp/bench_client.py --exp ablation",
+     "metric": "Accuracy (correct/total), false-trust count (trusted though revoked or invalid) for local-flag baseline vs live 2.0.0.",
+     "max_minutes": 5},
+    {"id": "static_sdk_inventory", "kind": "main",
+     "question": "What is the surface of the SDK (size, classes, methods, endpoints) and how do the docs compare to it?",
+     "procedure": "Parse project/computeid.py with ast: count lines, classes, public methods, distinct endpoint paths and HTTP verbs. Count tests in project/tests/test_computeid.py with ast. Grep algorithm names (ML-DSA-65, ML-DSA-87, Dilithium3, Kyber768) across README, INTEGRATION.md, CHANGELOG and source, tabulating file counts. Extract whitepaper text only if a PDF tool is available.",
+     "command": "python -I tmp/static_inventory.py project",
+     "metric": "Counts of lines, classes, public methods, endpoints, tests; algorithm-name occurrences per file.",
+     "max_minutes": 3}
+  ],
+  "existing_evidence": [
+    {"id": "integration_tests", "path": "project/tests/test_computeid.py", "what": "15 integration tests (need a live backend and COMPUTEID_TEST_API_KEY); no recorded outputs"},
+    {"id": "changelog", "path": "project/CHANGELOG.md", "what": "Describes the 1.x local simulation to 2.0.0 live rewrite"}
+  ],
+  "not_feasible": [
+    {"what": "Real-backend latency, revocation propagation time (whitepaper 60 s target), trust-score sensitivity to delegator status", "why": "The computeid-backend is closed and no API key or service is available"},
+    {"what": "Validation of cryptographic strength, signature unforgeability, audit-trail immutability, hardware attestation", "why": "All cryptography is server-side and not in the repository; the SDK does not verify signatures"},
+    {"what": "Running the 15 integration tests", "why": "They require the live backend and credentials"},
+    {"what": "Comparison with SPIFFE/SPIRE, DIDs or TPM attestation", "why": "None are installed or integrated here; discuss in related work only"}
+  ]
+}

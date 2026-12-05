@@ -1,0 +1,141 @@
+{
+ "rows": [
+  {
+   "case": "400_json",
+   "exc": "ComputeIDError",
+   "status_code": 400,
+   "body_parsed": true,
+   "msg": "GET /e400 -> 400: bad workload_type",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": 400,
+    "body_parsed": true
+   },
+   "correct": true
+  },
+  {
+   "case": "401_json",
+   "exc": "ComputeIDError",
+   "status_code": 401,
+   "body_parsed": true,
+   "msg": "GET /e401 -> 401: invalid key",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": 401,
+    "body_parsed": true
+   },
+   "correct": true
+  },
+  {
+   "case": "404_json_detail",
+   "exc": "ComputeIDError",
+   "status_code": 404,
+   "body_parsed": true,
+   "msg": "GET /e404 -> 404: not found",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": 404,
+    "body_parsed": true
+   },
+   "correct": true
+  },
+  {
+   "case": "500_json",
+   "exc": "ComputeIDError",
+   "status_code": 500,
+   "body_parsed": true,
+   "msg": "GET /e500 -> 500: boom",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": 500,
+    "body_parsed": true
+   },
+   "correct": true
+  },
+  {
+   "case": "204_empty",
+   "exc": null,
+   "result": "None",
+   "status_code": null,
+   "body_parsed": null,
+   "expected": {
+    "exc": null,
+    "result": "None"
+   },
+   "correct": true
+  },
+  {
+   "case": "200_nonjson",
+   "exc": "ComputeIDError",
+   "status_code": null,
+   "body_parsed": false,
+   "msg": "GET /ok200text returned 200 with a non-JSON body: '<html>hi</html>'",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": null
+   },
+   "correct": true
+  },
+  {
+   "case": "500_nonjson",
+   "exc": "ComputeIDError",
+   "status_code": 500,
+   "body_parsed": false,
+   "msg": "GET /e500text -> 500: Internal Server Error",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": 500,
+    "body_parsed": false
+   },
+   "correct": true
+  },
+  {
+   "case": "timeout_1s",
+   "exc": "ComputeIDError",
+   "status_code": null,
+   "body_parsed": false,
+   "msg": "network error calling GET /slow: HTTPConnectionPool(host='127.0.0.1', port=50913): Read timed out. (read timeout=1)",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": null
+   },
+   "correct": true
+  },
+  {
+   "case": "closed_port",
+   "exc": "ComputeIDError",
+   "status_code": null,
+   "body_parsed": false,
+   "msg": "network error calling GET /x: HTTPConnectionPool(host='127.0.0.1', port=50914): Max retries exceeded with url: /x (Cause",
+   "result": null,
+   "expected": {
+    "exc": "ComputeIDError",
+    "status_code": null
+   },
+   "correct": true
+  }
+ ],
+ "nokey": {
+  "register_agent": "ComputeIDError status=None",
+  "revoke_agent": "ComputeIDError status=None",
+  "log_agent_action": "ComputeIDError status=None",
+  "register_device": "ComputeIDError status=None",
+  "get_trust_score": "ComputeIDError status=None"
+ },
+ "metrics": {
+  "cases_total": 9,
+  "cases_mapped_correctly": 9,
+  "nokey_methods_tested": 5,
+  "nokey_requests_received": 0,
+  "nokey_all_raise_ComputeIDError": true,
+  "public_verify_without_key_ok": true,
+  "public_verify_requests_received": 3
+ }
+}

@@ -1,0 +1,2 @@
+execute[readme_upstream]: Claude Code has stopped accepting requests for now (Claude Code returned an error result: You've hit your 5-hour limit · resets 1am (America/New_York) (exit code: 1)). Wait for the limit to reset or a
+execute[test_downstream]: Claude Code has stopped accepting requests for now (Claude Code returned an error result: You've hit your 5-hour limit · resets 1am (America/New_York) (exit code: 1)). Wait for the limit to reset or a

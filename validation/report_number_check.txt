@@ -1,0 +1,9 @@
+numbers in report body: 98; matched to saved results: 98; unmatched: 0; not result claims: 9
+  not a result claim: '0.33' (TISSUE's documented default alpha_level (tissue/main.py docstring))
+  not a result claim: '256' (name of the hash function)
+  not a result claim: '5.4' (LaTeX column width)
+  not a result claim: '67' (quoted from the stale TISSUE README comment (erratum footnote))
+  not a result claim: '95' (plot colour clipping in tissue_direct_run.py (np.percentile(v, 95)))
+figure figure_direct_run.png: used in report=True, identical to saved analysis output=True
+figure figure_comparison.png: used in report=True, identical to saved analysis output=True
+REPORT CHECK PASSED

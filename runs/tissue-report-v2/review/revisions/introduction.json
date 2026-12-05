@@ -1,0 +1,4 @@
+{"section":"introduction","actions":[
+{"issue":"Section~\ref{sec:related_work} describes how existing work leaves them open","action":"fixed","detail":"Replaced with 'places the study in the literature'."},
+{"issue":"contributions list reads as system contribution; introduction repeats results","action":"fixed","detail":"Renamed list 'This report provides', described the workflow as Paper2Agent-derived and a tool under test, removed result numbers from the fourth paragraph and the first bullet."}
+]}

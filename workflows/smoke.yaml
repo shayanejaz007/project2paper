@@ -1,0 +1,46 @@
+# Two-agent smoke test of a real setup (provider login, scheduler, independence, gates).
+# Costs a few cents.   project2paper run smoke -p runs/smoke
+name: smoke
+description: One agent writes a file; a different agent independently checks it.
+
+vars:
+  model: {default: "", help: "model to use (default: your provider's default model); a small one is enough"}
+
+agent_defaults:
+  model: "${model}"
+  tools: [Read, Write, Bash]
+  max_turns: 8
+  max_budget_usd: 0.5
+
+agents:
+  writer:
+    role: implementer
+    system_prompt: You complete small file-writing tasks exactly as specified.
+  checker:
+    role: verifier
+    system_prompt: You independently check work you did not produce. Never edit the file you are checking.
+
+stages:
+  - id: write
+    tasks:
+      - id: write_numbers
+        agent: writer
+        owns: [out/numbers.json]
+        expects: [out/numbers.json]
+        checks: [{json: out/numbers.json, where: primes, nonempty: true}]
+        prompt: |
+          Write out/numbers.json as {"primes": [...]} containing the first 10 prime numbers.
+
+  - id: check
+    tasks:
+      - id: check_numbers
+        agent: checker
+        independent_from: [write_numbers]
+        pairs_with: write_numbers
+        owns: [out/verdict.json]
+        checks: [{json: out/verdict.json, where: verdict, equals: pass}]
+        prompt: |
+          Verify out/numbers.json contains exactly the first 10 primes in order, by running a short
+          Python check. Write out/verdict.json as {"verdict": "pass"|"fail", "evidence": "..."}.
+    gates:
+      - cmd: "python3 -c \"import json; assert json.load(open('out/numbers.json'))['primes'] == [2,3,5,7,11,13,17,19,23,29]\""

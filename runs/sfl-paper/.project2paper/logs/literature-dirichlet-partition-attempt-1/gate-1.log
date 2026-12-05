@@ -1,0 +1,4 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\.venv\Scripts\python.exe' 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/project2paper/scripts/p2p.py' lit-check --topic dirichlet_partition
+[exit 0]
+dirichlet_partition: 7 selected paper(s) verified
+

@@ -1,0 +1,255 @@
+{
+ "working_title": "Do TISSUE's Calibrated Prediction Intervals Cover at Nominal Level? A Reproduction Study with an Agent-Built Pipeline",
+ "one_sentence": "On TISSUE's bundled data the 77% intervals for held-out plp1 cover 0.860 of cells, and an agent-built MCP pipeline reproduces the direct run exactly for all 3405 cells after a first run failed an integrity check.",
+ "paper_type": "empirical",
+ "problem": "Whether TISSUE's calibrated prediction intervals reach nominal coverage on the bundled data, and whether an LLM-agent pipeline wrapping the method reproduces a direct run faithfully.",
+ "approach": "Compare three computations (direct run, agent tutorial execution, agent MCP tools) per cell with a seed negative control; describe the coordinator, file ownership, hash ledger and verifiers; report the failed first run.",
+ "contributions": [
+  "Independent coverage check of TISSUE's 77% intervals for plp1 on the bundled data (0.860 vs 0.77 nominal; 0.789 over calibration genes)",
+  "Exact per-cell equivalence of direct, agent-executed and agent-built-tool runs, with a negative control showing the comparison can fail",
+  "Description and failure analysis of a multi-agent paper-to-tools workflow (file ownership, SHA-256 ledger, independent verifiers), including the failed run 1 and the fixes",
+  "Identification of the stale 67% label in TISSUE's README (alpha 0.23 gives 77%)"
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "statement": "TISSUE commit under study",
+   "value": "2dd4bd2",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "f2",
+   "statement": "Spatial cells in bundled data",
+   "value": 3405,
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "f3",
+   "statement": "scRNA-seq cells",
+   "value": 1000,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f4",
+   "statement": "Shared genes",
+   "value": 32,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f5",
+   "statement": "Held-out gene plp1 Pearson r",
+   "value": 0.309694,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f6",
+   "statement": "Spearman rho",
+   "value": 0.207297,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f7",
+   "statement": "MAE",
+   "value": 2.39589,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f8",
+   "statement": "plp1 interval coverage at nominal 0.77",
+   "value": 0.859912,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f9",
+   "statement": "Median interval width",
+   "value": 7.262453,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f10",
+   "statement": "Calibration-gene coverage",
+   "value": 0.788688,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f11",
+   "statement": "Negative control (seed 7) coverage",
+   "value": 0.857562,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f12",
+   "statement": "Negative control max interval-bound shift",
+   "value": 1.21,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f13",
+   "statement": "alpha used",
+   "value": 0.23,
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f14",
+   "statement": "Default alpha_level in code",
+   "value": 0.33,
+   "source": "project/tissue/main.py"
+  },
+  {
+   "id": "f15",
+   "statement": "Default CV random_seed",
+   "value": 444,
+   "source": "project/tissue/main.py"
+  },
+  {
+   "id": "f16",
+   "statement": "MCP tools delivered",
+   "value": 6,
+   "source": "sources/manifest.json"
+  },
+  {
+   "id": "f17",
+   "statement": "Run 1 attempts",
+   "value": 16,
+   "source": "sources/results/pipeline_evidence/run1_status.txt"
+  },
+  {
+   "id": "f18",
+   "statement": "Run 1 agent spend USD",
+   "value": 2.2478,
+   "source": "sources/results/pipeline_evidence/run1_status.txt"
+  },
+  {
+   "id": "f19",
+   "statement": "Run 2 attempts",
+   "value": 19,
+   "source": "sources/results/pipeline_evidence/run2_status.txt"
+  },
+  {
+   "id": "f20",
+   "statement": "Run 2 agent spend USD",
+   "value": 2.6293,
+   "source": "sources/results/pipeline_evidence/run2_status.txt"
+  },
+  {
+   "id": "f21",
+   "statement": "Run 1 tokens",
+   "value": 2508414,
+   "source": "sources/results/pipeline_evidence/run1_status.txt"
+  },
+  {
+   "id": "f22",
+   "statement": "Run 2 tokens",
+   "value": 3434066,
+   "source": "sources/results/pipeline_evidence/run2_status.txt"
+  },
+  {
+   "id": "f23",
+   "statement": "Python version of validated environments",
+   "value": "3.10.22",
+   "source": "sources/results/VALIDATION.md"
+  },
+  {
+   "id": "f24",
+   "statement": "Run 1 workflow check success (SHA-256 mismatch on reports/environment-requirements.txt)",
+   "value": false,
+   "source": "sources/results/pipeline_evidence/run1_verify_workflow.json"
+  },
+  {
+   "id": "f25",
+   "statement": "Run 2 workflow check success",
+   "value": true,
+   "source": "sources/results/pipeline_evidence/run2_verify_workflow.json"
+  },
+  {
+   "id": "f26",
+   "statement": "Comparison tolerance",
+   "value": 1e-09,
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "f27",
+   "statement": "Report numbers matched to saved results",
+   "value": 98,
+   "source": "sources/results/report_number_check.txt"
+  },
+  {
+   "id": "f28",
+   "statement": "Lines in tissue/main.py",
+   "value": 1065,
+   "source": "project/tissue/main.py"
+  },
+  {
+   "id": "f29",
+   "statement": "Negative control median width",
+   "value": 7.127216,
+   "source": "sources/results/comparison/comparison.json"
+  }
+ ],
+ "lit_topics": [
+  {
+   "id": "spatial_expression_prediction",
+   "title": "Spatial transcriptomics gene expression prediction and imputation",
+   "why": "Context for SpaGE, Tangram, gimVI and why prediction uncertainty matters",
+   "queries": [
+    "SpaGE spatial gene expression enhancement",
+    "Tangram mapping single-cell spatial transcriptomics",
+    "gimVI imputation spatial transcriptomics",
+    "benchmarking spatial transcriptomics imputation"
+   ]
+  },
+  {
+   "id": "tissue_uncertainty",
+   "title": "Uncertainty quantification for predicted spatial gene expression (TISSUE)",
+   "why": "The method under study and its claims",
+   "queries": [
+    "TISSUE transcriptome-wide spatial uncertainty calibrated",
+    "prediction intervals spatial gene expression prediction"
+   ]
+  },
+  {
+   "id": "conformal_prediction",
+   "title": "Conformal prediction and calibrated intervals",
+   "why": "Coverage guarantees and group-conditional calibration",
+   "queries": [
+    "conformal prediction distribution-free predictive inference",
+    "tutorial on conformal prediction",
+    "group-conditional coverage conformal"
+   ]
+  },
+  {
+   "id": "llm_agents_paper_to_tools",
+   "title": "LLM agents turning papers and repositories into tools (Paper2Agent, MCP)",
+   "why": "The agent pipeline used and its closest relatives",
+   "queries": [
+    "Paper2Agent research papers interactive AI agents",
+    "Model Context Protocol scientific tools",
+    "LLM agents repository to tool conversion"
+   ]
+  },
+  {
+   "id": "reproducibility_agents",
+   "title": "Reproducibility and agents reproducing research code",
+   "why": "Evaluation of reproduction and agent reliability",
+   "queries": [
+    "LLM agents reproduce research code repositories benchmark",
+    "computational reproducibility bioinformatics software",
+    "multi-agent LLM workflow verification"
+   ]
+  }
+ ],
+ "measurable": [
+  "python sources/results/tissue_direct_run.py --tissue-repo project --out DIR (direct run: coverage and metrics)",
+  "python project/test.py (TISSUE smoke test)",
+  "sources/results/compare_runs.py (per-cell equality of A/B/C; needs original run folders)",
+  "Post-hoc analyses of sources/results/direct_run/predictions.npz: coverage by expression bin, width distribution"
+ ],
+ "risks": [
+  "One gene, one dataset, one method",
+  "Identical package versions make exact equality expected",
+  "No published numeric reference",
+  "Single pipeline runs; failure and cost data anecdotal",
+  "Tangram and gimVI unvalidated",
+  "Coverage above nominal is not shown to hold generally"
+ ]
+}

@@ -1,0 +1,125 @@
+{
+  "lines_total": 381,
+  "lines_nonblank": 316,
+  "classes": [
+    "ComputeIDError",
+    "ComputeIDClient",
+    "AgentPassport",
+    "PassportOffice"
+  ],
+  "n_classes": 4,
+  "public_methods_by_class": {
+    "ComputeIDError": 0,
+    "ComputeIDClient": 17,
+    "AgentPassport": 12,
+    "PassportOffice": 5
+  },
+  "n_public_methods": 34,
+  "n_public_methods_ComputeIDClient": 17,
+  "endpoints": [
+    "DELETE /v1/agents/{}/revoke",
+    "DELETE /v1/device-passports/{}/revoke",
+    "DELETE /v1/passport-relationships/{}",
+    "DELETE /v1/workload-passports/{}/revoke",
+    "GET /v1/agents/{}/capabilities/{}",
+    "GET /v1/agents/{}/verify",
+    "GET /v1/companies/{}/trust-summary",
+    "GET /v1/device-passports/{}/verify",
+    "GET /v1/passports/{}/revocation-impact",
+    "GET /v1/trust/{}",
+    "GET /v1/workload-passports/{}/verify",
+    "POST /v1/agents/register",
+    "POST /v1/agents/{}/actions",
+    "POST /v1/device-passports/register",
+    "POST /v1/passport-relationships",
+    "POST /v1/trust-score",
+    "POST /v1/workload-passports/register"
+  ],
+  "n_endpoint_verb_path": 17,
+  "n_distinct_paths": 17,
+  "verbs": {
+    "DELETE": 4,
+    "POST": 6,
+    "GET": 7
+  },
+  "n_tests": 16,
+  "n_test_classes": 1,
+  "whitepaper_chars": 14359,
+  "algorithm_occurrences": {
+    "README.md": {
+      "ML-DSA-65": 0,
+      "ML-DSA-87": 1,
+      "Dilithium3": 0,
+      "Kyber768": 0
+    },
+    "INTEGRATION.md": {
+      "ML-DSA-65": 1,
+      "ML-DSA-87": 1,
+      "Dilithium3": 0,
+      "Kyber768": 0
+    },
+    "CHANGELOG.md": {
+      "ML-DSA-65": 0,
+      "ML-DSA-87": 1,
+      "Dilithium3": 0,
+      "Kyber768": 0
+    },
+    "computeid.py": {
+      "ML-DSA-65": 1,
+      "ML-DSA-87": 2,
+      "Dilithium3": 0,
+      "Kyber768": 0
+    },
+    "ComputeID-Whitepaper.pdf": {
+      "ML-DSA-65": 0,
+      "ML-DSA-87": 0,
+      "Dilithium3": 2,
+      "Kyber768": 2
+    }
+  },
+  "algorithm_other_terms": {
+    "README.md": {
+      "RSA": 0,
+      "post-quantum": 1,
+      "hybrid": 0,
+      "Merkle": 0,
+      "immutable": 1,
+      "hash": 0
+    },
+    "INTEGRATION.md": {
+      "RSA": 3,
+      "post-quantum": 1,
+      "hybrid": 0,
+      "Merkle": 0,
+      "immutable": 0,
+      "hash": 0
+    },
+    "CHANGELOG.md": {
+      "RSA": 0,
+      "post-quantum": 0,
+      "hybrid": 0,
+      "Merkle": 0,
+      "immutable": 0,
+      "hash": 0
+    },
+    "computeid.py": {
+      "RSA": 1,
+      "post-quantum": 0,
+      "hybrid": 0,
+      "Merkle": 0,
+      "immutable": 0,
+      "hash": 0
+    },
+    "ComputeID-Whitepaper.pdf": {
+      "RSA": 4,
+      "post-quantum": 8,
+      "hybrid": 3,
+      "Merkle": 0,
+      "immutable": 9,
+      "hash": 0
+    }
+  },
+  "source_imports": [
+    "requests"
+  ]
+}

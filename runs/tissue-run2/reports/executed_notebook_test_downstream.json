@@ -1,0 +1,16 @@
+{"test_downstream":{
+"source_path":"repo/TISSUE/test.py","source_revision":"2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf","source_url":null,
+"status":"succeeded","execution_mode":"native_script_plus_driver","execution_path":"notebooks/test_downstream/driver.py",
+"commands":[
+{"cmd":"cd repo/TISSUE && ../../TISSUE-env/Scripts/python test.py","exit_status":0,"log":"notebooks/test_downstream/logs/test_py.log","runtime_s":29.4},
+{"cmd":"TISSUE-env/Scripts/python notebooks/test_downstream/driver.py notebooks/test_downstream/data/run1","exit_status":0,"log":"notebooks/test_downstream/logs/driver_run1.log"},
+{"cmd":"same driver, data/run2 (replay)","exit_status":0,"log":"notebooks/test_downstream/logs/driver_run2.log"},
+{"cmd":"TISSUE-env/Scripts/python notebooks/test_downstream/compare.py","exit_status":0}],
+"data_provenance":"repo/TISSUE/tests/data/{Spatial_count,Locations,scRNA_count}.txt; hashes in replay_comparison.json; condition A/B split by row index (demonstration label); seeds np/random 0 set in driver (library has no seed arg)",
+"inputs":["repo/TISSUE/tests/data/Spatial_count.txt","repo/TISSUE/tests/data/Locations.txt","repo/TISSUE/tests/data/scRNA_count.txt"],
+"outputs":{"final_adata":"notebooks/test_downstream/data/run1/adata_final.h5ad","summary":"notebooks/test_downstream/data/run1/summary.json","mi_arrays":"notebooks/test_downstream/data/run1/mi_{tstat,pvalue,varw,varb,poolmean}.npy","detect_keep":"data/run1/detect_keep.npy (2938 kept of 3405)","filtered_keep":"data/run1/filtered_keep.npy (2938)","wpca":"data/run1/obsm_spage_predicted_expression_PC5_.npy, wpca_weights.npy","filtered_pca_pcs":"data/run1/obsm_spage_predicted_expression_PC15_.npy","predictions":"data/run1/{predicted,lo,hi}.npy"},
+"hashes":"notebooks/test_downstream/replay_comparison.json",
+"replay_comparison":{"file":"notebooks/test_downstream/replay_comparison.json","result":"run1 vs run2 identical (max abs diff 0.0) for MI stats, keep indices, predictions/intervals, PCs, WPCA weights"},
+"figures":[],
+"limitations":["test.py itself does not call weighted_PCA; driver added a call weighted_PCA(adata,'spage',n_components=5,return_weights=True) with defaults (succeeded). test.py only asserts no exception; MI uses n_imputations=2 only. filtered_PCA with return_keep_idxs=True returns keep indices; PCs stored in obsm key ..._PC15_ by weighted/filtered functions (PC15_ from filtered_PCA).","No independent expected values exist upstream; replay is self-consistency across two runs"],
+"attempts":1}}

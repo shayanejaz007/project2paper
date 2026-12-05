@@ -1,0 +1,62 @@
+SAMPLE GITHUB REPOSITORIES FOR project2paper
+=============================================
+
+These are the repositories project2paper was run on in this project. The papers it produced are the
+PDFs in this folder (01 to 04). Commands are for Windows PowerShell from the repository root; on macOS
+or Linux use `project2paper` in place of `.\p2p.ps1`.
+
+The run stops twice and asks you in the terminal: once to approve the experiment plan (before anything
+runs) and once to approve the results (before the paper is written). Add `--set approve=auto` to skip.
+
+
+1. TISSUE (the course example)
+------------------------------
+Repository : https://github.com/sunericd/TISSUE
+Commit     : 2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf
+Paper      : Sun, Ma, Navarro Negredo, Brunet, Zou. TISSUE: uncertainty-calibrated prediction of
+             single-cell spatial transcriptomics improves downstream analyses. Nature Methods (2024).
+             https://doi.org/10.1038/s41592-024-02184-y   (open preprint: https://doi.org/10.1101/2023.04.25.538326)
+Data       : a small osmFISH / scRNA-seq test set shipped inside the repository (tests/data)
+Question   : do TISSUE's calibrated prediction intervals reach their nominal coverage on the test data?
+Outputs    : 01_TISSUE_course_report.pdf (validated against a direct run, see validation/VALIDATION.md)
+             02_TISSUE_report_v2_new_prompts.pdf
+How it was run (see REPRODUCE.md for every step):
+    .\p2p.ps1 run paper2mcp -p runs/tissue-run2 --set repo_url=https://github.com/sunericd/TISSUE
+    powershell -ExecutionPolicy Bypass -File runs\start-tissue-report.ps1
+Run it straight from the URL with project2paper:
+    .\p2p.ps1 run -p runs/my-tissue --set project=https://github.com/sunericd/TISSUE `
+        --set experiments=run --set "authors=Your Name" --max-usd 25
+
+
+2. Split federated learning (repository provided by the course instructor)
+-------------------------------------------------------------------------
+Repository : https://github.com/TIANGeng708/Convergence-Analysis-of-Split-Federated-Learning-on-Heterogeneous-Data
+Commit     : 332a88f2fef7e32529fbe285438228b6e9eecf38   (a copy is in inputs/split_federated_learning_repo/)
+Paper      : Han, Huang, Geng, Tang, Liu. Convergence Analysis of Split Federated Learning on
+             Heterogeneous Data. NeurIPS 2024.
+Data       : CIFAR-10, downloaded automatically by torchvision (about 170 MB)
+Hardware   : an NVIDIA GPU is strongly recommended (the runs here used an RTX 3080, about 5 to 6 hours)
+Question   : how do FL, SL, SFL-V1 and SFL-V2 compare under IID and non-IID data, over several seeds?
+Output     : 03_split_federated_learning_paper.pdf (11 experiments: correctness tests, 3 seeds,
+             Dirichlet sweep, local-epoch test)
+How it was run:
+    powershell -ExecutionPolicy Bypass -File runs\start-sfl-paper.ps1
+Or directly:
+    .\p2p.ps1 run -p runs/my-sfl `
+        --set project=https://github.com/TIANGeng708/Convergence-Analysis-of-Split-Federated-Learning-on-Heterogeneous-Data `
+        --set experiments=run --set max_experiments=12 --set experiment_minutes=30 `
+        --set "notes=$(Get-Content runs\sfl-paper-notes.txt -Raw)" --set "authors=Your Name" --max-usd 40
+
+
+3. ComputeID SDK (first test run of project2paper)
+--------------------------------------------------
+Repository : https://github.com/trustedaicompute-ops/computeid-sdk
+Output     : 04_computeid_sdk_paper.pdf
+Command    :
+    .\p2p.ps1 run -p runs/my-computeid --set project=https://github.com/trustedaicompute-ops/computeid-sdk `
+        --set "authors=Your Name" --max-usd 15
+
+
+Try it first without any repository (no web search, a few dollars):
+    .\p2p.ps1 run -p runs/sample --set project=examples/sample-project `
+        --set bib=examples/sample-project/refs.bib --set lit_search=off --max-usd 5

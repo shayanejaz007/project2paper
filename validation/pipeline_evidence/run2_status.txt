@@ -1,0 +1,20 @@
+19 attempts, 16 assignments, total agent spend $2.6293, 3,434,066 tokens
+
+  succeeded  prepare_workspace                    agent=shell                    attempts=1
+  succeeded  route_detection                      agent=coordinator              attempts=1
+  succeeded  environment                          agent=environment_manager      attempts=1
+  succeeded  scan                                 agent=tutorial_scanner         attempts=1
+  succeeded  review_selection                     agent=coordinator              attempts=1
+  succeeded  execute[readme_upstream]             agent=tutorial_executor        attempts=2
+  succeeded  execute[test_downstream]             agent=tutorial_executor        attempts=2
+  succeeded  merge_execution                      agent=shell                    attempts=2
+  succeeded  implement[tissue_upstream]           agent=tool_implementer         attempts=1
+  succeeded  implement[tissue_downstream]         agent=tool_implementer         attempts=1
+  succeeded  verify[tissue_upstream]              agent=test_verifier            attempts=1
+  succeeded  verify[tissue_downstream]            agent=test_verifier            attempts=1
+  succeeded  integrate                            agent=coordinator              attempts=1
+  succeeded  runtime                              agent=coordinator              attempts=1
+  succeeded  package                              agent=coordinator              attempts=1
+  succeeded  accept_delivery                      agent=delivery_verifier        attempts=1
+
+completion evidence recorded at 2026-11-17T06:47:21.875Z

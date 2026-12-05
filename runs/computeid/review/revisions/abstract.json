@@ -1,0 +1,1 @@
+{"section":"abstract","actions":[{"issue":"recommendation of batching/caching not supported by evidence","action":"fixed","detail":"Replaced with a statement of what was shown: no staleness window against the mock and linear listing cost."}]}

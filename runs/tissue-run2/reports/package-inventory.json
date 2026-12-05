@@ -1,0 +1,12 @@
+{
+ "archive": "dist/TISSUE-mcp.zip",
+ "sha256": "74348290a0a636bbdb6f8eb2622f3bf67bc83997c72b161a890633a8cb238227",
+ "files": {
+  "TISSUE-mcp/LICENSE_TISSUE": "9fdd0b78a8e56875ba0a76ba9bd252fef66dd70360059f11b9c999adc36c80e0",
+  "TISSUE-mcp/TISSUE_mcp.py": "39d3757e182b21462c5c79a45c6f787d3f98a6941c1f4c22b29a5bc2f8461f17",
+  "TISSUE-mcp/USAGE.md": "8c66f28809ed16793893377a1d005465dd366206e5590c23248261c88f27a864",
+  "TISSUE-mcp/requirements.txt": "8cf537013708ac915453f0fcf7b932d68d9b17bb08ee3b3adb2986b2b253b37b",
+  "TISSUE-mcp/tools/tissue_downstream.py": "86a00c56262701c41df9330192b937d888b16a80d6428c53229abc31670dffc5",
+  "TISSUE-mcp/tools/tissue_upstream.py": "dc6136b63d2e8974e865e168b3ee49a9e15e39f4f6c56258f060451272e7e602"
+ }
+}

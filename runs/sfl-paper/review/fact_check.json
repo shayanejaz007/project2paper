@@ -1,0 +1,45 @@
+{
+ "pass": true,
+ "checked": {
+  "numbers": 110,
+  "citations": 34,
+  "claims": 45
+ },
+ "issues": [
+  {
+   "section": "introduction",
+   "severity": "minor",
+   "problem": "\"empirical studies examine the impact of data distribution on SFL \\citep{dachille2024impact}\"",
+   "evidence": "literature/library.json, dachille2024impact: it analyses the effect of cut layer selection on SFL-V1 and SFL-V2 performance, not the impact of data distribution.",
+   "fix": "Write \"an empirical study examines the effect of the cut layer on the two SFL variants \\citep{dachille2024impact}\", as related work already does."
+  },
+  {
+   "section": "introduction",
+   "severity": "minor",
+   "problem": "\"FL is known to suffer from client drift and slower, less accurate convergence \\citep{zhao2018federated,li2022federated}\"",
+   "evidence": "Abstracts: zhao2018federated attributes accuracy loss to weight divergence (EMD); li2022federated reports accuracy challenges. Neither mentions client drift; karimireddy2020scaffold (in library) proves client drift.",
+   "fix": "Attribute weight divergence to zhao2018federated, or add \\citep{karimireddy2020scaffold} for client drift."
+  },
+  {
+   "section": "experiments (Figure heat caption)",
+   "severity": "minor",
+   "problem": "\"Dirichlet 0.1, 0.5 and 1.0 (second row, left) and IID (second row, centre)\" is ambiguous: row one holds repository, Dirichlet 0.1 and 0.5; row two holds Dirichlet 1.0 and IID.",
+   "evidence": "paper/sections/experiments.tex, figure fig:heat layout (3 images then 2).",
+   "fix": "Write: \"Top row: repository split, Dirichlet 0.1, Dirichlet 0.5. Bottom row: Dirichlet 1.0, IID.\""
+  },
+  {
+   "section": "abstract / conclusion",
+   "severity": "minor",
+   "problem": "\"Accuracy also falls steadily as Dirichlet label skew grows.\" Abstract does not say this concerns only SFL-V1 and SFL-V2 at one seed.",
+   "evidence": "experiments/evidence.json e70-e84: SFL-V1 and SFL-V2 only, seed 1234, one partition draw per alpha.",
+   "fix": "Abstract: \"Accuracy of the two split federated variants also falls steadily as Dirichlet label skew grows (one seed).\""
+  },
+  {
+   "section": "experiments (Q1)",
+   "severity": "minor",
+   "problem": "Determinism result is stated without its condition.",
+   "evidence": "experiments/runs/correctness_tests/result.json notes: determinism holds with deterministic cuDNN flags on; not tested without them.",
+   "fix": "Add \"with deterministic cuDNN settings\" to the determinism sentence."
+  }
+ ]
+}

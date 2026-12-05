@@ -1,0 +1,5 @@
+{"section": "abstract", "actions": [
+{"issue": "single runs on skewed data say little about which method is better", "action": "fixed", "detail": "Removed the untested practical inference and the 'label skew matters more' sentence; the abstract now ends on the measured Dirichlet result. The measured statement that seed-to-seed standard deviations are as large as the gaps between algorithms on the non-IID split is kept. I did not state that ranks changed across seeds, since I could not verify that in the paper text."},
+{"issue": "Accuracy falls steadily as Dirichlet skew grows without single-seed / SFL-only", "action": "fixed", "detail": "Now reads 'For the two split federated variants, in a single-seed sweep, accuracy also falls steadily as Dirichlet label skew grows.'"},
+{"issue": "does not state server-side model contains only the classifier head", "action": "fixed", "detail": "Added that the ResNet18 is cut directly before its classification head, so the server-side model holds only the classifier."}
+]}

@@ -1,0 +1,18 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Spatial transcriptomics measures only a limited panel of genes in each cell, so unmeasured genes must be imputed from single-cell RNA sequencing data, and a point prediction alone does not say how far to trust it. Methods such as SpaGE \citep{abdelaal2020spage}, Tangram \citep{biancalani2021deep} and gimVI \citep{lopez2019joint} predict the expression of genes that were not measured in space. A biologist who uses these predictions downstream, for example to examine a marker gene across tissue, needs to know where the predictions are reliable. An uncertainty estimate that fails to cover the true value as often as it claims would mislead exactly this use.
+
+TISSUE \citep{sun2024tissue} addresses this by attaching calibrated prediction intervals to imputed spatial expression, so that each predicted value comes with a range intended to contain the measured value at a stated rate. Calibration-set interval methods of this kind belong to the family of conformal prediction \citep{angelopoulos2021gentle}. A second trust problem arises when such a method is reused through generated tooling. Recent work such as Paper2Agent \citep{miao2025paper2agent} turns a paper and its repository into agent-callable tools, but a reader then has to trust the wrapper as well as the method. Whether the intervals reach their nominal level on the data bundled with the TISSUE repository, and whether agent-built tooling returns the same numbers as a direct run, are questions a user can check directly. Section~\ref{sec:related_work} places the study in the literature.
+
+This report is a reproduction study, not a new method. We ask two questions. First, do TISSUE's 77\% calibrated prediction intervals cover the measured expression of held-out plp1 at or above the nominal level of 0.77, on the bundled test data with SpaGE predictions? Second, does a pipeline built by agents reproduce the direct run exactly? To answer them we compare three computations of the same analysis: a direct run (A), an agent tutorial execution (B) and agent-built MCP tools (C). We add a negative control that changes the cross-validation seed, to show that the comparison can detect a difference. The agent-built tools come from the paper2mcp workflow, a multi-agent workflow adapted from Paper2Agent, whose design is described in Section~\ref{sec:method}.
+
+The workflow did not succeed at the first attempt: its first run failed the workflow integrity check, and the second run, after enforced file ownership and a fixed environment step, passed. Section~\ref{sec:experiments} gives the results.
+
+This report provides the following.
+\begin{itemize}
+\item A reproduction of TISSUE's interval coverage on its bundled test data (plp1 held out, SpaGE, 77\% intervals).
+\item An exact-agreement check of the three computations on all 3405 cells, with a negative control (a different CV seed) that the comparison detects.
+\item An account of the Paper2Agent-derived multi-agent workflow, used here as a tool under test to wrap TISSUE as tested MCP tools, covering its stages, file ownership, hash ledger and independent verifiers, with an account of its first failed run and the fixes that followed.
+\end{itemize}
+Section~\ref{sec:method} describes the configuration, comparison and workflow, Section~\ref{sec:experiments} reports the results, and Sections~\ref{sec:discussion} and~\ref{sec:conclusion} interpret and summarise them.

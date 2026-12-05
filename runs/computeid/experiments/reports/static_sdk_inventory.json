@@ -1,0 +1,32 @@
+{
+ "summary": "SDK is 4 classes, 34 public methods, 17 endpoints, 16 tests, one dependency (requests). Algorithm naming is inconsistent: the source says ML-DSA-65 for agents and ML-DSA-87 for devices; the whitepaper names Dilithium3 and Kyber768 and never ML-DSA-65/87. No Merkle or hash code in the source; the client only calls HTTP. Source contains no signing code; algorithm names appear only in comments and docstrings. Whitepaper mentions 'immutable' 9 times; source 0. Counts of ML-DSA-87 in README/CHANGELOG etc. are string-match counts.",
+ "metrics": {
+  "lines_total": 381,
+  "lines_nonblank": 316,
+  "classes": 4,
+  "public_methods_total": 34,
+  "public_methods_ComputeIDClient": 17,
+  "public_methods_AgentPassport": 12,
+  "public_methods_PassportOffice": 5,
+  "endpoints_distinct": 17,
+  "verbs_GET": 7,
+  "verbs_POST": 6,
+  "verbs_DELETE": 4,
+  "tests": 16,
+  "whitepaper_chars": 14359,
+  "ML-DSA-65_README": 0,
+  "ML-DSA-65_INTEGRATION": 1,
+  "ML-DSA-65_CHANGELOG": 0,
+  "ML-DSA-65_source": 1,
+  "ML-DSA-65_whitepaper": 0,
+  "ML-DSA-87_README": 1,
+  "ML-DSA-87_INTEGRATION": 1,
+  "ML-DSA-87_CHANGELOG": 1,
+  "ML-DSA-87_source": 2,
+  "ML-DSA-87_whitepaper": 0,
+  "Dilithium3_whitepaper": 2,
+  "Kyber768_whitepaper": 2,
+  "Dilithium3_other_files": 0,
+  "Kyber768_other_files": 0
+ }
+}

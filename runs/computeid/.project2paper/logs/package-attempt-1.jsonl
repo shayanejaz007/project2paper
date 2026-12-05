@@ -1,0 +1,5 @@
+$ ./p2p numbers --strict && ./p2p cite-check && ./p2p report
+[exit 0]
+numbers check passed: every decimal, percentage and large count traces to evidence (99 recorded values)
+cite check passed: 47 distinct paper(s) cited out of 60 in the library, all resolved
+report: reports/paper-report.md; package: dist/computeid-sdk-paper.zip (sha256 67b93442d3e9)

@@ -1,0 +1,32 @@
+{"case": "AgentPassport.is_trusted sig=True,pq=True,active", "expected": true, "actual": true, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=True,pq=True,active", "expected": true, "actual": true, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=True,pq=True,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=True,pq=True,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=True,pq=False,active", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=True,pq=False,active", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=True,pq=False,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=True,pq=False,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=False,pq=True,active", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=False,pq=True,active", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=False,pq=True,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=False,pq=True,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=False,pq=False,active", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=False,pq=False,active", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "AgentPassport.is_trusted sig=False,pq=False,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "PassportOffice.is_trusted sig=False,pq=False,revoked", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: verify active", "expected": true, "actual": true, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: out-of-band revoke, same object, is_trusted", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: local .status property after is_trusted", "expected": "revoked", "actual": "revoked", "ok": true, "requests": 0, "expected_requests": 1}
+{"case": "seq: server restored active, is_trusted", "expected": true, "actual": true, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: pq flag flipped false, is_trusted", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: before SDK revoke", "expected": true, "actual": true, "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: SDK revoke() call", "expected": "revoked", "actual": "revoked", "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "seq: after SDK revoke, is_trusted", "expected": false, "actual": false, "ok": true, "requests": 1, "expected_requests": 1}
+10 repeated is_trusted calls -> requests: 10
+{"case": "device verify status before revoke", "expected": "active", "actual": "active", "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "device revoke", "expected": "revoked", "actual": "revoked", "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "device verify status after revoke", "expected": "revoked", "actual": "revoked", "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "workload verify status before revoke", "expected": "active", "actual": "active", "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "workload revoke", "expected": "revoked", "actual": "revoked", "ok": true, "requests": 1, "expected_requests": 1}
+{"case": "workload verify status after revoke", "expected": "revoked", "actual": "revoked", "ok": true, "requests": 1, "expected_requests": 1}
+SUMMARY {"cases_ok": 30, "cases_total": 30, "is_trusted_cases_ok": 21, "is_trusted_cases_total": 21, "requests_per_is_trusted": [0, 1], "repeated10_requests": 10, "all_requests_match": false}

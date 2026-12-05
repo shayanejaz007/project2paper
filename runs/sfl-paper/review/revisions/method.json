@@ -1,0 +1,10 @@
+{
+ "section": "method",
+ "actions": [
+  {
+   "issue": "cut layer before head; 'decisive difference'",
+   "action": "fixed",
+   "detail": "Removed 'decisive difference'; stated the server side is one linear layer (~5k parameters), the V1/V2 gap can only come from the head and its interaction with the trunk, and that conclusions refer to this cut. Abstract/introduction/discussion edits belong to other sections."
+  }
+ ]
+}

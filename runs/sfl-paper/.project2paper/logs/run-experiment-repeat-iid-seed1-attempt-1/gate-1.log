@@ -1,0 +1,4 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\.venv\Scripts\python.exe' 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/project2paper/scripts/p2p.py' run-check repeat_iid_seed1
+[exit 1]
+
+missing file: experiments/runs/repeat_iid_seed1/result.json

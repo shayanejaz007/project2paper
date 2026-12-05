@@ -1,0 +1,132 @@
+{
+  "sections": [
+    {
+      "id": "abstract",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "'Identity systems for AI compute should verify live, and bound that cost with batching or short-lived caching' is a recommendation the evidence does not reach: batching and caching were not tested and short-lived caching reintroduces the staleness the paper argues against.",
+          "evidence": "",
+          "suggested_fix": "Replace with a statement of what was shown: the SDK's live check costs one request per check and has no staleness window against the mock, and its listing cost is linear in N."
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The contribution list repeats the numbers already given in the preceding paragraph (30/30, 8 vs 20, 12, 17 endpoints, 34 methods). The first contribution, a 'unified passport model with a contextual Trust Score, trust graph and revocation-impact query', credits features that were not evaluated and whose formula is not in the repository.",
+          "evidence": "",
+          "suggested_fix": "Cut the numerals from the contribution bullets, and describe the Trust Score and trust graph as interfaces the SDK exposes, not as contributions of this paper. Cut the repeated counts in the Method and Experiments sections."
+        }
+      ]
+    },
+    {
+      "id": "related_work",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"SPIFFE/SPIRE replaces static secrets with short-lived attested workload identities\" has no citation. The X.509 citation in the same sentence does not support it.",
+          "evidence": "literature/library.json: cooper2008internet is RFC 5280, which covers certificate and CRL profiles. pappu2025spiffe or falcao2022supporting are the closest SPIFFE entries.",
+          "suggested_fix": "Add a citation to pappu2025spiffe or falcao2022supporting to that clause, or cut the clause."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The section is long (six paragraphs, dozens of citations) for an 8-page paper and includes areas only loosely related to the evaluated artefact (post-quantum TLS performance, GPU Dilithium, confidential-GPU overhead benchmarks). Several sentences end with a statement about ComputeID that the paper does not test ('the design rationale these papers support').",
+          "evidence": "",
+          "suggested_fix": "Condense the post-quantum and tamper-evident-logging paragraphs to the works that bear on the claims. Remove the phrase on design rationale and keep only what the evidence supports."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The Trust Score, trust graph, algorithm lists and design history take up much of the section though none are evaluated. The statement that the SDK is 'a thin client' while the paper's title and framing concern the system's identity and audit guarantees blurs the object of study.",
+          "evidence": "",
+          "suggested_fix": "Shorten the Trust Score and cryptography subsections, and say once at the start of the paper that the object of study is the client SDK, with the backend described only from its documentation."
+        }
+      ]
+    },
+    {
+      "id": "experiments",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"A planned figure was not produced; the scaling data fit in Table 1.\" This talks about how the paper was produced.",
+          "evidence": "experiments/evidence.json lists figures as not produced; the paper should not mention the plan.",
+          "suggested_fix": "Delete the sentence."
+        },
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "The scope limits (mock server only, loopback, baseline re-implemented) are restated in Setup, the baseline paragraph, \"What the results establish\", and the Discussion limitations. The rules ask for each limitation once, in the Limitations part.",
+          "evidence": "paper/sections/experiments.tex Setup and last subsection; paper/sections/discussion.tex Limitations.",
+          "suggested_fix": "Shorten the repeats in experiments.tex and keep the full statement in the Limitations subsection."
+        },
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The 30/30 and 20/20 results are correct-by-construction checks against a mock server written by the authors, which returns the flags the scenarios require. They test whether the SDK's boolean logic matches the authors' own specification, not whether any deployed system behaves correctly. The abstract and conclusion nonetheless lead with these numbers as findings.",
+          "evidence": "",
+          "suggested_fix": "Label these results as unit-level conformance tests of the client rule. Place the loopback-mock caveat next to the first headline number in the abstract and conclusion, not only as a closing clause."
+        },
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The baseline is a re-implementation of the 1.x check written from a changelog, and the 1.x code was a local in-memory simulation that never talked to a server. Comparing to it is a comparison with a straw man: 1.x had no server in whose state 'revoked elsewhere' could occur. No comparison is made with realistic alternatives (cached status with a TTL, batch endpoint, signed short-lived credentials, OCSP-style stapling), although the discussion proposes them as remedies.",
+          "evidence": "",
+          "suggested_fix": "Say explicitly that the baseline represents a class of local-flag checks and not a competing system. Frame the cost comparison as one request per check against zero requests, and move the batching/TTL remedies to future work without implying they were assessed. Pose the missing comparison under questions for the authors."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The scaling section (Table 1) shows that N sequential requests take N times the per-request time. That is expected from the implementation and is not an empirical finding. The 5 repetitions are too few for the quoted two-decimal precision, and no spread is reported. The overhead of 0.016 ms and -0.015 ms is presented at three decimals.",
+          "evidence": "",
+          "suggested_fix": "Report the range or standard deviation, round to the precision the measurements support, and shorten the subsection to a sentence plus the table. The Table 1 numbers might be better as a compact statement."
+        }
+      ]
+    },
+    {
+      "id": "discussion",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "Limitations are stated well, but scope caveats are repeated across the introduction, experiments setup, 'What the results establish', the discussion and the abstract. The scope limitation appears about five times.",
+          "evidence": "",
+          "suggested_fix": "Keep the full statement in the Limitations subsection and shorten the others to a clause or remove them. Delete the 'What the results establish' subsection, which repeats the earlier results."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"revoked passports are never trusted on stale local state\" is stronger than the evidence: 20 mock scenarios and 30 semantic cases, client logic only.",
+          "evidence": "experiments/evidence.json e1, e22; the runs use a loopback mock server.",
+          "suggested_fix": "Write: \"in the tested scenarios the live check never trusted a revoked passport on stale local state\"."
+        }
+      ]
+    }
+  ],
+  "general": [
+    {
+      "from": "peer_review",
+      "severity": "major",
+      "problem": "The contribution is thin relative to the framing. The title, abstract and introduction promise passports with permission certificates and an immutable audit trail, but the evaluated artefact is a 381-line HTTP client. The headline results (live verification beats a stale local flag) are close to tautological: the paper itself says the 8/20 vs 20/20 result 'follows by construction' and depends on a scenario mix in which 60% of events changed server state.",
+      "evidence": "",
+      "suggested_fix": "Reframe the contribution as a design principle plus a client-semantics characterisation, and remove 'removes stale trust' as a headline result. State in the abstract that the ablation illustrates the mechanism, not a rate. Drop the 20/20 vs 8/20 comparison from the conclusion, or present it as an illustration."
+    }
+  ]
+}

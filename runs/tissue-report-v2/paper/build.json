@@ -1,0 +1,4 @@
+{
+  "status": "no-latex",
+  "detail": "LaTeX is not installed; paper/main.tex was written and passed the lint checks"
+}

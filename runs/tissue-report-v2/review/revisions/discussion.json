@@ -1,0 +1,3 @@
+{"section":"discussion","actions":[
+{"issue":"found a file changed outside its owner","action":"fixed","detail":"Now says the check found an artefact whose hash no longer matched; states once that the later-stage edit is the author's account and the stage is not named in the evidence. Run 2 described without implying cause. Abstract is another section's."},
+{"issue":"Repeated disclaimers / speculative explanations","action":"fixed","detail":"Removed the identical-versions disclaimer from Q2 and the attribution caveat from Q3 (left in Limitations); cut the two explanations to one sentence labelled a hypothesis. Experiments-section edits belong to that section."}]}

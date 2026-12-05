@@ -1,0 +1,23 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue/TISSUE-env/Scripts/python' -m pytest -q tests/code/tissue_downstream
+[exit 0]
+..............................                                           [100%]
+============================== warnings summary ===============================
+TISSUE-env\Lib\site-packages\docrep\decorators.py:43
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue\TISSUE-env\Lib\site-packages\docrep\decorators.py:43: SyntaxWarning: 'n_jobs' is not a valid key!
+    doc = func(self, args[0].__doc__, *args[1:], **kwargs)
+
+TISSUE-env\Lib\site-packages\docrep\decorators.py:43
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue\TISSUE-env\Lib\site-packages\docrep\decorators.py:43: SyntaxWarning: 'show_progress_bar' is not a valid key!
+    doc = func(self, args[0].__doc__, *args[1:], **kwargs)
+
+tests/code/tissue_downstream/test_tissue_compute_weighted_pca.py::test_schema_and_format
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue\tests\code\tissue_downstream\test_tissue_compute_weighted_pca.py:69: FastMCPDeprecationWarning: Accessing `Tool.inputSchema` is deprecated; MCP SDK v2 renamed this field to `input_schema`. Update your code to read `.input_schema` instead.
+    for k, v in x.inputSchema["properties"].items():
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 3 warnings in 18.66s
+
+C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue\TISSUE-env\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

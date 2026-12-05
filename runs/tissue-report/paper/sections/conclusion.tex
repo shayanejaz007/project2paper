@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This report reproduced the calibrated prediction intervals of TISSUE \citep{sun2024tissue} on its bundled test data and checked whether an agent-built pipeline gives the same results as a direct run. The 67\% intervals for held-out plp1 covered 0.859912 of cells against a nominal 0.77, and the calibration genes averaged 0.788688. The direct run, the agent's tutorial execution and the agent-built MCP tools were identical per cell (maximum absolute difference 0.0), and a changed CV seed was detected. The pipeline passed its integrity check only in its second run, after enforced file ownership and a fixed environment step.
+
+On this dataset, then, TISSUE's intervals meet their nominal level, and the agent-built tools reproduce the analysis exactly. The most important next step is to hold out each of the 32 shared genes in turn, so that coverage can be reported with its spread across genes.

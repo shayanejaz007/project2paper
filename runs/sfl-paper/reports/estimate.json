@@ -1,0 +1,31 @@
+{
+  "assignments": 29,
+  "minutes": [
+    11.080000000000004,
+    81.4
+  ],
+  "tokens_in": [
+    6660000,
+    24975000
+  ],
+  "tokens_out": [
+    198000,
+    742500
+  ],
+  "cost": [
+    4.544099999999999,
+    17.040374999999997
+  ],
+  "prices": {
+    "claude-code:claude-sonnet-5-5": "$2.00 in / $10.00 out per million tokens (list price of anthropic/claude-sonnet-5.5)"
+  },
+  "unpriced": [],
+  "profiled": true,
+  "note": "Small projects on a fast model sit near the low end; large projects, online literature search, long experiments and slower, larger models sit toward the high end.",
+  "history": {
+    "runs": 1,
+    "minutes": 10.6,
+    "cost": 3.4914
+  },
+  "subscription": true
+}

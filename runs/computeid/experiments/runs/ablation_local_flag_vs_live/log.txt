@@ -1,0 +1,21 @@
+{"i": 0, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 1, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 2, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 3, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 4, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 5, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 6, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 7, "event": "no_change", "ground_truth": true, "baseline": true, "live": true}
+{"i": 8, "event": "revoked_by_other", "ground_truth": false, "baseline": true, "live": false}
+{"i": 9, "event": "revoked_by_other", "ground_truth": false, "baseline": true, "live": false}
+{"i": 10, "event": "revoked_by_other", "ground_truth": false, "baseline": true, "live": false}
+{"i": 11, "event": "revoked_by_other", "ground_truth": false, "baseline": true, "live": false}
+{"i": 12, "event": "revoked_by_other", "ground_truth": false, "baseline": true, "live": false}
+{"i": 13, "event": "revoked_by_other", "ground_truth": false, "baseline": true, "live": false}
+{"i": 14, "event": "rsa_flag_fail", "ground_truth": false, "baseline": true, "live": false}
+{"i": 15, "event": "rsa_flag_fail", "ground_truth": false, "baseline": true, "live": false}
+{"i": 16, "event": "rsa_flag_fail", "ground_truth": false, "baseline": true, "live": false}
+{"i": 17, "event": "pq_flag_fail", "ground_truth": false, "baseline": true, "live": false}
+{"i": 18, "event": "pq_flag_fail", "ground_truth": false, "baseline": true, "live": false}
+{"i": 19, "event": "pq_flag_fail", "ground_truth": false, "baseline": true, "live": false}
+SUMMARY {"n": 20, "server_requests_for_live_checks": 20, "baseline_correct": 8, "baseline_accuracy": 0.4, "baseline_false_trust": 12, "baseline_false_deny": 0, "live_correct": 20, "live_accuracy": 1.0, "live_false_trust": 0, "live_false_deny": 0, "ground_truth_untrusted": 12}

@@ -1,0 +1,143 @@
+{
+  "gene": "plp1",
+  "n_cells": 3405,
+  "tolerance": 1e-09,
+  "direct_run": {
+    "seed": 0,
+    "tissue_commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf",
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "1.22.4",
+    "scanpy": "1.9.8",
+    "squidpy": "1.2.3",
+    "parameters": {
+      "method": "spage",
+      "n_folds": 10,
+      "n_pv": 10,
+      "graph": "fixed_radius/15",
+      "grouping": "kmeans_gene_cell k=4 k2=2",
+      "alpha_level": 0.23
+    }
+  },
+  "metrics": {
+    "A_direct": {
+      "pearson_r": 0.3096940521625914,
+      "spearman_rho": 0.20729669546927226,
+      "mae": 2.3958904145983775,
+      "pi_coverage_target_gene": 0.8599118942731278,
+      "pi_width_median": 7.262452678301736
+    },
+    "B_agent_execution": {
+      "pearson_r": 0.3096940521625914,
+      "spearman_rho": 0.20729669546927226,
+      "mae": 2.3958904145983775,
+      "pi_coverage_target_gene": 0.8599118942731278,
+      "pi_width_median": 7.262452678301736
+    },
+    "C_agent_tools": {
+      "pearson_r": 0.3096940521625914,
+      "spearman_rho": 0.20729669546927226,
+      "mae": 2.3958904145983775,
+      "pi_coverage_target_gene": 0.8599118942731278,
+      "pi_width_median": 7.262452678301736
+    }
+  },
+  "per_cell": {
+    "A_vs_B": {
+      "actual": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      },
+      "pred": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      },
+      "lo": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      },
+      "hi": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      }
+    },
+    "A_vs_C": {
+      "pred": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      },
+      "lo": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      },
+      "hi": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      }
+    }
+  },
+  "tool_calls": {
+    "predict": {
+      "message": "Predicted 1 gene(s) with spage for 3405 cells",
+      "artifacts": [
+        {
+          "description": "AnnData with predictions in obsm",
+          "path": "C:\\Users\\tariq\\AppData\\Local\\Temp\\tissue_tools_xu7atzx8\\tissue_predict_v6co5e2z\\predicted.h5ad"
+        }
+      ],
+      "predicted_obsm_key": "spage_predicted_expression",
+      "n_cells": 3405,
+      "n_calibration_genes": 31,
+      "target_genes": [
+        "plp1"
+      ]
+    },
+    "calibrate": {
+      "message": "Calibrated intervals (alpha=0.23) for 32 gene(s)",
+      "artifacts": [
+        {
+          "description": "calibrated AnnData with _lo/_hi intervals",
+          "path": "C:\\Users\\tariq\\AppData\\Local\\Temp\\tissue_tools_xu7atzx8\\tissue_calibrate_broj7vrz\\calibrated.h5ad"
+        },
+        {
+          "description": "mean interval width per gene",
+          "path": "C:\\Users\\tariq\\AppData\\Local\\Temp\\tissue_tools_xu7atzx8\\tissue_calibrate_broj7vrz\\interval_widths.csv"
+        }
+      ],
+      "mean_interval_width": 13.061256654293592
+    }
+  },
+  "negative_control": {
+    "what": "agent tools with random_seed=7 instead of TISSUE's default 444",
+    "metrics": {
+      "pearson_r": 0.3096940521625914,
+      "spearman_rho": 0.20729669546927226,
+      "mae": 2.3958904145983775,
+      "pi_coverage_target_gene": 0.8575624082232012,
+      "pi_width_median": 7.127215971680535
+    },
+    "per_cell": {
+      "pred": {
+        "max_abs_diff": 0.0,
+        "identical_within_tol": true
+      },
+      "lo": {
+        "max_abs_diff": 1.211189086494925,
+        "identical_within_tol": false
+      },
+      "hi": {
+        "max_abs_diff": 1.211189086494925,
+        "identical_within_tol": false
+      }
+    },
+    "detected": true
+  },
+  "metric_max_abs_diff": {
+    "pearson_r": 0.0,
+    "spearman_rho": 0.0,
+    "mae": 0.0,
+    "pi_coverage_target_gene": 0.0,
+    "pi_width_median": 0.0
+  },
+  "all_identical": true
+}

@@ -1,0 +1,126 @@
+{
+ "mode": "run",
+ "claims_under_test": [
+  "FL, SL, SFL-V1 and SFL-V2 rank differently under IID versus the repository's non-IID split at an identical reduced budget, with 3 seeds as mean and std.",
+  "Increasing label skew (Dirichlet alpha 1.0, 0.5, 0.1) reduces SFL accuracy, and V1 and V2 respond differently.",
+  "More local epochs change the SFL variants' accuracy under non-IID data.",
+  "The code base satisfies split equivalence, partition coverage, label-distribution and determinism checks."
+ ],
+ "experiments": [
+  {
+   "id": "correctness_tests",
+   "kind": "main",
+   "question": "Does the code satisfy its basic invariants?",
+   "procedure": "Run a test script: (1) client-side + server-side model reproduces the full ResNet18 forward pass (max abs diff on a fixed batch, weights copied, eval mode); (2) output shapes of client, server and full model; (3) each of the 50000 training indices appears exactly once in cifar0.1.txt and in the IID and Dirichlet(0.1,0.5,1.0) partitions; (4) per-client label counts of cifar0.1.txt; (5) determinism: same seed (1234), 1 round of each algorithm run twice gives identical accuracy and weights; (6) FedAvg of identical models returns the same model. Record pass/fail per test.",
+   "command": "python experiments/code/test_sfl.py --out experiments/runs/correctness_tests",
+   "metric": "Pass/fail per test; max abs logit difference for split equivalence; max abs difference of accuracy/weights between repeated runs.",
+   "max_minutes": 15
+  },
+  {
+   "id": "partition_label_distribution",
+   "kind": "main",
+   "question": "How skewed are the client partitions?",
+   "procedure": "Build cifar0.1.txt, IID, and Dirichlet alpha 0.1/0.5/1.0 partitions (seed 1234; 10 clients) and compute the 10x10 client-by-class count matrix for each; save heatmap figures.",
+   "command": "python experiments/code/partition_stats.py --out experiments/runs/partition_label_distribution",
+   "metric": "Client sizes; per-client label counts; mean per-client total variation distance to the uniform label distribution; mean number of classes holding >=1% of a client's samples.",
+   "max_minutes": 10
+  },
+  {
+   "id": "main_noniid_seed1234",
+   "kind": "main",
+   "question": "How do FL, SL, SFL-V1, SFL-V2 compare on the noniid split (seed 1234)?",
+   "procedure": "Train each of fl, sl, v1, v2 sequentially with split=repo, seed=1234. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos fl sl v1 v2 --split repo --seed 1234 --rounds 15 --local_epochs 1 --out experiments/runs/main_noniid_seed1234",
+   "metric": "Final-round test accuracy, best-round accuracy, accuracy curve per algorithm, wall-clock seconds.",
+   "max_minutes": 30
+  },
+  {
+   "id": "main_iid_seed1234",
+   "kind": "main",
+   "question": "How do FL, SL, SFL-V1, SFL-V2 compare on the iid split (seed 1234)?",
+   "procedure": "Train each of fl, sl, v1, v2 sequentially with split=iid, seed=1234. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos fl sl v1 v2 --split iid --seed 1234 --rounds 15 --local_epochs 1 --out experiments/runs/main_iid_seed1234",
+   "metric": "Final-round test accuracy, best-round accuracy, accuracy curve per algorithm, wall-clock seconds.",
+   "max_minutes": 30
+  },
+  {
+   "id": "repeat_noniid_seed1",
+   "kind": "main",
+   "question": "Is the noniid ranking stable for seed 1?",
+   "procedure": "Same as the main comparison but seed=1. Seeds 1234, 1 and 2 are aggregated by the analyst into mean and standard deviation. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos fl sl v1 v2 --split repo --seed 1 --rounds 15 --local_epochs 1 --out experiments/runs/repeat_noniid_seed1",
+   "metric": "Final accuracy per algorithm for this seed (mean and std over the 3 seeds computed from the three experiments).",
+   "max_minutes": 30
+  },
+  {
+   "id": "repeat_iid_seed1",
+   "kind": "main",
+   "question": "Is the iid ranking stable for seed 1?",
+   "procedure": "Same as the main comparison but seed=1. Seeds 1234, 1 and 2 are aggregated by the analyst into mean and standard deviation. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos fl sl v1 v2 --split iid --seed 1 --rounds 15 --local_epochs 1 --out experiments/runs/repeat_iid_seed1",
+   "metric": "Final accuracy per algorithm for this seed (mean and std over the 3 seeds computed from the three experiments).",
+   "max_minutes": 30
+  },
+  {
+   "id": "repeat_noniid_seed2",
+   "kind": "main",
+   "question": "Is the noniid ranking stable for seed 2?",
+   "procedure": "Same as the main comparison but seed=2. Seeds 1234, 1 and 2 are aggregated by the analyst into mean and standard deviation. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos fl sl v1 v2 --split repo --seed 2 --rounds 15 --local_epochs 1 --out experiments/runs/repeat_noniid_seed2",
+   "metric": "Final accuracy per algorithm for this seed (mean and std over the 3 seeds computed from the three experiments).",
+   "max_minutes": 30
+  },
+  {
+   "id": "repeat_iid_seed2",
+   "kind": "main",
+   "question": "Is the iid ranking stable for seed 2?",
+   "procedure": "Same as the main comparison but seed=2. Seeds 1234, 1 and 2 are aggregated by the analyst into mean and standard deviation. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos fl sl v1 v2 --split iid --seed 2 --rounds 15 --local_epochs 1 --out experiments/runs/repeat_iid_seed2",
+   "metric": "Final accuracy per algorithm for this seed (mean and std over the 3 seeds computed from the three experiments).",
+   "max_minutes": 30
+  },
+  {
+   "id": "dirichlet_sweep_v1",
+   "kind": "ablation",
+   "question": "How does Dirichlet label skew (alpha 0.1, 0.5, 1.0) affect SFL-V1?",
+   "procedure": "Train v1 with split=dir0.1, dir0.5, dir1.0, seed 1234; the IID point is taken from main_iid_seed1234. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos v1 --splits dir0.1 dir0.5 dir1.0 --seed 1234 --rounds 15 --local_epochs 1 --out experiments/runs/dirichlet_sweep_v1",
+   "metric": "Final test accuracy and curve per alpha; gap between V1 and V2 per alpha (computed by the analyst).",
+   "max_minutes": 30
+  },
+  {
+   "id": "dirichlet_sweep_v2",
+   "kind": "ablation",
+   "question": "How does Dirichlet label skew (alpha 0.1, 0.5, 1.0) affect SFL-V2?",
+   "procedure": "Train v2 with split=dir0.1, dir0.5, dir1.0, seed 1234; the IID point is taken from main_iid_seed1234. Identical budget for every algorithm: 15 rounds, 10 clients, 1 local epoch, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos v2 --splits dir0.1 dir0.5 dir1.0 --seed 1234 --rounds 15 --local_epochs 1 --out experiments/runs/dirichlet_sweep_v2",
+   "metric": "Final test accuracy and curve per alpha; gap between V1 and V2 per alpha (computed by the analyst).",
+   "max_minutes": 30
+  },
+  {
+   "id": "local_epochs_sensitivity",
+   "kind": "ablation",
+   "question": "How do 2 local epochs change SFL-V1 and SFL-V2 on the repository non-IID split?",
+   "procedure": "Train v1 and v2 with local_epochs=2 (15 rounds, seed 1234, split=repo); compare with the 1-epoch runs in main_noniid_seed1234. Identical budget for every algorithm: 15 rounds, 10 clients, 2 local epochs, batch 128, SGD lr 0.01 momentum 0.9 wd 5e-4, frac 1, 10-class head; the harness (written by the executor under experiments/code/, reimplementing the four scripts from project/ with parameters algo, split, seed, rounds, local_epochs, and loading cifar0.1.txt with ast.literal_eval) is the only code run. Install CUDA PyTorch first and confirm torch.cuda.is_available(). Log per-round test accuracy; write result.json with per-round curve and final accuracy (mean over the 10 test shards, as in the repository, and also global test accuracy over 10000 images).",
+   "command": "python experiments/code/sfl_harness.py --algos v1 v2 --split repo --seed 1234 --rounds 15 --local_epochs 2 --out experiments/runs/local_epochs_sensitivity",
+   "metric": "Final accuracy and curve for each algorithm at 2 epochs; difference to 1 epoch.",
+   "max_minutes": 30
+  }
+ ],
+ "existing_evidence": [],
+ "not_feasible": [
+  {
+   "what": "Full 200-round, 5-local-epoch runs and comparison with published numbers",
+   "why": "Exceeds 30 minutes per experiment; the repository contains no published numbers."
+  },
+  {
+   "what": "Other datasets or models (e.g. HAM10000, mentioned in script headers)",
+   "why": "Dataset not present; project targets CIFAR-10 ResNet18 only."
+  },
+  {
+   "what": "5 local epochs sensitivity point",
+   "why": "Cost is 5x per run; only 1 vs 2 fits the limit."
+  }
+ ],
+ "notes": "Torch is not installed in the default Python; the executor must install a CUDA build. Up to 4 experiments share the GPU. Harness files under experiments/code/ do not exist yet and must be written first."
+}

@@ -1,0 +1,95 @@
+# project2paper workflow template — copy this file and edit.
+#   project2paper plan  my_workflow.yaml -p out/   # validate + see who does what
+#   project2paper run   my_workflow.yaml -p out/ --set var=value
+
+name: my_workflow
+description: What this workflow produces.
+
+# Variables: plain values, or {required, default, help}. Reference them as ${name}.
+# Filters: ${x|stem} ${x|basename} ${x|slug} ${x|lower} ${x|upper} ${x|json}
+# Built-ins: ${project_root}, ${workflow_dir}, ${env.SOME_VAR}; in tasks also ${key}, ${item.field}, ${task_id}
+vars:
+  topic: {required: true, help: "what to work on"}
+  model: {default: ""}
+
+max_parallel: 4          # global cap on concurrent agent sessions
+
+preamble: |              # prepended to every agent prompt
+  Project context shared by all agents.
+
+ledger:                  # optional; defaults to reports/agent-runs.json
+  path: reports/agent-runs.json
+  # completion_files: [...]   # hashed into the ledger by a stage with write_completion: true
+
+agent_defaults:          # merged into every agent below
+  model: "${model}"      # empty = your default provider's default model; or "provider:model",
+                         # e.g. "openrouter:vendor/model", "anthropic:MODEL", "ollama:llama3" (see `project2paper auth`)
+  tools: [Read, Write, Edit, Bash, Glob, Grep]
+  permission_mode: bypassPermissions
+
+agents:
+  shell:                 # deterministic steps; tasks give `run:` instead of `prompt:`
+    kind: shell
+    role: coordinator
+  researcher:
+    role: researcher                       # free-form label (recorded in the ledger)
+    description: shown by `project2paper agents`
+    system_prompt: You research X carefully and cite sources.
+    # system_prompt_file: prompts/researcher.md   # appended after system_prompt
+    tools: [Read, Write, WebSearch, WebFetch]
+    max_turns: 60
+    # max_budget_usd: 5
+    # effort: high
+    # mcp_servers:                         # give an agent another agent's tools, e.g. a server
+    #   alphagenome:                       # produced by the paper2mcp workflow ("paper agents collaborate")
+    #     type: stdio
+    #     command: /path/to/env/bin/python
+    #     args: [/path/to/src/alphagenome_mcp.py]
+    # env: {SOME_KEY: "${env.SOME_KEY}"}
+  reviewer:
+    role: verifier
+    system_prompt: You independently check work you did not produce.
+
+stages:                  # run in order; each stage is a barrier
+  - id: plan
+    tasks:
+      - id: make_list
+        agent: researcher
+        owns: [work/items.json]            # exclusive write ownership (files or directories)
+        expects: [work/items.json]         # must exist for the attempt to pass (globs ok)
+        checks:                            # deterministic acceptance checks
+          - {json: work/items.json, where: items, nonempty: true}
+        prompt: |
+          Write work/items.json as {"items": [{"id": "...", "question": "..."}]} about ${topic}.
+
+    # exports:                       # set ${var} from a file this stage produced (if unset/"auto");
+    #   route: {json: work/meta.json, where: route}   # agents are rebuilt with the new value
+
+  - id: work
+    max_parallel: 8
+    tasks:
+      - id: answer
+        agent: researcher
+        foreach: {file: work/items.json, path: items, key: id}   # one assignment per item
+        owns: ["work/answers/${key}.md"]   # or "${item.files}" to take a list from the fan-out item; globs ok
+        report: "work/reports/${key}.json"   # handoff report path (coordinator writes one if the agent doesn't)
+        retries: 2                          # extra attempts, with the rejection reason fed back
+        on_failure: exclude                 # stop (default) | exclude (record + continue) | continue
+        prompt: |
+          Answer "${item.question}" in work/answers/${key}.md.
+
+  - id: check
+    tasks:
+      - id: review
+        agent: reviewer
+        foreach: {file: work/items.json, path: items, key: id}
+        independent_from: [answer]          # must be a different agent (validated) and session (checked)
+        pairs_with: answer                  # links + hashes the paired output as tested_files
+        owns: ["work/reviews/${key}.json"]
+        checks: [{json: "work/reviews/${key}.json", where: verdict, equals: pass}]
+        prompt: |
+          Check work/answers/${key}.md and write work/reviews/${key}.json as
+          {"verdict": "pass"|"fail", "notes": "..."}.
+    gates:                                  # stage gates run after all tasks succeed
+      - {exists: "work/reviews/*.json"}
+      - {cmd: "python3 -c 'print(1)'"}

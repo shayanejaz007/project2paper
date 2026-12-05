@@ -1,0 +1,10 @@
+{
+ "section": "discussion",
+ "actions": [
+  {
+   "issue": "scope caveats repeated about five times",
+   "action": "fixed",
+   "detail": "Kept the full scope statement only in Limitations (tightened it) and shortened the repeat in the second paragraph to a pointer. Marked the proposed remedies as not evaluated. The 'What the results establish' subsection is in experiments.tex, outside this section's ownership; deletion is for that section's reviser."
+  }
+ ]
+}

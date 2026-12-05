@@ -1,0 +1,9 @@
+{"module":"tissue_downstream","attempts":1,"status":"succeeded",
+"production_files":{"src/tools/tissue_downstream.py":"03b2583deb8d5cdb17707d6bfd4ce8903a45f8db95a6a351df1e0703913cded7"},
+"tools":{
+"tissue_test_multiple_imputation":{"upstream":"tissue.downstream.multiple_imputation_testing(return_keys=True)","notes":"calib_genes=adata.var_names (as in test.py); numeric group values cast to obs dtype; seed sets numpy; stats table assembled from adata.uns keys; outputs CSV+h5ad"},
+"tissue_detect_uncertain_cells":{"upstream":"tissue.downstream.detect_uncertain_cells on obsm _hi - _lo","notes":"proportion str 'otsu' or float; stratification via obs column; outputs keep CSV + filtered h5ad"},
+"tissue_compute_filtered_pca":{"upstream":"tissue.downstream.filtered_PCA(return_keep_idxs=True)","notes":"outputs PC CSV, kept cells CSV, h5ad"},
+"tissue_compute_weighted_pca":{"upstream":"tissue.downstream.weighted_PCA(return_weights=True)","notes":"defaults are upstream defaults; outputs PC CSV, weights.npy, h5ad"}},
+"checks":{"smoke":"All four tools run on notebooks/test_downstream/data/run1/adata_final.h5ad (PC keys removed): MI 32 genes with 2 imputations; detect and filtered PCA keep 2938/3405 cells, matching the reference run; weighted PCA weights max abs diff vs reference wpca_weights.npy = 0.0"},
+"deviations":"None. Inputs are h5ad files written by the upstream tools."}

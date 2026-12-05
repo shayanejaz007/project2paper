@@ -1,0 +1,3 @@
+{"id":"dirichlet_sweep_v2","status":"succeeded","result":"experiments/runs/dirichlet_sweep_v2/result.json",
+"summary":"SFL-V2, seed 1234, 15 rounds, 1 local epoch. Final global test accuracy (%): alpha0.1 15.09, alpha0.5 47.05, alpha1.0 50.03, IID 76.28 (from main_iid_seed1234). Monotone decrease with skew; alpha 0.1 near chance with best round 18.19. Single seed.",
+"deviations":"Two concurrent launches stalled (GPU contention with another experiment) and were killed; reran sequentially with identical arguments. Elapsed time exceeded 30 min. Harness copied from main_noniid_seed1234."}

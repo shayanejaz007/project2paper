@@ -1,0 +1,9 @@
+{"module":"tissue_downstream","attempts":1,
+"tools":{
+"tissue_test_differential_expression_multiple_imputation":{"upstream":"tissue.downstream.multiple_imputation_testing (return_keys=True); results read from adata.uns","defaults":"ttest, n_imputations=100, symmetric=False, calib_genes=all var_names (as in test.py/README); condition cast to str; optional seed sets np.random.seed","output":"CSV of per-gene tstat/pvalue/varw/varb/poolmean"},
+"tissue_filter_uncertain_cells_pca":{"upstream":"tissue.downstream.filtered_PCA(return_keep_idxs=True) (calls detect_uncertain_cells)","defaults":"proportion 0.05 (string, 'otsu' or float), n_components=15, scale=True","output":"kept indices CSV, PCA CSVs"},
+"tissue_compute_weighted_pca":{"upstream":"tissue.downstream.weighted_PCA(return_weights=True)","defaults":"upstream defaults (wpca, inverse_norm_pi_width, binarize=0.2, ratio 10)","output":"PCA CSV, weights CSV"}},
+"adaptations":"Inputs are h5ad paths with calibrated obsm tables; outputs serialized to CSV in fresh temp subdirectory. No scientific transformation added.",
+"checks":"Smoke (reports/smoke_downstream.py) on notebooks/tissue_upstream_test/reference_adata.h5ad with synthetic A/B condition: all 3 tools ran OK (MI 3 imputations 32 genes; filtered PCA kept 2938/3405 with otsu; wpca 5 comps). Used PYTHONPATH=notebooks/tissue_downstream_readme/_deps for wpca.",
+"blockers_note":"wpca==0.1 is not installed in TISSUE-env; tissue_compute_weighted_pca requires it (environment manager should install).",
+"hashes":{"src/tools/tissue_downstream.py":"70088b0aa1b497d11ecceaca1ed060d335a0397577ea13c13e334198ebedab92"}}

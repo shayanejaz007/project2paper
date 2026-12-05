@@ -1,0 +1,145 @@
+{
+  "sections": [
+    {
+      "id": "abstract",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The abstract is long and packed with two 16-digit numbers. It states 'Within one gene, one dataset and one method, the intervals meet their nominal level' although plp1 coverage is above the nominal level, and it does not say that the reference for the comparison is the direct run.",
+          "evidence": "",
+          "suggested_fix": "Shorten the abstract to the question, the setup, the two key findings (plp1 over-nominal; A=B=C with control detected) and the pipeline outcome, and drop the scope sentence in favour of 'for one gene on bundled test data'."
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"Section~\ref{sec:related_work} describes how existing work leaves them open.\" The related-work section does not present these two questions as open.",
+          "evidence": "paper/sections/related_work.tex surveys prediction, conformal and agent-tool work and never says these questions are open.",
+          "suggested_fix": "Delete the clause or replace it with: Section~\ref{sec:related_work} places the study in the literature."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The contributions list presents 'A reproduction of TISSUE's interval coverage' and a 'description of the coordinated multi-agent workflow' as contributions. For a reproduction study the second item reads as a system contribution, even though the workflow is adapted from Paper2Agent. The introduction also repeats the results in its fourth paragraph.",
+          "evidence": "",
+          "suggested_fix": "Rename the list 'This report provides' or fold it into prose, and state that the workflow is Paper2Agent-derived and used here as a tool under test. Remove the result numbers from the introduction's fourth paragraph and keep the numbers in the abstract and Experiments."
+        }
+      ]
+    },
+    {
+      "id": "related_work",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The related-work section is long relative to an 8-page report with a small experiment, and it is mostly a catalogue. The agent-benchmark paragraph lists SUPER, CSR-Bench, ML-Bench, LMR-Bench, SciReplicate-Bench, Agent Laboratory and a survey in one run, with a one-clause relation to this work. The introduction also promises that Section 2 'describes how existing work leaves [the questions] open', which the section does not do for the coverage question.",
+          "evidence": "",
+          "suggested_fix": "Cut the benchmarks paragraph to two or three sentences covering the closest works, and drop the survey citations that are not used elsewhere. Rewrite the introduction sentence so it matches what Related Work actually says."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"Tangram and gimVI were left out of the environment, because the tutorials use only the SpaGE method.\" The stated reason is not recorded.",
+          "evidence": "experiments/evidence.json e36 says only that they were deliberately not installed, so those predictors were not validated; sources/results/VALIDATION.md gives no reason.",
+          "suggested_fix": "Write: Tangram and gimVI were deliberately not installed, so those predictors were not validated."
+        },
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"the environment step is instructed to install every dependency that the repository's tutorials, README examples and tests import, including packages that the repository's requirements file comments out, such as wpca.\" The instruction wording is not in the evidence.",
+          "evidence": "Evidence e35 and sources/results/pipeline_evidence/run2_environment_manager_results.md record only that run 2 installed wpca 0.1, harmonypy 0.0.6 and spatialde 1.1.3.",
+          "suggested_fix": "State what was recorded: the fixed environment step installed the packages that TISSUE's requirements comment out (wpca, harmonypy, spatialde)."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The workflow description is generic. It lists the stages and the ledger, but it does not show a concrete example of how outputs are passed between agents and what each verifier checks (e.g. what the acceptance cases for the two modules were, or which of the six tools were tested). The paper does not clearly say what the integrity check could and could not have caught, beyond hash mismatch. The weighted-PCA tool is said to be outside the numerical comparison only in the Limitations.",
+          "evidence": "",
+          "suggested_fix": "Add a short illustrative sentence or a small table in the workflow subsection: stage, owner, files owned, validator. Name the six tools if known from the run reports. Say in the method that the numerical comparison covers only the predict and calibrate tools."
+        }
+      ]
+    },
+    {
+      "id": "experiments",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "Q3 reports the run-1 failure only as a SHA-256 mismatch and a missing wpca, while the introduction and discussion say a file was changed outside its owner. Q3 never states that cause.",
+          "evidence": "Evidence e27/e28 record only a changed artifact on reports/environment-requirements.txt; the ownership violation comes from the author's account of the run.",
+          "suggested_fix": "Add to Q3 that a later stage had edited a file it did not own, so the three sections agree."
+        },
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "Q1 is answered from a single gene and a single seed, and the headline conclusion is stronger than that supports. The abstract and conclusion say 'the intervals meet their nominal level' and 'behaved as advertised'. The plp1 over-coverage (0.8599 vs 0.77) is a single-gene observation, and the evidence file lists generalisation as unsupported. 'Behaved as advertised' also glosses over a nine-percentage-point excess, which is a calibration miss in the conservative direction. The 'calibration-gene mean' (0.7887) is a different quantity from plp1 coverage: it uses cross-validated predictions rather than the held-out calibrated prediction. Using it as a near-nominal baseline needs that distinction stated where it is compared.",
+          "evidence": "",
+          "suggested_fix": "Reword the abstract's last sentence and the conclusion's 'behaved as advertised' to 'plp1 coverage exceeded nominal on this dataset; the intervals were conservative for this gene'. In the Q1 text, state in one sentence how calibration-gene coverage is obtained and that it is not the same estimator as the plp1 held-out figure."
+        },
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The A=B=C exact-agreement result is the paper's main 'reproduction' claim, but the paper itself concedes that it is uninformative about robustness. A and B/C use identical package versions, the same code and the same seeds, so agreement is near-tautological. The negative control only varies a CV seed in C and shows that numbers can change, not that the pipeline can detect a wrapper defect (e.g. a wrong parameter, or a different alpha). 'Reproduces the direct run exactly' is then a weak answer to the research question.",
+          "evidence": "",
+          "suggested_fix": "Say in the Q2 paragraph and the abstract that this is a wrapper-fidelity check under matched environments, not a reproducibility test. Describe the negative control as showing that the comparison is sensitive to calibration-split changes. Move the caveat from the Discussion up to the point where the claim is made, and keep it out of the Limitations only if it is not duplicated there (it currently appears in both Q2 and Discussion/Limitations)."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "Numbers are repeated heavily and printed at full 16-17 digit precision. The coverage figures 0.8599118942731278 and 0.7886883615176922 appear in the abstract, introduction, Q1, Table 1, the summary, the discussion and the conclusion. Table 2 (metrics) prints three identical columns of 16-digit values, which is hard to read and adds no information beyond 'identical'. The 'Summary of results' subsection restates the Q1-Q3 findings almost verbatim.",
+          "evidence": "",
+          "suggested_fix": "Keep full precision in a single table and refer to it elsewhere with fewer digits only where the number checker allows it; at least cut the introduction, summary and conclusion repetitions to the headline words with one number. Collapse Table 2 into one value column plus an 'identical across A, B, C' column. Delete the 'Summary of results' subsection."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The width/MAE statement 'the high coverage comes with wide intervals relative to the MAE' and the paragraph about the 7.578 and 13.06 widths are tangential. The latter reads as bookkeeping about the pipeline's own reports and distracts from the results.",
+          "evidence": "",
+          "suggested_fix": "Cut the 7.578 / 13.06 paragraph or reduce it to a one-line note under Table 2. Compare the interval width with the MAE explicitly (they are different units of a different statistic: a median width versus a mean absolute error) or drop the comparison."
+        }
+      ]
+    },
+    {
+      "id": "discussion",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The pipeline-failure account is partly asserted beyond the recorded evidence. The Discussion states the integrity check 'found a file changed outside its owner'. The evidence only records a SHA-256 mismatch on reports/environment-requirements.txt and notes that the stage that altered it is not identified. The Q3 text is cautious, but the Discussion's interpretation and the abstract's 'after file ownership was enforced' imply a causal fix that the paper later admits cannot be attributed (single runs, no ablation).",
+          "evidence": "",
+          "suggested_fix": "In the Discussion for Q3, replace 'found a file changed outside its owner' with 'found a recorded artefact whose hash no longer matched'. State once that the later-stage edit is the author's account and that the evidence does not name the stage. Phrase the abstract as 'the second run, with ownership enforced and a fixed environment step, passed', without implying the cause."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "Repeated disclaimers sit outside the Limitations: the opening of the Experiments section ('one gene, one dataset and one method, with no new method evaluated'), the Experiments setup ('no published numeric results exist'), the Q2 paragraph ('expected because the environments share package versions') and the Discussion's Q2 and Q3 paragraphs. Limitations then repeat all of these. The Discussion also offers two untested explanations for the over-coverage ('large calibration residuals', 'groups fit plp1 less tightly'), which are speculation.",
+          "evidence": "",
+          "suggested_fix": "State each limitation once, in Limitations. Remove the defensive sentences from Experiments and the Discussion interpretation. Shorten the two speculative explanations to one sentence labelled as a hypothesis, or cut them."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"the intervals behaved as advertised on this dataset\" is broader than the evidence, which covers one held-out gene and a calibration-gene mean.",
+          "evidence": "experiments/evidence.json e2, e3.",
+          "suggested_fix": "Write: the 77% intervals reached their nominal level for plp1 and on average over the calibration genes in this dataset."
+        }
+      ]
+    }
+  ],
+  "general": []
+}

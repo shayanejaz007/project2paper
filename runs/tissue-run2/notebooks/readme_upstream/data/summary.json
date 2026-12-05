@@ -1,0 +1,26 @@
+{
+ "shapes": [
+  [
+   3405,
+   31
+  ],
+  [
+   1000,
+   32
+  ]
+ ],
+ "runtime_s": 32.84508681297302,
+ "coverage_plp1": 0.8599118942731278,
+ "pearson_plp1": 0.3096940521625915,
+ "mean_pi_width": 7.578434488134711,
+ "obsm_keys": [
+  "spatial",
+  "spage_predicted_expression",
+  "spage_predicted_expression_uncertainty",
+  "spage_predicted_expression_score",
+  "spage_predicted_expression_error",
+  "spage_predicted_expression_groups",
+  "spage_predicted_expression_lo",
+  "spage_predicted_expression_hi"
+ ]
+}

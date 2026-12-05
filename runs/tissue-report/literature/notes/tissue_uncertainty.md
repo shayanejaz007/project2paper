@@ -1,0 +1,16 @@
+# Uncertainty for imputed spatial transcriptomics
+
+## Why prediction is needed
+Image-based spatial transcriptomics measures few genes at single-cell resolution, whereas scRNA-seq measures the whole transcriptome without location. A line of methods predicts unmeasured genes in spatial cells from scRNA-seq. SpaGE [abdelaal2020spage] does this by aligning the two datasets and predicting spatial expression of unmeasured genes. Tangram [biancalani2021deep] aligns single-cell data to spatial data with deep learning. stPlus [chen2021stplus] is a reference-based enhancement method. More recent learned models include SpaIM [li2025spaim], which uses style transfer from scRNA-seq to predict unmeasured genes, and SpaDiT [li2024spadit], a diffusion transformer for the same task. These methods produce point predictions. Their evaluation is typically by agreement with held-out measured genes, and none of the abstracts we relied on report a per-prediction uncertainty statement.
+
+## Uncertainty-calibrated prediction: TISSUE
+TISSUE [sun2024tissue] (Sun et al., Nature Methods 2024) is the method under study. It wraps predictions from such imputation methods with calibrated prediction intervals, which are then used in downstream analyses. The paper title states that uncertainty-calibrated prediction improves downstream analyses. The TISSUE data used in the original work are archived as a Zenodo dataset [sun2024single], with paired spatial and scRNA-seq data; our reproduction uses the small test data bundled with the code, not these full datasets. Our setting uses SpaGE as the base predictor, a graph over spatial neighbours, and a clustering-based calibration (kmeans_gene_cell).
+
+## Statistical background
+The interval construction belongs to the family of conformal and calibration-based predictive inference. \citet{angelopoulos2023conformal} give an introduction to conformal prediction as a way to create statistically rigorous uncertainty sets for black-box models. \citet{barber2023conformal} study conformal prediction when exchangeability fails. This matters here because neighbouring cells and shared genes are not obviously exchangeable; whether coverage holds on a given dataset is an empirical question, which our reproduction tests on one gene.
+
+## Related uses of conformal ideas in spatial data
+\citet{zhang2026detection} (SPADE, bioRxiv) apply conformal prediction to detect spatially aberrant cells in spatial transcriptomics, showing the idea is spreading in this field, but for anomaly detection rather than imputation intervals. The same group of TISSUE authors extends spatial modelling elsewhere [sun2025spatialprop], on perturbation modelling; this is not about uncertainty and is not selected.
+
+## Where this project sits
+This project does not propose a new method. It checks, on the bundled test data with the held-out gene plp1, whether TISSUE's 67% intervals cover measured expression at or above the nominal level, and whether an agent-built tool pipeline reproduces a direct run exactly. The cited work supplies the predictors, the interval method and the statistical framing; the reproduction supplies a coverage check and a pipeline-fidelity check on a single gene, dataset and method.

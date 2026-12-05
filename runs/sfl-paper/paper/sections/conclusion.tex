@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to compare FL, SL, SFL-V1 and SFL-V2 under IID and non-IID data with one identical, reproducible budget and a verified code base. Under IID data SL was the most accurate algorithm, reaching 86.34\% final test accuracy. Moving from IID data to the repository's non-IID split cost SFL-V1 59.85 accuracy points and SFL-V2 63.63 points, and on that split the four algorithms could not be ranked from three seeds. SFL accuracy also fell steadily as Dirichlet label skew grew.
+
+The measured losses from label skew are far larger than the differences between algorithms on IID data, and on the skewed split the seed variation is as large as the gaps. The most important next step is to repeat the comparison at the repository's full 200-round budget with more seeds, so that the non-IID rankings can be settled.

@@ -1,0 +1,40 @@
+{
+ "module": "tissue_downstream",
+ "implementation_run_id": null,
+ "implementation_report": "reports/implementation-tissue_downstream.json",
+ "verifier": "fresh test_verifier agent (not the implementer)",
+ "production_files_covered": {
+  "src/tools/tissue_downstream.py": "7733aa1a4cc3a57df80d86b6b2b0b7d150d1e70b6805a6a0f72965ead1095455"
+ },
+ "read_only_shared_dependencies": [
+  "repo/TISSUE/tissue/downstream.py",
+  "notebooks/tissue_upstream_test/reference_adata.h5ad",
+  "notebooks/tissue_downstream_readme/_deps (wpca 0.1, fallback only)"
+ ],
+ "source_call_review": "All three tools call tissue.downstream.multiple_imputation_testing / filtered_PCA / weighted_PCA directly with upstream defaults; no duplicated scientific logic. Wrapper only reads h5ad and serializes obsm/uns results to CSV.",
+ "adaptations": "h5ad path input; condition cast to str; CSV outputs in fresh mkdtemp subdirectory; optional numpy seed. Verifier repair: added check that group1/group2 exist in the condition column (upstream silently returned all-NaN tables for an unknown group).",
+ "tests": {
+  "command": "TISSUE-env/Scripts/python -m pytest tests/code/tissue_downstream -q",
+  "exit": 0,
+  "passed": 30,
+  "failed": 0,
+  "logs": [
+   "tests/logs/tissue_downstream/pytest1.log (12 failed: test-expectation issues - CSV index dtype, 32 genes not 31 - plus unknown group not rejected)",
+   "tests/logs/tissue_downstream/pytest2.log (30 passed)"
+  ]
+ },
+ "scientific_comparisons": "Each tool's CSVs compared in full (shape, gene/cell labels, values rtol 1e-6..1e-8, NaN-aware) against fresh direct upstream calls on tests/data/tissue_downstream/input.h5ad (reference_adata plus synthetic condition/strat columns). Covers ttest, wilcoxon_greater/less, symmetric, group2=None, fractions, otsu, stratification, normalize/scale, wpca weightings/params, log_transform, pca variant.",
+ "changed_input_and_error_checks": "Changed groups/params give different, upstream-matching output; errors (missing file, bad imp_method, bad column, bad group/test/proportion/pca_method/weighting) raise MCP tool errors; input h5ad byte-identical after calls; repeated calls give distinct artifact dirs.",
+ "attempts": {
+  "tissue_test_differential_expression_multiple_imputation": 2,
+  "tissue_filter_uncertain_cells_pca": 2,
+  "tissue_compute_weighted_pca": 2
+ },
+ "exclusions": [],
+ "limitations": [
+  "wpca==0.1 is NOT installed in TISSUE-env: tissue_compute_weighted_pca fails in the real env/stdio server unless wpca is installed (tests fall back to vendored notebooks/tissue_downstream_readme/_deps via sys.path). Environment manager must add wpca==0.1; the wpca-default acceptance case fails until then.",
+  "Condition/strat columns in the fixture are synthetic.",
+  "scripts/verify_mcp_server.py and real stdio packaging were not run by this verifier."
+ ],
+ "acceptance_report": "reports/mcp-acceptance-tissue_downstream.json"
+}

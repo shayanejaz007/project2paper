@@ -1,0 +1,13 @@
+$ set -euo pipefail
+mkdir -p .pipeline notebooks src/tools tests/code tests/data tests/results tests/logs tests/summary \
+         reports tmp/inputs tmp/outputs repo dist
+touch .pipeline/project_setup_done
+if [ ! -d "repo/TISSUE" ]; then
+  git clone --depth 1 --recurse-submodules "https://github.com/sunericd/TISSUE" "repo/TISSUE"
+fi
+git -C "repo/TISSUE" rev-parse HEAD
+touch .pipeline/source_setup_done .pipeline/workspace_setup_done
+
+[exit 0]
+Cloning into 'repo/TISSUE'...
+2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf

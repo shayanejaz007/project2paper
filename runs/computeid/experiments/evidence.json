@@ -1,0 +1,349 @@
+{
+ "findings": [
+  {
+   "id": "e1",
+   "statement": "Cases where SDK behaviour matched expectation against the mock server (revocation, sequences, device and workload checks)",
+   "value": 30,
+   "unit": "of 30 cases",
+   "kind": "measured",
+   "source": "experiments/runs/mock_revocation_semantics/result.json"
+  },
+  {
+   "id": "e2",
+   "statement": "Matrix cases ({sig,pq} x {active,revoked}) for is_trusted on AgentPassport and PassportOffice that matched",
+   "value": 16,
+   "unit": "of 16 cases",
+   "kind": "measured",
+   "source": "experiments/runs/mock_revocation_semantics/result.json"
+  },
+  {
+   "id": "e3",
+   "statement": "HTTP requests per is_trusted() call (min and max both 1)",
+   "value": 1,
+   "unit": "requests",
+   "kind": "measured",
+   "source": "experiments/runs/mock_revocation_semantics/result.json"
+  },
+  {
+   "id": "e4",
+   "statement": "Requests made by 10 repeated is_trusted() calls (no caching)",
+   "value": 10,
+   "unit": "requests",
+   "kind": "measured",
+   "source": "experiments/runs/mock_revocation_semantics/result.json"
+  },
+  {
+   "id": "e5",
+   "statement": "Error-mapping cases behaving as expected (400, 401, 404, 500, 204, non-JSON 200, non-JSON 500, timeout, closed port)",
+   "value": 9,
+   "unit": "of 9 cases",
+   "kind": "measured",
+   "source": "experiments/runs/mock_error_mapping/result.json"
+  },
+  {
+   "id": "e6",
+   "statement": "Requests reaching the server from 5 keyed methods called without an api_key",
+   "value": 0,
+   "unit": "requests",
+   "kind": "measured",
+   "source": "experiments/runs/mock_error_mapping/result.json"
+  },
+  {
+   "id": "e7",
+   "statement": "Requests received from 3 public verify calls (agent, device, workload) that worked without a key",
+   "value": 3,
+   "unit": "requests",
+   "kind": "measured",
+   "source": "experiments/runs/mock_error_mapping/result.json"
+  },
+  {
+   "id": "e8",
+   "statement": "Elapsed time of the 1 s client timeout case",
+   "value": 1.01,
+   "unit": "s",
+   "kind": "measured",
+   "source": "experiments/runs/mock_error_mapping/result.json"
+  },
+  {
+   "id": "e9",
+   "statement": "Median wall time of get_active_agents() at N=200, 0 ms injected delay (200 requests per call)",
+   "value": 245.44,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e10",
+   "statement": "Median wall time of get_active_agents() at N=200, 5 ms injected delay (200 requests per call)",
+   "value": 1385.24,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e11",
+   "statement": "Per-request time at N=200, 0 ms delay",
+   "value": 1.227,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e12",
+   "statement": "Per-request time at N=200, 5 ms delay",
+   "value": 6.926,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e13",
+   "statement": "Median verify_agent latency at 0 ms delay",
+   "value": 1.226,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e14",
+   "statement": "Median requests.Session.get latency at 0 ms delay",
+   "value": 1.21,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e15",
+   "statement": "SDK overhead of verify_agent over Session.get at 0 ms delay",
+   "value": 0.016,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e16",
+   "statement": "SDK overhead of verify_agent over Session.get at 5 ms delay",
+   "value": -0.015,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e17",
+   "statement": "Median bare requests.get latency at 0 ms delay (new connection per call)",
+   "value": 3.501,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e18",
+   "statement": "Median bare requests.get latency at 5 ms delay (new connection per call)",
+   "value": 10.677,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e19",
+   "statement": "Median verify_agent latency at 5 ms delay",
+   "value": 6.946,
+   "unit": "ms",
+   "kind": "measured",
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "e20",
+   "statement": "1.x-style local-flag baseline correct on scenarios",
+   "value": 8,
+   "unit": "of 20",
+   "kind": "measured",
+   "source": "experiments/runs/ablation_local_flag_vs_live/result.json"
+  },
+  {
+   "id": "e21",
+   "statement": "Baseline false-trust decisions (trusted a revoked or invalid passport; all 12 untrusted cases)",
+   "value": 12,
+   "unit": "decisions",
+   "kind": "measured",
+   "source": "experiments/runs/ablation_local_flag_vs_live/result.json"
+  },
+  {
+   "id": "e22",
+   "statement": "Live 2.0.0 is_trusted() correct on scenarios (0 false-trust, 0 false-deny)",
+   "value": 20,
+   "unit": "of 20",
+   "kind": "measured",
+   "source": "experiments/runs/ablation_local_flag_vs_live/result.json"
+  },
+  {
+   "id": "e23",
+   "statement": "Server requests used by the 20 live checks",
+   "value": 20,
+   "unit": "requests",
+   "kind": "measured",
+   "source": "experiments/runs/ablation_local_flag_vs_live/result.json"
+  },
+  {
+   "id": "e24",
+   "statement": "Baseline accuracy",
+   "value": 0.4,
+   "unit": "fraction",
+   "kind": "measured",
+   "source": "experiments/runs/ablation_local_flag_vs_live/result.json"
+  },
+  {
+   "id": "e25",
+   "statement": "SDK module line count",
+   "value": 381,
+   "unit": "lines",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e26",
+   "statement": "Classes in SDK",
+   "value": 4,
+   "unit": "classes",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e27",
+   "statement": "Public methods (ComputeIDClient 17, AgentPassport 12, PassportOffice 5)",
+   "value": 34,
+   "unit": "methods",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e28",
+   "statement": "Distinct HTTP endpoints (7 GET, 6 POST, 4 DELETE)",
+   "value": 17,
+   "unit": "endpoints",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e29",
+   "statement": "Tests counted in the test file by the static inventory",
+   "value": 16,
+   "unit": "tests",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e30",
+   "statement": "Whitepaper matches for Dilithium3 (Kyber768 also 2); 0 matches for ML-DSA-65 or ML-DSA-87",
+   "value": 2,
+   "unit": "matches",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e31",
+   "statement": "SDK source matches for ML-DSA-87 (comments and docstrings only; no signing code)",
+   "value": 2,
+   "unit": "matches",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  },
+  {
+   "id": "e32",
+   "statement": "Occurrences of the word immutable in the whitepaper (source: 0)",
+   "value": 9,
+   "unit": "occurrences",
+   "kind": "measured",
+   "source": "experiments/runs/static_sdk_inventory/result.json"
+  }
+ ],
+ "tables": [
+  {
+   "id": "t1",
+   "caption": "Request cost of PassportOffice.get_active_agents() against a loopback mock (median of 5 repetitions)",
+   "columns": [
+    "N",
+    "Requests/call",
+    "Median ms (0 ms delay)",
+    "Median ms (5 ms delay)"
+   ],
+   "rows": [
+    [
+     "1",
+     "1",
+     "1.3",
+     "6.96"
+    ],
+    [
+     "10",
+     "10",
+     "12.86",
+     "69.06"
+    ],
+    [
+     "50",
+     "50",
+     "67.2",
+     "343.84"
+    ],
+    [
+     "100",
+     "100",
+     "125.66",
+     "693.99"
+    ],
+    [
+     "200",
+     "200",
+     "245.44",
+     "1385.24"
+    ]
+   ],
+   "source": "experiments/runs/mock_request_cost_scaling/result.json"
+  },
+  {
+   "id": "t2",
+   "caption": "Ablation: 1.x-style local-flag check versus live 2.0.0 is_trusted() over 20 scenarios (8 unchanged, 6 revoked elsewhere, 3 RSA-flag, 3 PQ-flag failures)",
+   "columns": [
+    "Method",
+    "Correct",
+    "Accuracy",
+    "False trust",
+    "False deny",
+    "Server requests"
+   ],
+   "rows": [
+    [
+     "Local-flag baseline",
+     "8",
+     "0.4",
+     "12",
+     "0",
+     "0"
+    ],
+    [
+     "Live is_trusted()",
+     "20",
+     "1.0",
+     "0",
+     "0",
+     "20"
+    ]
+   ],
+   "source": "experiments/runs/ablation_local_flag_vs_live/result.json"
+  }
+ ],
+ "figures": [],
+ "not_supported": [
+  "No figure produced: matplotlib is not installed and the request-scaling result fits in table t1.",
+  "All results come from a stdlib mock server on loopback; nothing tests the real hosted API, its cryptographic verification, real-network latency, or the immutable audit trail.",
+  "The source contains no signing, hashing or Merkle code, so claims of an immutable audit trail, hybrid signing or post-quantum security are backend claims only. No post-quantum performance was measured.",
+  "The ablation baseline is a re-implementation from the CHANGELOG, not the actual 1.x code; its 0.4 accuracy follows by construction and depends on the chosen scenario mix (60% of events changed server state).",
+  "Contextual Trust Score, trust graph and revocation-impact preview were not run or evaluated.",
+  "The SDK is not shown to be faster than anything: verify_agent beating bare requests.get reflects session connection reuse, not an SDK speedup.",
+  "Test count conflict: the static inventory counts 16 tests, the brief fact f4 says 15; do not state a test count without resolving it.",
+  "Algorithm naming is inconsistent (ML-DSA-65/87 in source and docs; Dilithium3/Kyber768 in the whitepaper); which one the backend uses is not supported.",
+  "A 204 response on a verify-style call returns None and would make is_trusted() raise AttributeError; reasoned from code, not tested.",
+  "The revocation log summary line reports 21 is_trusted cases and all_requests_match false, unlike result.json (30 cases, 16 matrix). The runner attributes this to one non-network case mislabelled as expecting 1 request. The 30/30 and 16/16 counts are used; the one-request finding applies to real is_trusted() calls only."
+ ]
+}

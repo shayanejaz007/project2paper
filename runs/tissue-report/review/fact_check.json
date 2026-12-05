@@ -1,0 +1,20 @@
+{"pass": true,
+ "checked": {"numbers": 47, "citations": 22, "claims": 30},
+ "issues": [
+  {"section": "method", "severity": "minor",
+   "problem": "\"The server exposes six tools; two are used here, one that predicts expression with SpaGE and one that builds the graph, calibrates and returns intervals.\" The count of six is not stated in any recorded source.",
+   "evidence": "sources/results/comparison/comparison.json lists only the predict and calibrate tool calls; sources/results/pipeline_evidence/run1_wpca_evidence.md describes three downstream tools but no total for the delivered server.",
+   "fix": "Drop \"six\" (write \"The server exposes further tools; two are used here ...\") or cite a source that records the tool count."},
+  {"section": "method / experiments", "severity": "minor",
+   "problem": "Identity tolerance is worded inconsistently: method says \"at most $10^{-9}$\", experiments says \"below a tolerance of 1e-9\".",
+   "evidence": "sources/results/comparison/comparison.json: tolerance 1e-09 (identical_within_tol).",
+   "fix": "Use one wording, e.g. \"at most 1e-9\", in both sections."},
+  {"section": "method", "severity": "minor",
+   "problem": "\"the paper2mcp workflow of project2paper\" names a tool of the paper-production workflow in paper text.",
+   "evidence": "Author's brief describes it as a paper2mcp workflow adapted from Paper2Agent; naming project2paper borders on process leakage.",
+   "fix": "Write \"a multi-agent workflow adapted from Paper2Agent\" without naming project2paper."},
+  {"section": "discussion", "severity": "minor",
+   "problem": "\"which supports building ownership and hash checks into such pipelines\" generalises from a single repository and two runs.",
+   "evidence": "Evidence covers one workflow, runs 1 and 2 (sources/results/pipeline_evidence/).",
+   "fix": "Soften to \"is consistent with building ownership and hash checks into such pipelines\"."}
+ ]}

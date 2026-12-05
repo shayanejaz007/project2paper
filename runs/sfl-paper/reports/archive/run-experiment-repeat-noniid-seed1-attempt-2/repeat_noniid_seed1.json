@@ -1,0 +1,11 @@
+{
+ "id": "repeat_noniid_seed1",
+ "status": "failed",
+ "metrics": {
+  "fl_final_global_acc": 12.54,
+  "fl_final_shard_mean_acc": 12.54,
+  "sl_final_global_acc": 10.34,
+  "sl_final_shard_mean_acc": 10.330000000000002
+ },
+ "summary": "V1 and V2 did NOT finish: GPU shared with other experiment runners (4+ training processes); after ~2300s only 2 of 15 rounds done (v1 r1 13.73, r2 10.00; v2 r2 10.00), then no progress for 6+ min; processes killed. FL and SL completed 15 rounds."
+}

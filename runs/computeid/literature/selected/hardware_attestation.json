@@ -1,0 +1,76 @@
+{
+ "papers": [
+  {
+   "key": "banks2021remote",
+   "says": "Reviews remote attestation, a service that lets a remote verifier reason about the state of an untrusted device, motivated by IoT security.",
+   "why_relevant": "Survey background on attestation.",
+   "how_we_differ": "ComputeID is a live identity and permission layer, not an attestation protocol."
+  },
+  {
+   "key": "tan2011tpm",
+   "says": "Proposes a TPM-enabled remote attestation protocol (TRAP) for wireless sensor networks, as an alternative to software-based code verification.",
+   "why_relevant": "Early TPM-anchored attestation protocol.",
+   "how_we_differ": "We target GPUs, servers and agents, not sensors."
+  },
+  {
+   "key": "wagner2024dds",
+   "says": "Adds TPM-based remote attestation to the Data Distribution Service's security features.",
+   "why_relevant": "Applies TPM attestation to middleware participant authentication.",
+   "how_we_differ": "ComputeID adds permissions, a trust score and audit."
+  },
+  {
+   "key": "emran2025tpm",
+   "says": "Presents TPM-based continuous remote attestation and integrity verification for 5G VNFs on Kubernetes.",
+   "why_relevant": "Continuous attestation in a cloud-native setting, akin to ongoing re-verification.",
+   "how_we_differ": "Not an identity or permission model for GPUs or agents."
+  },
+  {
+   "key": "frazelle2019securing",
+   "says": "Describes the hardware root of trust as the means to verify that software installed in every hardware component is as intended.",
+   "why_relevant": "Defines the root-of-trust concept behind device identity.",
+   "how_we_differ": "ComputeID builds passports above such a root."
+  },
+  {
+   "key": "sisinni2026hardware",
+   "says": "Integrates silicon PUFs and DICE in RISC-V embedded systems to give IoT devices unclonable identity from early boot.",
+   "why_relevant": "Hardware-rooted device identity.",
+   "how_we_differ": "Embedded scale, versus GPU-server fleets with permissions and audit."
+  },
+  {
+   "key": "oktenli2026blade",
+   "says": "Reference hardware-root-of-trust design for agentic-AI authority governance, binding authority tier, audit ledger and tool policy.",
+   "why_relevant": "Closest work linking hardware roots and agent authority.",
+   "how_we_differ": "ComputeID is a client of a live service with device, workload and agent passports."
+  },
+  {
+   "key": "volos2018graviton",
+   "says": "Proposes Graviton, an architecture for trusted execution environments on GPUs.",
+   "why_relevant": "Foundational GPU TEE work.",
+   "how_we_differ": "Isolates GPU execution; no fleet-wide identity."
+  },
+  {
+   "key": "dhanuskodi2023creating",
+   "says": "Describes the creation of the first confidential GPUs at NVIDIA.",
+   "why_relevant": "Account of datacenter GPU confidential computing.",
+   "how_we_differ": "Provides hardware protection, not identity passports."
+  },
+  {
+   "key": "gu2025blueprint",
+   "says": "Presents a security look at NVIDIA GPU Confidential Computing, which is seamless for users and needs no application changes.",
+   "why_relevant": "Security analysis of GPU-CC.",
+   "how_we_differ": "We treat attestation as possible evidence and do not analyse GPU-CC."
+  },
+  {
+   "key": "mohan2024securing",
+   "says": "Examines whether CPU-GPU confidential computing is ready for securing AI inference in the cloud.",
+   "why_relevant": "Assesses readiness of GPU-CC for AI.",
+   "how_we_differ": "Our concern is identity and authorization."
+  },
+  {
+   "key": "zhu2024confidential",
+   "says": "Benchmarks the overhead of enabling TEE mode on NVIDIA Hopper GPUs for LLM inference.",
+   "why_relevant": "Quantifies the cost of GPU-CC.",
+   "how_we_differ": "Performance study; no identity."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This reproduction study asked whether the 77\% calibrated prediction intervals of TISSUE \citep{sun2024tissue} cover held-out expression at or above their nominal level on the bundled test data, and whether an agent-built pipeline reproduces a direct run exactly.
+
+For held-out plp1 the empirical coverage was 0.8599118942731278, above the nominal level 0.77, and the mean over calibration genes was 0.7886883615176922. The direct run (A), the agent tutorial execution (B) and the agent-built MCP tools (C) agreed with a maximum absolute difference of 0.0 on all 3405 cells, and the negative control with CV seed 7 was detected. The first run of the paper2mcp workflow failed the workflow integrity check; enforced file ownership and a fixed environment step let the second run pass.
+
+For a reader reusing TISSUE, the 77\% intervals reached their nominal level for plp1 and on average over the calibration genes in this dataset, and wrapping the method as MCP tools did not change its output. The most important next step is to repeat the coverage and equivalence checks on more genes and datasets, as described in Section~\ref{sec:discussion}.

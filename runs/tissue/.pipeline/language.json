@@ -1,0 +1,14 @@
+{
+ "language": "python",
+ "requires_gpu": false,
+ "gpu_requirement": "none",
+ "language_reason": "TISSUE is a Python library (pyproject.toml flit package 'tissue-sc', module tissue/) imported and called via tissue.main, tissue.downstream, tissue.experiments; no console entry points or R code.",
+ "gpu_reason": "No CUDA/GPU/device references in tissue/ source or README; dependencies (squidpy etc.) run on CPU.",
+ "cli_backend": null,
+ "repository": "https://github.com/sunericd/tissue (repo/TISSUE)",
+ "commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf",
+ "dirty_file_hashes": {},
+ "requested_filter": "",
+ "route_override": "auto",
+ "evidence_paths": ["repo/TISSUE/pyproject.toml","repo/TISSUE/requirements.txt","repo/TISSUE/tissue/main.py","repo/TISSUE/README.md"]
+}

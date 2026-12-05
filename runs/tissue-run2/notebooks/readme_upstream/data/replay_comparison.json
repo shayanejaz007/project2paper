@@ -1,0 +1,18 @@
+{
+ "spage_predicted_expression": {
+  "max_abs_diff": 0.0,
+  "allclose": true,
+  "cols_equal": true
+ },
+ "spage_predicted_expression_lo": {
+  "max_abs_diff": 0.0,
+  "allclose": true,
+  "cols_equal": true
+ },
+ "spage_predicted_expression_hi": {
+  "max_abs_diff": 0.0,
+  "allclose": true,
+  "cols_equal": true
+ },
+ "obs_names_equal": true
+}

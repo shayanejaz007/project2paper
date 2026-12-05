@@ -1,0 +1,14 @@
+{
+  "language": "python",
+  "requires_gpu": false,
+  "gpu_requirement": "none",
+  "cli_backend": null,
+  "language_reason": "TISSUE is a Python package (tissue-sc, flit, module tissue); README usage is 'import tissue.main, tissue.downstream' and API calls on AnnData. No console entry points or R code. pip install is setup only.",
+  "gpu_reason": "No cuda/gpu references in tissue/ source; base method (SpaGE, squidpy) is CPU. Optional Tangram/gimVI extras not required for selected scope.",
+  "repository": {"url": "https://github.com/sunericd/TISSUE", "path": "repo/TISSUE", "commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf"},
+  "dirty_files": [],
+  "requested_filter": "",
+  "requested_tasks": "",
+  "route_override": null,
+  "evidence_paths": ["repo/TISSUE/pyproject.toml", "repo/TISSUE/README.md", "repo/TISSUE/requirements.txt", "repo/TISSUE/tissue/main.py", "repo/TISSUE/test.py"]
+}

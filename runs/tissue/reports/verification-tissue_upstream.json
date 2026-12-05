@@ -1,0 +1,49 @@
+{
+ "module": "tissue_upstream",
+ "implementation_report": "reports/implementation-tissue_upstream.json",
+ "status": "succeeded",
+ "production_files": {
+  "src/tools/tissue_upstream.py": "b646e5fc7ed68f7347aad03a356bac307e9844dfa68938d3d8d4c49959090ef9"
+ },
+ "read_only_shared_dependencies": [
+  "tissue.main (repo/TISSUE, pinned 2dd4bd2)"
+ ],
+ "source_call_review": "Both tools call tissue.main public API (load_paired_datasets, preprocess_data, predict_gene_expression, build_spatial_graph, conformalize_spatial_uncertainty, conformalize_prediction_interval) with the same arguments as repo/TISSUE/test.py; no reimplemented science.",
+ "adaptations": [
+  "target genes lowercased/removed from spatial data as in test.py",
+  "h5ad hand-off between tools",
+  "fresh output dir per call"
+ ],
+ "scientific_comparisons": "All obsm tables (prediction, uncertainty, score, error, groups, lo, hi, wasserstein) compared against executed reference CSVs (rtol 1e-6, atol 1e-8, NaN-equal); changed target (aldoc, n_pv=8) and alpha 0.1 compared to new direct upstream calls.",
+ "error_checks": [
+  "missing target gene",
+  "missing file",
+  "invalid graph_method",
+  "h5ad without predictions"
+ ],
+ "other_checks": [
+  "inputs unchanged (hash)",
+  "repeated-call artifact isolation",
+  "composed predict->calibrate",
+  "delaunay graph runs",
+  "schema descriptions"
+ ],
+ "commands": [
+  {
+   "cmd": "TISSUE-env/Scripts/python -m pytest tests/code/tissue_upstream -q",
+   "exit": 0,
+   "result": "15 passed in 100s"
+  }
+ ],
+ "test_totals": {
+  "passed": 15,
+  "failed": 0
+ },
+ "attempts": 1,
+ "repairs": [],
+ "exclusions": [],
+ "limitations": [
+  "kmeans randomness: tests seed np.random(0) before calibration; acceptance cases check shapes only",
+  "tool return docstring/format matches spec; MCP stdio packaging and acceptance helper run left to coordinator"
+ ]
+}

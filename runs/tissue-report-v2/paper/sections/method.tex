@@ -1,0 +1,59 @@
+\section{Method}
+\label{sec:method}
+
+This study reuses an existing method and adds a comparison design and a tooling workflow around it. The method is TISSUE \citep{sun2024tissue}, run on its bundled test data with the gene plp1 held out. We compute the same analysis three ways: a direct run (A), an agent tutorial execution (B), and agent-built MCP tools (C). We compare the three per cell, and add a negative control (CV seed 7 instead of 444) to check that the comparison can detect a difference. Computations B and C come from a multi-agent paper2mcp workflow, adapted from Paper2Agent \citep{miao2025paper2agent}, in which a coordinator passes tasks and outputs between specialist agents.
+
+\subsection{TISSUE configuration}
+\label{sec:method_config}
+
+All three computations use TISSUE at commit 2dd4bd2 and the data in its \texttt{tests/data} folder: 3405 spatial cells, 1000 scRNA-seq cells and 32 shared genes. Gene names are lower-cased, the scRNA-seq data are normalised, and plp1 is removed from the spatial data and kept as the measured reference. TISSUE predicts the held-out gene with SpaGE \citep{abdelaal2020spage} (10 folds, \texttt{n\_pv}=10). It then builds a \texttt{fixed\_radius} spatial graph with 15 neighbours and calibrates the prediction uncertainty with \texttt{kmeans\_gene\_cell} grouping (k=4, k2=2) over all remaining genes as calibration genes. The final call, \texttt{conformalize\_prediction\_interval}, uses \texttt{alpha\_level}=0.23.
+
+A TISSUE interval spans $1-\alpha$, so $\alpha=0.23$ gives a 77\% calibrated prediction interval, and the nominal level is 0.77. The README comment beside this call says ``67\% coverage''. That figure belongs to the code's default \texttt{alpha\_level} of 0.33 (\texttt{tissue/main.py}), so the comment is stale, and we label intervals by the value the code receives. Empirical coverage is the fraction of cells whose measured plp1 expression lies inside $[\mathrm{lo},\mathrm{hi}]$. We also compute coverage over the calibration genes, using their cross-validated predictions against measured values.
+
+\subsection{Three computations and the comparison}
+\label{sec:method_comparison}
+
+The direct run (A) is a script that executes the README tutorial code as published, with no agents and fixed seeds. The agent tutorial execution (B) is the notebook output produced by the workflow's tutorial-executor agent from the same README tutorials. The agent-built MCP tools (C) are the delivered server's tools (\texttt{tissue\_predict\_gene\_expression} and \texttt{tissue\_calibrate\_prediction\_intervals} among six), called through a FastMCP client with the README parameters and TISSUE's default CV seed of 444.
+
+A comparison script matches cells by observation name and computes, for the predictions and for the lower and upper interval bounds, the maximum absolute difference over all 3405 cells between A and B and between A and C. For A versus B it also compares the measured expression. Two computations count as identical when the maximum difference is at most the tolerance $10^{-9}$, which is meant to absorb floating-point noise only. The script also compares summary metrics (Pearson $r$, Spearman $\rho$, mean absolute error, plp1 coverage and median interval width) across the three computations.
+
+The negative control reruns the MCP tools with CV seed 7 instead of 444 and compares them with A in the same way. The comparison is informative only if this run is reported as different, so the script records whether the control was detected.
+
+\subsection{The multi-agent workflow}
+\label{sec:method_workflow}
+
+The paper2mcp workflow turns a repository into tested MCP tools in stages. Each stage is run by a specialist agent or by the coordinator, and each stage has a validation step that runs when the stage ends.
+
+\begin{enumerate}
+\item \emph{Setup and routing.} A shell step prepares the workspace and the coordinator detects the language route; here it is Python.
+\item \emph{Environment and tool selection.} An environment agent builds an interpreter environment that installs what the repository's tutorials, README and test script need, while a scanner agent selects which tutorials to execute. The coordinator then reviews the selection.
+\item \emph{Reference execution.} One tutorial-executor agent per selected tutorial runs it and records reference outputs; these are computation B.
+\item \emph{Implementation.} One implementer agent per module writes MCP tools; in this study there are two modules, \texttt{tissue\_upstream} and \texttt{tissue\_downstream}, with six tools in total.
+\item \emph{Verification.} A fresh verifier agent, in a different session from every implementer, tests and, within bounded repairs, improves each module.
+\item \emph{Integration, runtime validation and delivery.} The coordinator assembles the server, installs it in a clean environment to validate it, and packages it as an archive that a separate delivery verifier checks.
+\end{enumerate}
+
+Table~\ref{tab:workflow_stages} summarises who owns what. The numerical comparison of Section~\ref{sec:method_comparison} covers only the predict and calibrate tools; the weighted-PCA tool (\texttt{tissue\_compute\_weighted\_pca}) is among the six tools but is checked only by its verifier's tests.
+
+\begin{table}[h]
+\centering
+\caption{Workflow stages, the agent that runs them, and what validates them.}
+\label{tab:workflow_stages}
+\begin{tabular}{lll}
+\toprule
+Stage & Runs it & Validated by \\
+\midrule
+Environment, tool selection & environment, scanner agents & coordinator review; integrity check \\
+Reference execution (B) & tutorial executors & integrity check (hashes) \\
+Implementation & one implementer per module & fresh verifier, separate session \\
+Verification & verifier per module & integrity check; acceptance cases \\
+Delivery & coordinator & delivery verifier; clean install \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coordinator, not the agents, owns scheduling and records. It launches independent assignments in parallel (at most four at once), starts all implementers before any verifier, and passes each agent its inputs as files in a shared project folder. A ledger (\texttt{reports/agent-runs.json}) records every assignment, its attempts and the SHA-256 hashes of the artefacts it produced. The engine owns the ledger; agents cannot write it.
+
+File ownership is declared per assignment: an assignment may create or change only the paths it owns, and may read anything. The engine checks this when an attempt finishes and rejects an attempt that changed a path it does not own. The workflow integrity check is a validator that reads the ledger and the project folder. It confirms that every expected assignment (environment, scanner, two executors, two implementers, two verifiers) passed, that every recorded artefact still hashes to its ledger value, and that the completion files exist, including the expected-tools list, acceptance cases, project and clean environment reports, the server, requirements, usage notes and delivery archive. A changed artefact therefore fails the check as a SHA-256 mismatch, and a missing dependency can surface only if a verifier's tests exercise the affected tool. The check validates recorded state and artefact consistency; it does not establish numerical correctness, which is why the comparison of Section~\ref{sec:method_comparison} is run separately.
+
+Two design changes followed the first run's failure, whose outcome is reported in Section~\ref{sec:experiments}. First, the ownership rule above is enforced by the engine rather than requested in the agent prompts. Second, the fixed environment step installed the packages that TISSUE's requirements comment out (\texttt{wpca}, \texttt{harmonypy}, \texttt{spatialde}). The validated environments use Python 3.10, because the pinned \texttt{squidpy} version requires it. Tangram and gimVI were deliberately not installed, so those predictors were not validated.

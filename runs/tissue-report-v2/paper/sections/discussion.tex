@@ -1,0 +1,23 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Interpretation.}
+For Q1, the 77\% intervals of TISSUE \citep{sun2024tissue} cover held-out plp1 above the nominal level, while the mean over calibration genes sits much closer to it (Table~\ref{tab:coverage}). In this setting the intervals are therefore conservative for plp1 rather than too narrow. A hypothesis, not tested here, is that plp1 is predicted poorly (Table~\ref{tab:metrics}), which would give large calibration residuals and wide intervals. Conformal-style intervals are designed to reach at least nominal coverage on average \citep{angelopoulos2021gentle,lei2016distribution}, so over-coverage for one gene is consistent with that design, and the near-nominal gene mean agrees with it.
+
+For Q2, the exact agreement of A, B and C (Table~\ref{tab:metrics}) shows that the tutorial execution and the MCP tools wrap TISSUE without changing its output. The negative control shows that the comparison is able to register a change in the interval bounds, and that a different CV seed leaves predictions untouched but moves the calibration.
+
+For Q3, the first run of the paper2mcp workflow, an adaptation of Paper2Agent \citep{miao2025paper2agent}, reported every stage as succeeded, yet the workflow integrity check found a recorded artefact, reports/environment-requirements.txt, whose hash no longer matched, and an environment missing wpca (Table~\ref{tab:pipeline}). The practical lesson is that stage-level success is not sufficient, and that a hash-based check can find problems that agent self-reports do not. Run 2, with file ownership enforced and the environment step fixed, passed. That a later stage edited a file it did not own is the author's account; the recorded evidence does not name the stage.
+
+\subsection{Limitations}
+
+\textbf{Scope.} All results use one gene (plp1), one dataset (the bundled test data with 3405 spatial cells and 32 shared genes), one predictor (SpaGE \citep{abdelaal2020spage}) and one configuration of graph and calibration. Coverage for other genes, other tissues, other predictors or other values of alpha was not measured. Tangram and gimVI were not installed or validated, so nothing is said about them.
+
+\textbf{Evidence.} Each quantity comes from a single run with one CV seed, without confidence intervals. The only seed comparison is the negative control, which used one other seed, so seed-to-seed variation of coverage is not characterised. No numeric results published for this tutorial were available, so the reproduction is checked against the nominal level and against internal agreement, not against published values. Per-gene and per-cell coverage distributions were not analysed; the calibration-gene figure is a mean only. Coverage was not checked within spatial regions or expression ranges, where it may differ from the marginal value.
+
+\textbf{Validity threats.} A, B and C ran the same TISSUE code with identical package versions, so exact agreement cannot show robustness to different environments or library versions. The coverage of plp1 is evaluated on the same cells that the pipeline imputes, and the held-out measurements are one fixed sample of 3405 cells, so the margin above nominal carries sampling uncertainty that was not quantified. The pipeline comparison is two runs: it does not identify which change, if either, produced the pass, and cost and attempt counts could reflect provider limits as well as design.
+
+\textbf{Failure cases.} The workflow's checks rely on hashes of files and on tests that the agents help to produce, so a defect that no verifier exercises would pass unnoticed. The equivalence check also covers only the tools exercised by the tutorial analysis; the weighted-PCA tool, which failed in the run-1 environment, was not part of the numerical comparison.
+
+\subsection{Future work}
+
+Four steps follow from these limitations. First, hold out each of the 32 shared genes in turn and report the distribution of per-gene coverage with its spread across several CV seeds; this would show whether plp1 is typical of over-coverage or an outlier, and would address the single-gene and single-seed limits. Second, repeat the analysis on a second spatial dataset and with a second predictor, once Tangram or gimVI are installed and validated, to test whether coverage depends on the imputation method. Third, run B and C in environments whose package versions differ from the direct run, so that exact agreement becomes a test of robustness. Fourth, repeat the workflow several times with and without enforced file ownership to see whether the integrity-check outcome depends on it.

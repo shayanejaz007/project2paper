@@ -1,0 +1,58 @@
+{
+  "working_title": "How Data Heterogeneity Affects Split Federated Learning: A Reproducible Comparison of FL, SL, SFL-V1 and SFL-V2 on CIFAR-10",
+  "one_sentence": "Under one identical reduced budget, seed protocol and ResNet18 model, we compare FL, SL, SFL-V1 and SFL-V2 on IID, label-skewed and Dirichlet partitions and show how heterogeneity changes their accuracy.",
+  "paper_type": "empirical",
+  "problem": "Split federated learning variants (per-client server models averaged, V1, versus one sequentially updated shared server model, V2) are expected to behave differently under non-IID data, but this code base ships no results and no controlled, repeated and tested comparison against FL and SL.",
+  "approach": "Re-implement the repository's four simulations in a parameterised single-process harness with identical model, optimiser and budget, run them on the repository's non-IID split, an IID split and Dirichlet(0.1, 0.5, 1.0) partitions over several seeds, vary local epochs, and verify the code with correctness tests (split equivalence, partition coverage, label distributions, determinism).",
+  "contributions": [
+    "A controlled empirical comparison of FL, SL, SFL-V1 and SFL-V2 on CIFAR-10 with ResNet18 under IID, the repository's non-IID split and Dirichlet partitions, with 3 or more seeds reported as mean and standard deviation.",
+    "A heterogeneity sweep (Dirichlet alpha 0.1, 0.5, 1.0 and IID) and a local-epoch sensitivity study for the SFL variants.",
+    "A test suite and audit of the code base: split/full-model equivalence, partition coverage and per-client label distributions, determinism, and documented implementation findings (cut before the linear head, 100-class head, evaluation protocol)."
+  ],
+  "facts": [
+    {"id": "f1", "statement": "The README describes four frameworks: SFL-V1, SFL-V2, FL and SL", "value": 4, "source": "project/README.md"},
+    {"id": "f2", "statement": "Number of clients is 10", "value": 10, "source": "project/v2_cifar10.py"},
+    {"id": "f3", "statement": "Number of rounds (epochs) is 200", "value": 200, "source": "project/v2_cifar10.py"},
+    {"id": "f4", "statement": "Local epochs per client are 5 (hard-coded in the Client class)", "value": 5, "source": "project/v1_cifar10.py"},
+    {"id": "f5", "statement": "Seed is 1234", "value": 1234, "source": "project/fl_cifar10.py"},
+    {"id": "f6", "statement": "Optimiser SGD lr 0.01, momentum 0.9, weight decay 5e-4", "value": "lr=0.01, momentum=0.9, weight_decay=5e-4", "source": "project/fl_cifar10.py"},
+    {"id": "f7", "statement": "Training batch size is 128 and test batch size is 100", "value": "128/100", "source": "project/v1_cifar10.py"},
+    {"id": "f8", "statement": "Client participation fraction frac is 1 (all clients every round)", "value": 1, "source": "project/sl_cifar10.py"},
+    {"id": "f9", "statement": "cifar0.1.txt holds 10 client index lists", "value": 10, "source": "project/cifar0.1.txt"},
+    {"id": "f10", "statement": "cifar0.1.txt client sizes are 8920, 5929, 1384, 5749, 3899, 4493, 2122, 4612, 7607, 5285 (sum 50000, all indices unique)", "value": "8920,5929,1384,5749,3899,4493,2122,4612,7607,5285", "source": "project/cifar0.1.txt"},
+    {"id": "f11", "statement": "Smallest client in the file split has 1384 samples and the largest 8920", "value": "1384/8920", "source": "project/cifar0.1.txt"},
+    {"id": "f12", "statement": "Server-side model in SFL-V1, V2 and SL applies only avg_pool2d(x,4), flatten and Linear(512, num_classes); the whole conv trunk is client side", "value": "avg_pool + fc", "source": "project/v2_cifar10.py"},
+    {"id": "f13", "statement": "Models use num_classes=100 by default although CIFAR-10 has 10 classes", "value": 100, "source": "project/v2_cifar10.py"},
+    {"id": "f14", "statement": "Test set is split IID over clients by dataset_iid (10 shards); test accuracy is the unweighted mean over clients", "value": 10, "source": "project/v2_cifar10.py"},
+    {"id": "f15", "statement": "FedAvg is an unweighted mean of client state dicts", "value": "unweighted", "source": "project/v1_cifar10.py"},
+    {"id": "f16", "statement": "Augmentation is RandomCrop(32, padding=4) and RandomHorizontalFlip; normalisation mean (0.4914, 0.4822, 0.4465), std (0.2023, 0.1994, 0.2010)", "value": "crop+flip", "source": "project/v1_cifar10.py"},
+    {"id": "f17", "statement": "Scripts load the client split with eval() on the file content", "value": "eval", "source": "project/v2_cifar10.py"},
+    {"id": "f18", "statement": "SFL-V1 averages client-side and server-side models each round (per-client server copies); SFL-V2 averages only client-side models and updates one shared server model sequentially", "value": "V1 both, V2 client only", "source": "project/v1_cifar10.py"},
+    {"id": "f19", "statement": "SL passes the client-side weights sequentially from client to client with no averaging", "value": "sequential", "source": "project/sl_cifar10.py"}
+  ],
+  "lit_topics": [
+    {"id": "split_learning", "title": "Split learning and split federated learning", "why": "Define SL, SplitFed V1 and V2 and the cut-layer design that the simulations implement.", "queries": ["split learning distributed deep learning without sharing raw data", "SplitFed splitfed learning combining federated and split learning", "split federated learning"]},
+    {"id": "federated_averaging", "title": "Federated learning with FedAvg", "why": "The FL baseline and its aggregation rule.", "queries": ["communication-efficient learning of deep networks from decentralized data", "federated averaging FedAvg", "federated learning survey challenges"]},
+    {"id": "noniid_heterogeneity", "title": "Non-IID data and client drift in federated learning", "why": "Explain why label skew degrades averaging methods and motivate the heterogeneity sweep.", "queries": ["federated learning non-IID data client drift", "federated optimization in heterogeneous networks FedProx", "federated learning with non-identical data distribution"]},
+    {"id": "dirichlet_partition", "title": "Dirichlet label partitions and federated benchmarks", "why": "Justify the Dirichlet(alpha) partition protocol and evaluation practice.", "queries": ["Dirichlet distribution federated learning label skew partition", "federated learning on non-IID data silos experimental study", "measuring effects of non-identical data distribution federated visual classification"]},
+    {"id": "sfl_heterogeneity_analysis", "title": "Split federated learning under heterogeneous data", "why": "Closest competing and theoretical work on SFL-V1 vs V2 under non-IID data.", "queries": ["convergence analysis of split federated learning on heterogeneous data", "split federated learning non-IID data", "SplitFed convergence heterogeneity"]},
+    {"id": "resnet_cifar", "title": "ResNet and CIFAR-10 training setup", "why": "Cite the architecture and dataset used in the experiments.", "queries": ["deep residual learning for image recognition", "learning multiple layers of features from tiny images"]}
+  ],
+  "measurable": [
+    "Final and per-round test accuracy of FL, SL, SFL-V1, SFL-V2 on the file non-IID split and an IID split at a reduced identical budget, via a parameterised harness (experiments/).",
+    "Mean and std over at least 3 seeds for the main comparison.",
+    "Dirichlet alpha 0.1, 0.5, 1.0 and IID sweep for V1 and V2.",
+    "Local epochs 1 vs 2 sensitivity for an SFL variant.",
+    "Per-client label histograms of cifar0.1.txt (ast.literal_eval) and each Dirichlet partition, using torchvision CIFAR-10 labels.",
+    "Correctness script: client plus server composition equals the full ResNet18 forward, output shapes, each training index exactly once per partition, same seed gives the same result twice.",
+    "Wall-clock time per round per algorithm."
+  ],
+  "risks": [
+    "Reduced rounds and local epochs vs the repository's 200 rounds and 5 local epochs; single dataset and model; no published numbers to compare with.",
+    "The cut layer is just before the linear head, so SFL and FL differ little and conclusions about split position do not generalise.",
+    "A re-implemented harness may differ from the original global-state scripts (evaluation protocol, unweighted FedAvg).",
+    "Few seeds: differences within one standard deviation are not significant.",
+    "The provenance of cifar0.1.txt is unknown; it is identified by file name only.",
+    "Hyperparameters are not tuned per algorithm."
+  ]
+}

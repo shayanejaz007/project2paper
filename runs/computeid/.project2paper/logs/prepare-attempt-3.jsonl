@@ -1,0 +1,7 @@
+$ set -euo pipefail
+printf '#!/usr/bin/env bash\nexec %q %q "$@"\n' "$P2P_python" "$P2P_p2p/scripts/p2p.py" > p2p
+chmod +x p2p
+./p2p intake
+
+[exit 0]
+project ready in project/ (cloned files); 0 paper skill(s), 0 tool project(s), 0 reference(s) from your .bib

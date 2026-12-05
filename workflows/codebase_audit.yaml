@@ -1,0 +1,140 @@
+# Generic (non-science) example: the same Paper2Agent pattern applied to a code audit.
+#
+#   map the repo -> parallel specialist reviews per module (two different agents per module)
+#   -> one fixer per module -> FRESH independent QA verifier per module -> report writer
+#
+# Run:  project2paper run workflows/codebase_audit.yaml -p audit-out --set repo_url=https://github.com/you/app
+# Swap who does what without editing:  --assign quality_review=security_reviewer --model fixer=claude-opus-5-5
+
+name: codebase_audit
+description: >
+  Audit a repository module by module with specialist reviewers, produce patches, and accept a patch
+  only after an independent QA agent applies it and runs the tests.
+
+vars:
+  repo_url: {required: true, help: "git URL or local path to audit"}
+  repo_name: {default: "${repo_url|stem}"}
+  focus: {default: "security, correctness, performance", help: "what the reviewers prioritise"}
+  test_command: {default: "", help: "test command, e.g. 'npm test' or 'pytest -q' (agents detect it if empty)"}
+  model: {default: ""}
+
+max_parallel: 6
+
+preamble: |
+  Repository checkout (read-only for everyone except via patches): repo/${repo_name}
+  Audit focus: ${focus}. Test command: "${test_command}" (detect it if empty).
+
+agent_defaults:
+  model: "${model}"
+  tools: [Read, Glob, Grep, Bash, Write, Edit]
+
+agents:
+  shell: {kind: shell, role: coordinator}
+  mapper:
+    role: scanner
+    system_prompt: |
+      You map a codebase into reviewable modules. A module is a cohesive directory or feature area
+      small enough for one reviewer. Never modify the repository.
+  security_reviewer:
+    role: reviewer
+    system_prompt: |
+      You are an application-security reviewer. Find concrete, exploitable issues (injection, authz,
+      secrets, SSRF, unsafe deserialisation, dependency risks). Every finding cites file:line and a
+      minimal reproduction or reasoning. No speculative filler. Never modify the repository.
+  quality_reviewer:
+    role: reviewer
+    system_prompt: |
+      You review correctness, error handling, performance and maintainability. Cite file:line, explain
+      impact, and rank by severity. Never modify the repository.
+  fixer:
+    role: implementer
+    system_prompt: |
+      You turn accepted findings into minimal unified-diff patches against the repository. Do not edit
+      the checkout; write the patch file you own. Keep each change minimal and explain it.
+  qa_verifier:
+    role: verifier
+    system_prompt: |
+      You independently verify a patch you did not write: copy the repository to your scratch area,
+      apply the patch, run the test suite (and add a focused test where feasible), and decide
+      accept/reject with evidence. Never weaken tests to make a patch pass.
+  writer:
+    role: writer
+    tools: [Read, Glob, Grep, Write]
+    system_prompt: You write concise, decision-ready engineering reports from verified evidence only.
+
+stages:
+  - id: setup
+    tasks:
+      - id: clone
+        agent: shell
+        run: |
+          set -euo pipefail
+          mkdir -p repo reports reviews patches qa
+          [ -d "repo/${repo_name}" ] || git clone --depth 1 "${repo_url}" "repo/${repo_name}"
+      - id: map
+        agent: mapper
+        depends_on: [clone]
+        report: reports/module-map.md
+        owns: [reports/modules.json]
+        expects: [reports/modules.json]
+        checks: [{json: reports/modules.json, where: modules, nonempty: true}]
+        prompt: |
+          Write reports/modules.json as {"modules": [{"id": "snake_case", "paths": ["repo/${repo_name}/..."],
+          "summary": "..."}]} with 2-12 modules covering the code that matters for: ${focus}.
+
+  - id: review
+    description: two different specialist agents review every module in parallel
+    tasks:
+      - id: security_review
+        agent: security_reviewer
+        foreach: {file: reports/modules.json, path: modules, key: id}
+        owns: ["reviews/${key}/security.json"]
+        expects: ["reviews/${key}/security.json"]
+        prompt: |
+          Review module ${key} (${item.paths|json}). Write reviews/${key}/security.json:
+          {"findings": [{"id", "severity", "file", "line", "issue", "evidence", "fix_hint"}]}
+      - id: quality_review
+        agent: quality_reviewer
+        foreach: {file: reports/modules.json, path: modules, key: id}
+        owns: ["reviews/${key}/quality.json"]
+        expects: ["reviews/${key}/quality.json"]
+        prompt: |
+          Review module ${key} (${item.paths|json}). Write reviews/${key}/quality.json with the same schema
+          as a security review: {"findings": [...]}.
+
+  - id: fix
+    tasks:
+      - id: patch
+        agent: fixer
+        foreach: {file: reports/modules.json, path: modules, key: id}
+        owns: ["patches/${key}.diff", "patches/${key}.md"]
+        expects: ["patches/${key}.md"]
+        prompt: |
+          Read reviews/${key}/*.json. For high/critical findings write a unified diff patches/${key}.diff
+          (relative to repo/${repo_name}) and explain each change in patches/${key}.md. If nothing warrants
+          a change, write only patches/${key}.md saying so.
+
+  - id: verify
+    description: fresh QA agent per module, never the fixer (enforced)
+    tasks:
+      - id: qa
+        agent: qa_verifier
+        foreach: {file: reports/modules.json, path: modules, key: id}
+        independent_from: [patch]
+        pairs_with: patch
+        owns: ["qa/${key}"]
+        report: qa/${key}/verdict.json
+        checks: [{json: "qa/${key}/verdict.json", where: decision, nonempty: true}]
+        prompt: |
+          Verify patches/${key}.diff (if present) in a copy under qa/${key}/work. Write qa/${key}/verdict.json:
+          {"decision": "accept"|"reject"|"no_change", "tests_run": "...", "evidence": "..."}
+
+  - id: report
+    tasks:
+      - id: write_report
+        agent: writer
+        owns: [AUDIT_REPORT.md]
+        expects: [AUDIT_REPORT.md]
+        prompt: |
+          Write AUDIT_REPORT.md: executive summary, per-module findings by severity, accepted patches
+          (from qa/*/verdict.json only) and rejected ones with reasons, and next steps.

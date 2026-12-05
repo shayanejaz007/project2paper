@@ -1,0 +1,80 @@
+$ python3 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/paper2mcp/scripts/verify_workflow.py' --project-root . --through extraction --report reports/workflow-validation.json
+[exit 0]
+{
+  "validator": "paper2agent-workflow",
+  "schema_version": 1,
+  "success": true,
+  "through": "extraction",
+  "errors": [],
+  "passed_assignments": [
+    {
+      "role": "environment",
+      "task": "project",
+      "run_id": "environment-attempt-1"
+    },
+    {
+      "role": "executor",
+      "task": "tissue_downstream_readme",
+      "run_id": "execute-tissue-downstream-readme-attempt-1"
+    },
+    {
+      "role": "executor",
+      "task": "tissue_upstream_test",
+      "run_id": "execute-tissue-upstream-test-attempt-1"
+    },
+    {
+      "role": "implementer",
+      "task": "tissue_downstream",
+      "run_id": "implement-tissue-downstream-attempt-1"
+    },
+    {
+      "role": "implementer",
+      "task": "tissue_upstream",
+      "run_id": "implement-tissue-upstream-attempt-1"
+    },
+    {
+      "role": "scanner",
+      "task": "project",
+      "run_id": "scan-attempt-1"
+    }
+  ],
+  "exclusions": [],
+  "scope": "Validates recorded state and artifact consistency; does not authenticate host identities or establish numerical/scientific correctness.",
+  "expected_assignments": [
+    {
+      "role": "environment",
+      "task": "project"
+    },
+    {
+      "role": "executor",
+      "task": "tissue_downstream_readme"
+    },
+    {
+      "role": "executor",
+      "task": "tissue_upstream_test"
+    },
+    {
+      "role": "implementer",
+      "task": "tissue_downstream"
+    },
+    {
+      "role": "implementer",
+      "task": "tissue_upstream"
+    },
+    {
+      "role": "scanner",
+      "task": "project"
+    }
+  ],
+  "active_tutorials": [
+    "tissue_downstream_readme",
+    "tissue_upstream_test"
+  ],
+  "active_modules": [
+    "tissue_downstream",
+    "tissue_upstream"
+  ],
+  "project_root": "C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue",
+  "state": "C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue\\reports\\agent-runs.json"
+}
+
