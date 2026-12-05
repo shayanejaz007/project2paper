@@ -20,7 +20,7 @@ TOP = "project2paper-tissue"
 
 FILES = ["README.md", "REPRODUCE.md", "PROJECT_SUMMARY.md", "CHANGES.md", "pyproject.toml", "uv.lock",
          "setup.sh", "setup.ps1", "p2p.ps1", ".env.example", ".gitignore", ".gitattributes", "make_submission.py",
-         "project2paper_overview.tex", "project2paper_overview.pdf", "collect_papers.py"]
+         "collect_papers.py"]
 # submission/ holds every generated paper as PDF (refreshed by collect_papers.py)
 DIRS = ["project2paper", "presets", "workflows", "tests", "examples", "validation", "report", "submission"]
 # agent runs: what each one recorded (ledger, reports, logs, stage markers, delivered outputs)

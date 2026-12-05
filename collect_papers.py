@@ -21,8 +21,6 @@ PAPERS = [
      "with experiments and code tests run on the local GPU."),
     ("04_computeid_sdk_paper.pdf", "runs/computeid/paper/computeid_paper.pdf",
      "The first test run of project2paper, on github.com/trustedaicompute-ops/computeid-sdk."),
-    ("05_project2paper_overview.pdf", "project2paper_overview.pdf",
-     "Overview of project2paper for the professor, including how to run it."),
 ]
 
 

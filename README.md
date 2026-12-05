@@ -1,10 +1,6 @@
 # project2paper
 
-> **Course project (TISSUE reproduction):** start with [REPRODUCE.md](REPRODUCE.md) for exact commands from a
-> fresh environment, [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) for the architecture, contributions and results, and
-> [CHANGES.md](CHANGES.md) for what changed since release 1.0.0. Every generated paper is in
-> [submission/](submission/) as a PDF, and [submission/sample_repos.txt](submission/sample_repos.txt) lists
-> the repositories they were made from with the exact commands.
+
 
 ## Quick start after cloning (sign in with your own Claude account)
 
