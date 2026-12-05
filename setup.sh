@@ -37,6 +37,9 @@ fi
 echo "==> installing project2paper + Claude Agent SDK + uv + test tools"
 .venv/bin/python -m pip install -q --upgrade pip
 .venv/bin/python -m pip install -q -e ".[dev]"
+# pin every package to uv.lock now; otherwise the first `uv run` re-syncs .venv in the middle of a run
+echo "==> pinning packages to the versions in uv.lock"
+.venv/bin/uv sync --all-extras --inexact --quiet
 
 if [ ! -f .env ]; then cp .env.example .env; echo "==> created .env (optional: keys can live there instead of project2paper login)"; fi
 
