@@ -1,0 +1,1 @@
+{"id":"dirichlet_sweep_v1","status":"failed","summary":"Attempt 2: relaunched SFL-V1 for alpha 0.1 and 0.5 (two at a time) with the same harness. After about 28 min neither process had printed a client-size line or a round, because the shared GPU and CPU were saturated by about 40 other GPU processes. Stopped at the time limit. No result.json and no numbers."}

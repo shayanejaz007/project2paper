@@ -1,0 +1,5 @@
+$ ./p2p numbers --strict && ./p2p cite-check && ./p2p report
+[exit 0]
+numbers check passed: every decimal, percentage and large count traces to evidence (1035 recorded values)
+cite check passed: 32 distinct paper(s) cited out of 35 in the library, all resolved
+report: reports/paper-report.md; package: dist/split-federated-learning-paper.zip (sha256 947c7bcf28f3)

@@ -1,0 +1,103 @@
+{
+"thesis": "On the bundled TISSUE test data, TISSUE's 67% calibrated intervals for held-out plp1 cover at least their nominal level, and an agent-built MCP pipeline reproduces the direct run exactly, though only after an integrity failure forced file ownership and an environment fix.",
+"story": "TISSUE calibrates prediction intervals for spatial gene expression imputed from scRNA-seq, and multi-agent workflows such as Paper2Agent promise to turn such methods into reusable tools. Two questions remain for a single published method: do the intervals reach their nominal coverage on the shipped test data, and does an agent-built pipeline give the same numbers as a direct run? This course reproduction study holds out plp1 and runs TISSUE (SpaGE, fixed_radius graph, kmeans_gene_cell calibration, alpha 0.23) three ways: directly (A), by agent tutorial execution (B) and with agent-built MCP tools (C). plp1 intervals cover 0.859912 of cells against a nominal 0.77, the calibration genes average 0.788688, and A, B, C agree per cell with a maximum difference of 0.0; a changed CV seed is detected. The first pipeline run failed its integrity check, which led to enforced file ownership and a fixed environment step.",
+"contributions": [
+"A reproduction of TISSUE's interval coverage for held-out plp1 on the bundled test data (e1, e3), with point-prediction quality reported alongside (e5).",
+"An exact-agreement validation of three computations of the same analysis, with a negative control showing the comparison detects a difference (e11, e12, e15).",
+"A description of the multi-agent pipeline (stages, file ownership, hash ledger, independent verifiers) adapted from Paper2Agent, with an honest account of its first-run failure and the fixes (e20, e22, e24)."
+],
+"terminology": {
+"TISSUE": "TISSUE",
+"held-out gene": "held-out gene (plp1)",
+"coverage": "interval coverage (fraction of cells whose measured expression lies inside the interval)",
+"nominal level": "nominal level (0.77, i.e. 1 - alpha with alpha 0.23)",
+"direct run": "computation A",
+"tutorial execution": "computation B",
+"MCP tools": "computation C",
+"pipeline": "the pipeline (adapted Paper2Agent workflow)",
+"integrity check": "workflow integrity check",
+"negative control": "negative control (CV seed 7 instead of 444)"
+},
+"headline_numbers": ["e1", "e3", "e12"],
+"sections": {
+"introduction": {
+"purpose": "Motivate the two questions, state that this is a reproduction and credit TISSUE and Paper2Agent to their authors, and preview findings.",
+"points": [
+"Imputing spatial gene expression from scRNA-seq needs uncertainty estimates; TISSUE provides calibrated intervals.",
+"Agent workflows convert papers into tools, but whether they reproduce results exactly and what failures occur is rarely reported.",
+"Research question: nominal coverage on bundled data for held-out plp1; exact reproduction by an agent-built pipeline.",
+"Summary of findings: coverage 0.859912 vs 0.77, calibration genes 0.788688, exact identity of A, B, C, and a failed first pipeline run.",
+"Contributions and paper outline."
+],
+"use": ["sun2024tissue", "abdelaal2020spage", "miao2025paper2agent", "miao2026reimagining", "e1", "e3", "e12"]
+},
+"related_work": {
+"purpose": "Place the study among spatial imputation, interval calibration, agentic paper-to-tool conversion and reproducibility work.",
+"themes": [
+{"theme": "Spatial transcriptomic gene imputation and its uncertainty", "keys": ["abdelaal2020spage", "biancalani2021deep", "lopez2019joint", "chen2021stplus", "li2024spadit", "li2025spaim", "yan2024integration", "stahl2025refinement", "sun2024tissue", "sun2024single", "zhang2026detection"], "our_difference": "We do not propose a method; we check coverage of one existing method (TISSUE with SpaGE) on its bundled data."},
+{"theme": "Conformal and distribution-free prediction intervals", "keys": ["shafer2007tutorial", "lei2017distribution", "angelopoulos2023conformal", "barber2019limits", "bian2022training", "barber2023conformal", "braun2025conditional", "kaiser2025tutorial", "taquet2022mapie"], "our_difference": "We measure empirical coverage of TISSUE's intervals on one held-out gene rather than studying guarantees or diagnostics in general."},
+{"theme": "Agents that turn papers and code into tools (Paper2Agent, MCP)", "keys": ["miao2025paper2agent", "miao2026reimagining", "hou2026model", "singh2025survey", "wolflein2025llm", "xiao2024cellagent", "gao2024empowering", "liu2026longverse"], "our_difference": "We adapt the Paper2Agent workflow to one method and report its validation and failures; we do not evaluate the framework generally."},
+{"theme": "Multi-agent LLM systems, failures and governance", "keys": ["he2025llm", "tawosi2025almas", "kumar2026agentforge", "vieira2026catalogue", "zhu2025where", "reid2025risk", "margalit2026governed", "kong2026ai"], "our_difference": "Our pipeline failure (changed artifact, missing dependency) is a concrete case that motivated enforced file ownership."},
+{"theme": "Reproducibility and agent reproduction benchmarks", "keys": ["collaboration2015estimating", "siegel2024core", "kapoor2024ai", "zhao2025automated", "li2026reprorepo", "anon2025lmr", "nguyen2026replicatorbench", "falck2026training", "baek2026automated", "mohammadi2025evaluation"], "our_difference": "We use exact per-cell identity against a direct run with a negative control on one analysis, not a benchmark."}
+]
+},
+"method": {
+"purpose": "Describe the analysis under study and the multi-agent pipeline, with no results.",
+"points": [
+"TISSUE configuration: commit 2dd4bd2, bundled data (3405 spatial cells, 1000 scRNA-seq cells, 32 shared genes), hold out plp1, SpaGE (10 folds, n_pv=10), fixed_radius graph (15 neighbours), kmeans_gene_cell calibration (k=4, k2=2), 67% intervals (alpha 0.23).",
+"Three computations: A direct script, B agent tutorial execution, C agent-built MCP tools; comparison with tolerance 1e-9 per cell and a negative control with CV seed 7.",
+"Pipeline stages: inspect repository, build environment, execute tutorials, wrap as MCP tools with tests, validate clean install.",
+"Coordinator mechanics: assignments passed to agents, file ownership per stage, ledger of SHA-256 hashes of outputs, independent verifier agents, workflow integrity check that recomputes hashes.",
+"Adaptation from Paper2Agent; enforced ownership and fixed environment step added after run 1."
+],
+"use": ["sources/results/tissue_direct_run.py", "sources/results/compare_runs.py", "sources/results/VALIDATION.md", "sources/results/pipeline_evidence", "project/"]
+},
+"experiments": {
+"purpose": "Report measured results: coverage of the held-out gene, agreement of A, B, C with negative control, and pipeline run outcomes. This is a reproduction on one gene and one dataset using recorded runs; no new experiments.",
+"points": [
+"Coverage: plp1 0.859912 (2928 of 3405) vs nominal 0.77, +0.089912; calibration genes mean 0.788688, +0.018688; median width 7.262453.",
+"Point prediction is weak: Pearson 0.309694, Spearman 0.207297, MAE 2.395890.",
+"Exact agreement: max abs difference 0.0 for A vs B and A vs C over 3405 cells, tolerance 1e-9 (Table 1).",
+"Negative control: seed 7 shifts bounds by up to 1.211189, coverage 0.857562, predictions unchanged (difference 0.0); the comparison detects it.",
+"Pipeline runs (Table 2): run 1 failed integrity check (SHA-256 mismatch on environment requirements, 16 attempts, 2.2478 USD); wpca omitted; run 2 passed with 8 assignments (19 attempts, 2.6293 USD); wpca, harmonypy, spatialde installed; a 5-hour usage limit forced second attempts for two executor stages; run 1 tissue_downstream verifier: 30 tests passing."
+],
+"use": ["e1","e2","e3","e4","e5","e6","e7","e8","e9","e10","e11","e12","e13","e14","e15","e16","e17","e18","e19","e20","e21","e22","e23","e24","e25","t1","t2"]
+},
+"discussion": {
+"purpose": "Interpret, then state limitations once, then future work.",
+"points": [
+"Intervals are conservative for plp1 and slightly above nominal on average over calibration genes; weak point predictions coexist with wide intervals.",
+"Exact identity shows the agent-built tools wrap the code faithfully; the integrity failure shows why file ownership and checks matter.",
+"Limitations (once): one gene, one dataset, one method; identical package versions across environments so identity is expected; no published numbers to compare; no per-gene spread or coverage confidence interval; Tangram and gimVI not installed or validated; run costs not controlled (different Python versions, usage-limit pause).",
+"Future work: more genes and datasets, per-gene coverage spread, varied package versions, Tangram and gimVI."
+]
+},
+"conclusion": {
+"purpose": "Restate answer to both questions briefly.",
+"points": ["plp1 coverage 0.859912 above nominal 0.77, calibration genes 0.788688.", "A, B, C identical per cell; pipeline passed only after enforced ownership and environment fix.", "Credit to TISSUE and Paper2Agent authors."]
+}
+},
+"placement": {
+"TISSUE configuration and data": "method only",
+"pipeline stages, ownership, ledger, verifiers": "method only",
+"coverage, metrics and all detailed numbers": "experiments only",
+"negative control results": "experiments only (design in method)",
+"pipeline run failures, costs, usage limit": "experiments only; the fix is described in method in one sentence without numbers",
+"limitations": "discussion only",
+"prior work": "related_work only",
+"headline numbers (e1, e3, e12)": "abstract, introduction, conclusion"
+},
+"length": {"introduction": 650, "related_work": 750, "method": 1000, "experiments": 900, "discussion": 500, "conclusion": 170},
+"leave_out": [
+"Any claim of novelty for TISSUE, the pipeline or results.",
+"Claims about TISSUE coverage in general or on other genes, datasets or methods.",
+"Claims that coverage is exactly nominal.",
+"Claims about accuracy of predictions beyond reported correlations.",
+"Robustness across package versions.",
+"Comparison with published numeric results.",
+"Tangram and gimVI results.",
+"Naming which stage edited the requirements file.",
+"Cost comparison between runs as a controlled result.",
+"Any figures."
+]
+}

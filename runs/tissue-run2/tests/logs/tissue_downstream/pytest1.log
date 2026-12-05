@@ -1,0 +1,60 @@
+                return {t.name: t for t in await c.list_tools()}
+        s = asyncio.run(go())[T].inputSchema
+        assert set(s["required"]) == {"adata_path", "condition", "group1", "group2"}
+>       assert all("description" in p for p in s["properties"].values())
+E       assert False
+E        +  where False = all(<generator object test_schema.<locals>.<genexpr> at 0x000001A898B43D10>)
+
+tests\code\tissue_downstream\test_tissue_test_multiple_imputation.py:79: AssertionError
+============================== warnings summary ===============================
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+  C:\Users\tariq\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\abc.py:123: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+  
+  For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+  
+  For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+  
+    return _abc_subclasscheck(cls, subclass)
+
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\llvmlite\binding\ffi.py:175: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+
+tests/code/tissue_downstream/test_tissue_test_multiple_imputation.py::test_changed_test_matches_direct_upstream[wilcoxon_greater]
+tests/code/tissue_downstream/test_tissue_test_multiple_imputation.py::test_changed_test_matches_direct_upstream[wilcoxon_greater]
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\numpy\lib\nanfunctions.py:1741: RuntimeWarning: invalid value encountered in subtract
+    np.subtract(arr, avg, out=arr, casting='unsafe', where=where)
+
+tests/code/tissue_downstream/test_tissue_test_multiple_imputation.py::test_schema
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\tests\code\tissue_downstream\test_tissue_test_multiple_imputation.py:77: FastMCPDeprecationWarning: Accessing `Tool.inputSchema` is deprecated; MCP SDK v2 renamed this field to `input_schema`. Update your code to read `.input_schema` instead.
+    s = asyncio.run(go())[T].inputSchema
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py::test_reference
+FAILED tests/code/tissue_downstream/test_tissue_compute_weighted_pca.py::test_changed_inputs_match_direct[kw2]
+FAILED tests/code/tissue_downstream/test_tissue_detect_uncertain_cells.py::test_reference_stratified_otsu
+FAILED tests/code/tissue_downstream/test_tissue_test_multiple_imputation.py::test_schema
+4 failed, 20 passed, 18 warnings in 49.61s

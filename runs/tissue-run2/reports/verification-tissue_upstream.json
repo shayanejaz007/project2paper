@@ -1,0 +1,39 @@
+{
+ "module": "tissue_upstream",
+ "implementation_run": "reports/implementation-tissue_upstream.json (attempt 1)",
+ "verifier": "fresh test_verifier",
+ "production_files": {
+  "src/tools/tissue_upstream.py": "dc6136b63d2e8974e865e168b3ee49a9e15e39f4f6c56258f060451272e7e602"
+ },
+ "read_only_shared_dependencies": [
+  "repo/TISSUE/tissue/main.py"
+ ],
+ "source_call_review": "Both tools call tissue.main.load_paired_datasets/preprocess_data/predict_gene_expression and build_spatial_graph/conformalize_spatial_uncertainty/conformalize_prediction_interval directly; no reimplemented science. Wrapper logic: gene lowercasing, target holdout (mirrors notebooks/readme_upstream/run_readme_upstream.py), CSV of mean widths.",
+ "scientific_comparisons": "Chained output compared to notebooks/readme_upstream/data/readme_upstream_result.h5ad: predictions/lo/hi/uncertainty/score/error/groups obsm all allclose (rtol 1e-4), plp1 coverage 0.8599, Pearson 0.3097, mean plp1 width 7.578.",
+ "changed_input_checks": "knn method + different target vs direct upstream; n_pv change; alpha 0.5 narrows widths; graph_method fixed/n_neighbors=10 vs direct upstream",
+ "error_checks": "unknown gene, missing file, invalid method, missing h5ad, bad obsm key, invalid graph_method all raise MCP tool errors; inputs unchanged (sha256); repeated calls give distinct artifacts",
+ "repairs": [
+  "knn method failed (knn_impute requires n_neighbors): added knn_n_neighbors param (default 50)",
+  "graph_method Literal listed invalid 'knn'; replaced by upstream's fixed/delaunay/delaunay_radius/radius/fixed_radius",
+  "grouping_method Literal listed unimplemented methods; restricted to kmeans_gene_cell/none",
+  "output_dir lost its schema description with str|None; changed to str default ''"
+ ],
+ "attempts": {
+  "tissue_predict_gene_expression": 3,
+  "tissue_calibrate_prediction_intervals": 3
+ },
+ "commands": [
+  {
+   "cmd": "TISSUE-env/Scripts/python -m pytest tests/code/tissue_upstream -q",
+   "exit": 0,
+   "result": "15 passed",
+   "log": "tests/logs/tissue_upstream/pytest3.log"
+  }
+ ],
+ "test_totals": {
+  "passed": 15,
+  "failed": 0
+ },
+ "exclusions": [],
+ "limitations": "tangram method and dbscan/other grouping untested (tangram needs extra deps; not run upstream). Wrapper does not seed global RNG, but results matched the seeded reference. mean_interval_width in return averages over all 32 prediction columns (target + CV genes). Stdio packaging check left to coordinator integration; acceptance cases not yet run through verify_mcp_server.py."
+}

@@ -1,0 +1,34 @@
+\section{System Design}
+\label{sec:method}
+
+ComputeID issues passports to the parties in an AI compute chain and lets any party check them. The design has a hosted backend, which holds the cryptography, the audit trail and the Trust Score computation, and a Python client, the SDK (\texttt{computeid.py} v2.0.0), which is the object of study in this paper. The SDK is a single module of 381 lines with 4 classes, 34 public methods and 17 distinct HTTP endpoints (7 GET, 6 POST, 4 DELETE). This section follows a request through the client: the passport model, the request layer and its error model, the verification rule, the remaining interfaces and the design history.
+
+\subsection{Passport model}
+
+A passport is a server-issued record with an identifier, a status and a classical and a post-quantum signature. There are three passport types. A \emph{DevicePassport} identifies hardware such as a GPU or server and is registered with a name, a device category and an optional attestation type. An \emph{AgentPassport} identifies an AI agent and carries a list of capability strings, for example \texttt{read} or \texttt{invoke:llm}; these capabilities act as the agent's permission certificate, and \texttt{check\_agent\_capability} asks the server whether a named capability is held. A \emph{WorkloadPassport} identifies a bounded execution instance such as a container, batch job or GPU task, with an optional start time, expected duration and parent device. All three types share one interface of register, verify and revoke calls, so a verifier treats a device, an agent and a workload uniformly.
+
+The audit trail is the server-side action log. The SDK writes to it through one call, \texttt{log\_agent\_action}, which posts an action name, a details object and an outcome (default \texttt{success}) for an agent passport. The SDK reads no log back and holds no log state.
+
+\subsection{Request layer and error model}
+
+\texttt{ComputeIDClient} routes every endpoint through one private request method. It sends an \texttt{X-API-Key} header when a key is set, uses a default timeout of 15 seconds, and reuses one \texttt{requests.Session}, which the caller may supply. The three \texttt{GET .../verify} routes are public: the request method is told that no key is required, matching the server's choice that verification is unauthenticated. Every other endpoint requires a key, and if the client was built without one the call fails locally with \texttt{ComputeIDError} before any request is sent.
+
+The error model has a single exception type. A network failure (including timeout) and any HTTP status of 400 or above are mapped to \texttt{ComputeIDError}, which carries the status code and, when the body is JSON, the parsed body; the message prefers the server's \texttt{error} or \texttt{detail} field. A 204 or empty body returns \texttt{None}, and a successful response whose body is not JSON also raises \texttt{ComputeIDError}. The reason for this design is that an identity check must never turn a failed lookup into a silent answer: a caller sees either the server's response or a typed error.
+
+\subsection{Live verification}
+
+The central design decision is that the client keeps no trust state. \texttt{AgentPassport.is\_trusted()} performs a fresh \texttt{GET /v1/agents/:id/verify} on every call and returns true only if three conditions hold together: the classical signature flag \texttt{signature\_valid} is true, the post-quantum flag \texttt{pq\_signature\_valid} is true, and the status equals \texttt{active}. A missing flag counts as false. \texttt{PassportOffice.is\_trusted(passport\_id)} applies the same rule through the client. The \texttt{AgentPassport} object stores only the last response it received, which \texttt{verify()} overwrites, and the decision is never read from that stored copy.
+
+\texttt{PassportOffice} is the organisation-level tracker. It stores a set of passport identifiers and nothing else. Its \texttt{get\_active\_agents()} sends one verify request for each tracked identifier, returns the responses whose status is \texttt{active}, and skips an identifier that raises \texttt{ComputeIDError} rather than treating it as active. Listing $N$ agents therefore costs $N$ requests. This is the price of the design: the SDK trades one request per check for a decision that reflects the server's state at the moment of the call, so a revocation issued elsewhere is seen on the next check.
+
+The SDK does not verify signatures. It trusts the two flags that the server returns, so the rule above is a policy over server-attested facts, not a cryptographic check performed by the client.
+
+\subsection{Further interfaces and backend cryptography}
+
+The SDK also exposes a contextual Trust Score, a trust graph and a revocation-impact query. \texttt{get\_trust\_score(passport\_id, action)} posts the passport and the intended action and returns one of \texttt{ALLOW}, \texttt{CONDITIONAL\_ALLOW} and \texttt{DENY}; the backend computes the score, and its formula is not part of the SDK. \texttt{create\_relationship} and \texttt{revoke\_relationship} manage directed edges (\texttt{owns}, \texttt{delegates\_to}, \texttt{runs\_on}, \texttt{operates}) between passports, and \texttt{get\_revocation\_impact} previews the effect of revoking a passport. These calls are not evaluated here.
+
+All signing happens in the backend. Its documentation describes a dual RSA-2048 and ML-DSA-65 signature on agent passports \citep{ducas2018crystals}, though the README and whitepaper name different parameter sets. The SDK source contains no signing, hashing or hardware-attestation code.
+
+\subsection{Design history}
+
+Versions of the SDK before 2.0.0 were local in-memory simulations. In 1.x, issuing a passport made no network call, and \texttt{is\_trusted()}, \texttt{revoke()} and \texttt{log\_action()} read or wrote attributes of a local Python object, while the organisation tracker was a dictionary. A 1.x check therefore reported a fact the calling process had itself recorded. Version 2.0.0 is a breaking rewrite in which every method issues a real HTTP request, local trust mathematics and the boolean capability bundle were removed, and the device and workload passports and the Trust Score, trust graph and revocation-impact calls were added. We call the 1.x check, which reads only the status and flags saved at issuance, the \emph{local-flag baseline}; Section~\ref{sec:experiments} uses it as the point of comparison.

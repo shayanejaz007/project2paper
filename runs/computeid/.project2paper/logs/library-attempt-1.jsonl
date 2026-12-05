@@ -1,0 +1,3 @@
+$ ./p2p lit-merge
+[exit 0]
+library: 60 citable paper(s) -> literature/library.json, paper/refs.bib

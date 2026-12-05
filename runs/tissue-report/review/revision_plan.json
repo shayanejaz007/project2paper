@@ -1,0 +1,122 @@
+{
+  "sections": [
+    {
+      "id": "abstract",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The abstract ends with \"Agent-built tools can reproduce a published analysis exactly, provided the pipeline is verified.\" and the abstract also says \"so coverage meets the nominal level\". Both generalise from one gene, one dataset, one repository and identical environments. The first is an existence claim from a single instance, and the \"provided the pipeline is verified\" clause is not tested, since no unverified pipeline was run. The Discussion concedes that the repaired workflow was tested on the case that motivated the repair.",
+          "evidence": "",
+          "suggested_fix": "Rewrite the final sentence to the instance: \"For this repository, the repaired pipeline's tools reproduced the direct run exactly.\" Restrict the coverage sentence to plp1 on the bundled data."
+        }
+      ]
+    },
+    {
+      "id": "related_work",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The related work is much longer than the 8-page report needs. It has five paragraphs and about 40 citations, many only loosely connected (SpaDiT, SpaIM, stPlus, MAPIE tutorials, NanoGPT benchmarks, GitHub-issue benchmarks, shared-memory governance). Several sentences are catalogue-style (\"X study Y, Z propose W\") and are not synthesised into what this study needs. Several paragraphs end with defensive statements (\"We propose no predictor\", \"We do not extend the theory\", \"we do not evaluate the framework in general\", \"It is a reproduction, not a benchmark\").",
+          "evidence": "",
+          "suggested_fix": "Cut to the works that bear on the study (TISSUE, SpaGE/Tangram/gimVI, conformal basics and conditional-coverage limits, Paper2Agent, MCP, CORE-Bench, multi-agent failure papers). Fold the disclaimers into a single scope statement in the Introduction, and delete the rest."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"The server exposes six tools; two are used here, one that predicts expression with SpaGE and one that builds the graph, calibrates and returns intervals.\" The count of six is not stated in any recorded source.",
+          "evidence": "sources/results/comparison/comparison.json lists only the predict and calibrate tool calls; sources/results/pipeline_evidence/run1_wpca_evidence.md describes three downstream tools but no total for the delivered server.",
+          "suggested_fix": "Drop \"six\" (write \"The server exposes further tools; two are used here ...\") or cite a source that records the tool count."
+        },
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"the paper2mcp workflow of project2paper\" names a tool of the paper-production workflow in paper text.",
+          "evidence": "Author's brief describes it as a paper2mcp workflow adapted from Paper2Agent; naming project2paper borders on process leakage.",
+          "suggested_fix": "Write \"a multi-agent workflow adapted from Paper2Agent\" without naming project2paper."
+        },
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The description of file ownership is inconsistent with the story told elsewhere. The Method says every task already declares the paths it owns and that an agent \"may create or modify only those paths\". The Method and Experiments then say that enforced file ownership was a fix introduced after run 1. A reader cannot tell what ownership meant before (declared but unenforced?) and what changed. Also, the evidence file states that the integrity check does not name the stage that edited the requirements file, yet the paper says \"a later stage edited a file it did not own\" and \"a changed artifact outside the owning stage\" as fact.",
+          "evidence": "",
+          "suggested_fix": "State in one sentence that ownership was declared in run 1 but not enforced, and that run 2 enforces it. Phrase the run 1 fault as what the check recorded (a SHA-256 mismatch on the environment requirements file after its task finished), and attribute the edit to a later stage only as the authors' account."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "Reproducibility details are incomplete. Computation B is only described as an agent's execution of the README's upstream tutorial, and the exact tutorial parameters are not given. Which two of six MCP tools were used is described only generically. The calibration and uncertainty-score definitions are summarised in a sentence with \"in the spirit of split conformal prediction\", which a reader cannot reproduce or judge. The paper does not say whether A and B/C share a random seed other than the CV seed, or why SpaGE is deterministic here.",
+          "evidence": "",
+          "suggested_fix": "Add the tool names, the call parameters and the commit or version of the MCP server in a short list. Cite Sun et al. for the uncertainty-score and calibration definition instead of paraphrasing it loosely."
+        }
+      ]
+    },
+    {
+      "id": "experiments",
+      "issues": [
+        {
+          "from": "peer_review",
+          "severity": "major",
+          "problem": "The coverage conclusion rests on a single held-out gene, and the \"calibration genes\" mean of 0.788688 is presented as supporting evidence that \"coverage reaches the nominal level ... for both quantities\". The calibration genes are the genes the intervals were calibrated on, so their coverage is in-sample and is expected to sit near nominal. It is not independent evidence about held-out behaviour. The paper never says clearly that this number is in-sample. It also pools coverage over genes with no spread.",
+          "evidence": "",
+          "suggested_fix": "In Method and in Q1, state explicitly that the calibration-gene coverage is computed on the genes used for calibration, so it is a consistency check and not a held-out test. Make plp1 (0.859912) the only held-out evidence. Reword \"for both quantities\" accordingly."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The negative control is only run on the MCP tools (C). Method line on the control says the seed affects only calibration, and the Experiments section reports that predictions are unchanged. Yet the paper concludes in the Summary that \"the agreement is a property of the computation and not of an insensitive comparison\", which is a loose claim. The control shows the comparison detects a seed change in C, not that A and B would show a difference in any other kind of fault. The claim in Q2 that \"A coverage comparison alone would barely register this change\" is a fair point, but it is about a 0.002349 shift and is not tested against any alternative metric.",
+          "evidence": "",
+          "suggested_fix": "Say plainly that the control was applied to C and that it demonstrates sensitivity to calibration-seed changes. Drop or soften the Summary sentence."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "Table 3 and the run-2 account use spend and token counts that the paper itself says are not comparable. Run 2 also used a different Python version (3.10.22 vs 3.11.17 in the evidence file), which the main text mentions only indirectly as \"the environment differed\" in the Discussion. This undercuts the statement that both environments used identical package versions unless the paper says exactly what differs.",
+          "evidence": "",
+          "suggested_fix": "Either drop the spend and token columns or keep them with the caveat. State the Python-version difference once in the Limitations and reconcile it with the \"identical package versions\" claim."
+        }
+      ]
+    },
+    {
+      "id": "discussion",
+      "issues": [
+        {
+          "from": "fact_check",
+          "severity": "minor",
+          "problem": "\"which supports building ownership and hash checks into such pipelines\" generalises from a single repository and two runs.",
+          "evidence": "Evidence covers one workflow, runs 1 and 2 (sources/results/pipeline_evidence/).",
+          "suggested_fix": "Soften to \"is consistent with building ownership and hash checks into such pipelines\"."
+        },
+        {
+          "from": "peer_review",
+          "severity": "minor",
+          "problem": "The Discussion offers an explanation for plp1 coverage above nominal (calibration scores pooled over better-predicted genes do not match the error scale of a poorly predicted gene) and the Experiments section says the wide intervals are \"consistent with coverage above nominal for a poorly predicted gene\". Neither is tested. Conservative coverage for one gene could equally come from the intervals being generally conservative. The paper partly flags this (\"We did not test this explanation\") but the Experiments text states it as an interpretation. The claim that this \"fits the design of the method\" is also not supported by a cited statement of what Sun et al. guarantee.",
+          "evidence": "",
+          "suggested_fix": "Move the explanation to the Discussion only, mark it as a hypothesis, and cut the sentence in Q1. Remove \"fits the design of the method\" unless it is tied to a citation."
+        }
+      ]
+    }
+  ],
+  "general": [
+    {
+      "from": "fact_check",
+      "severity": "minor",
+      "problem": "Identity tolerance is worded inconsistently: method says \"at most $10^{-9}$\", experiments says \"below a tolerance of 1e-9\".",
+      "evidence": "sources/results/comparison/comparison.json: tolerance 1e-09 (identical_within_tol).",
+      "suggested_fix": "Use one wording, e.g. \"at most 1e-9\", in both sections."
+    },
+    {
+      "from": "peer_review",
+      "severity": "minor",
+      "problem": "The headline numbers (0.859912, 0.788688, max difference 0.0) appear in the abstract, the introduction (twice), Experiments Q1, the Experiments summary, the Discussion and the Conclusion. The statement that the study proposes no new method is repeated in the abstract, introduction (twice), Method, Experiments and related work. The Experiments summary and the Conclusion mostly restate the abstract.",
+      "evidence": "",
+      "suggested_fix": "Keep the numbers in the abstract and in Q1/Q2. In the Introduction give one summary sentence without repeating digits. Delete the \"Summary of results\" subsection, and shorten the Conclusion to the answers and the next step."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "section": "discussion",
+ "actions": [
+  {
+   "issue": "which supports building ownership and hash checks",
+   "action": "fixed",
+   "detail": "Softened to 'is consistent with building'."
+  },
+  {
+   "issue": "explanation for plp1 coverage untested; 'fits the design of the method' unsupported",
+   "action": "fixed",
+   "detail": "Removed 'fits the design' claim; framed the pooled-calibration explanation as a hypothesis alongside the alternative of generally conservative intervals. The sentence in the Experiments section (Q1) is outside this assignment's ownership and still needs cutting by that section's owner."
+  }
+ ]
+}

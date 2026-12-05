@@ -1,0 +1,30 @@
+{
+ "section": "experiments",
+ "actions": [
+  {
+   "issue": "headline claim",
+   "action": "fixed",
+   "detail": "Q4, table caption and summary reworded: near chance at 15 rounds/1 epoch, gaps budget-specific, runs unstable using best-round values."
+  },
+  {
+   "issue": "SFL-V1 > SFL-V2 single seed",
+   "action": "fixed",
+   "detail": "Q5 states single-draw ordering, opposite at repository seed 1234, 3-seed means, matching statistics did not give matching accuracy; 'steadily'/'at every skew level' removed (abstract/conclusion belong to other sections)."
+  },
+  {
+   "issue": "harness faithfulness",
+   "action": "declined",
+   "detail": "Method-section issue; not editable here. Experiments text already says 'harness' where relevant; reported to coordinator."
+  },
+  {
+   "issue": "IID noise vs SL lead",
+   "action": "fixed",
+   "detail": "Q3 and summary state SL ahead ~9 points, FL/V1/V2 within seed variation; caveat kept short."
+  },
+  {
+   "issue": "presentation",
+   "action": "fixed",
+   "detail": "Checks table grouped; heatmap panels labelled (a)-(e) at larger width; epochs text paragraph shortened; TV definition in method is another section's edit (declined here, kept the setup definition)."
+  }
+ ]
+}

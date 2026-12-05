@@ -1,0 +1,5 @@
+dirichlet_sweep_v1: NOT COMPLETED. See log_dir0.1.txt, log_dir0.5.txt for raw output.
+Only round 1 finished for alpha 0.1 (shard_mean=10.00, global=10.00, t=2654s) and alpha 0.5 (13.21, t=2656s); alpha 1.0 produced no round.
+Launched 20:57 EST; stopped ~21:58 with no further round in >13 min; GPU shared with many other runners' processes
+(a duplicate launch of my own briefly put 4 processes on the GPU; the duplicate pair was killed).
+attempt 2: no round completed in ~28 min under heavy shared-GPU contention; stopped. No results.

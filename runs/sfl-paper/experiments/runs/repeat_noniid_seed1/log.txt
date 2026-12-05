@@ -1,0 +1,99 @@
+===== log_fl.txt =====
+device cuda NVIDIA GeForce RTX 3080 torch 2.14.1+cu126
+client sizes {0: 8920, 1: 5929, 2: 1384, 3: 5749, 4: 3899, 5: 4493, 6: 2122, 7: 4612, 8: 7607, 9: 5285}
+label dist {0: [211, 0, 3431, 80, 490, 65, 247, 0, 4396, 0], 1: [0, 27, 0, 4790, 1, 15, 1096, 0, 0, 0], 2: [708, 112, 21, 0, 0, 216, 286, 0, 41, 0], 3: [28, 0, 0, 1, 101, 1, 556, 0, 64, 4998], 4: [0, 0, 0, 0, 823, 114, 1, 2960, 0, 1], 5: [2, 0, 0, 23, 2542, 3, 0, 1923, 0, 0], 6: [0, 0, 241, 0, 1042, 839, 0, 0, 0, 0], 7: [494, 3776, 0, 0, 0, 266, 75, 0, 0, 1], 8: [17, 0, 1306, 101, 0, 3445, 2738, 0, 0, 0], 9: [3540, 1085, 1, 5, 1, 36, 1, 117, 499, 0]}
+[fl] round 1/15 shard_mean=10.03 global=10.03 t=67s
+[fl] round 2/15 shard_mean=16.80 global=16.80 t=133s
+[fl] round 3/15 shard_mean=10.00 global=10.00 t=199s
+[fl] round 4/15 shard_mean=11.67 global=11.67 t=265s
+[fl] round 5/15 shard_mean=10.42 global=10.42 t=331s
+[fl] round 6/15 shard_mean=18.86 global=18.86 t=397s
+[fl] round 7/15 shard_mean=10.04 global=10.04 t=464s
+[fl] round 8/15 shard_mean=23.81 global=23.81 t=530s
+[fl] round 9/15 shard_mean=10.35 global=10.35 t=597s
+[fl] round 10/15 shard_mean=25.77 global=25.77 t=663s
+[fl] round 11/15 shard_mean=10.14 global=10.14 t=730s
+[fl] round 12/15 shard_mean=32.15 global=32.15 t=799s
+[fl] round 13/15 shard_mean=10.59 global=10.59 t=883s
+[fl] round 14/15 shard_mean=30.66 global=30.66 t=966s
+[fl] round 15/15 shard_mean=12.54 global=12.54 t=1042s
+===== log_sl.txt =====
+device cuda NVIDIA GeForce RTX 3080 torch 2.14.1+cu126
+client sizes {0: 8920, 1: 5929, 2: 1384, 3: 5749, 4: 3899, 5: 4493, 6: 2122, 7: 4612, 8: 7607, 9: 5285}
+label dist {0: [211, 0, 3431, 80, 490, 65, 247, 0, 4396, 0], 1: [0, 27, 0, 4790, 1, 15, 1096, 0, 0, 0], 2: [708, 112, 21, 0, 0, 216, 286, 0, 41, 0], 3: [28, 0, 0, 1, 101, 1, 556, 0, 64, 4998], 4: [0, 0, 0, 0, 823, 114, 1, 2960, 0, 1], 5: [2, 0, 0, 23, 2542, 3, 0, 1923, 0, 0], 6: [0, 0, 241, 0, 1042, 839, 0, 0, 0, 0], 7: [494, 3776, 0, 0, 0, 266, 75, 0, 0, 1], 8: [17, 0, 1306, 101, 0, 3445, 2738, 0, 0, 0], 9: [3540, 1085, 1, 5, 1, 36, 1, 117, 499, 0]}
+[sl] round 1/15 shard_mean=13.41 global=13.41 t=66s
+[sl] round 2/15 shard_mean=10.00 global=10.00 t=132s
+[sl] round 3/15 shard_mean=9.84 global=9.84 t=197s
+[sl] round 4/15 shard_mean=10.00 global=10.00 t=263s
+[sl] round 5/15 shard_mean=10.00 global=10.00 t=328s
+[sl] round 6/15 shard_mean=10.00 global=10.00 t=393s
+[sl] round 7/15 shard_mean=10.00 global=10.00 t=458s
+[sl] round 8/15 shard_mean=10.00 global=10.00 t=523s
+[sl] round 9/15 shard_mean=10.00 global=10.00 t=588s
+[sl] round 10/15 shard_mean=9.99 global=9.99 t=652s
+[sl] round 11/15 shard_mean=14.39 global=14.39 t=716s
+[sl] round 12/15 shard_mean=10.01 global=10.01 t=782s
+[sl] round 13/15 shard_mean=10.00 global=10.00 t=864s
+[sl] round 14/15 shard_mean=10.00 global=10.00 t=946s
+[sl] round 15/15 shard_mean=10.33 global=10.34 t=1028s
+===== log_v1.txt =====
+device cuda NVIDIA GeForce RTX 3080 torch 2.14.1+cu126
+client sizes {0: 8920, 1: 5929, 2: 1384, 3: 5749, 4: 3899, 5: 4493, 6: 2122, 7: 4612, 8: 7607, 9: 5285}
+label dist {0: [211, 0, 3431, 80, 490, 65, 247, 0, 4396, 0], 1: [0, 27, 0, 4790, 1, 15, 1096, 0, 0, 0], 2: [708, 112, 21, 0, 0, 216, 286, 0, 41, 0], 3: [28, 0, 0, 1, 101, 1, 556, 0, 64, 4998], 4: [0, 0, 0, 0, 823, 114, 1, 2960, 0, 1], 5: [2, 0, 0, 23, 2542, 3, 0, 1923, 0, 0], 6: [0, 0, 241, 0, 1042, 839, 0, 0, 0, 0], 7: [494, 3776, 0, 0, 0, 266, 75, 0, 0, 1], 8: [17, 0, 1306, 101, 0, 3445, 2738, 0, 0, 0], 9: [3540, 1085, 1, 5, 1, 36, 1, 117, 499, 0]}
+[v1] round 1/15 shard_mean=11.55 global=11.55 t=43s
+[v1] round 2/15 shard_mean=10.00 global=10.00 t=86s
+[v1] round 3/15 shard_mean=12.69 global=12.69 t=129s
+[v1] round 4/15 shard_mean=10.48 global=10.48 t=171s
+[v1] round 5/15 shard_mean=21.42 global=21.42 t=214s
+[v1] round 6/15 shard_mean=11.63 global=11.64 t=255s
+[v1] round 7/15 shard_mean=22.69 global=22.69 t=297s
+[v1] round 8/15 shard_mean=13.75 global=13.75 t=339s
+[v1] round 9/15 shard_mean=24.42 global=24.42 t=380s
+[v1] round 10/15 shard_mean=13.17 global=13.17 t=422s
+[v1] round 11/15 shard_mean=25.39 global=25.39 t=463s
+[v1] round 12/15 shard_mean=16.00 global=16.00 t=505s
+[v1] round 13/15 shard_mean=26.58 global=26.58 t=546s
+[v1] round 14/15 shard_mean=21.41 global=21.41 t=587s
+[v1] round 15/15 shard_mean=25.02 global=25.02 t=623s
+===== log_v2.txt =====
+device cuda NVIDIA GeForce RTX 3080 torch 2.14.1+cu126
+client sizes {0: 8920, 1: 5929, 2: 1384, 3: 5749, 4: 3899, 5: 4493, 6: 2122, 7: 4612, 8: 7607, 9: 5285}
+label dist {0: [211, 0, 3431, 80, 490, 65, 247, 0, 4396, 0], 1: [0, 27, 0, 4790, 1, 15, 1096, 0, 0, 0], 2: [708, 112, 21, 0, 0, 216, 286, 0, 41, 0], 3: [28, 0, 0, 1, 101, 1, 556, 0, 64, 4998], 4: [0, 0, 0, 0, 823, 114, 1, 2960, 0, 1], 5: [2, 0, 0, 23, 2542, 3, 0, 1923, 0, 0], 6: [0, 0, 241, 0, 1042, 839, 0, 0, 0, 0], 7: [494, 3776, 0, 0, 0, 266, 75, 0, 0, 1], 8: [17, 0, 1306, 101, 0, 3445, 2738, 0, 0, 0], 9: [3540, 1085, 1, 5, 1, 36, 1, 117, 499, 0]}
+[v2] round 1/15 shard_mean=10.00 global=10.00 t=42s
+[v2] round 2/15 shard_mean=10.00 global=10.00 t=84s
+[v2] round 3/15 shard_mean=10.01 global=10.01 t=126s
+[v2] round 4/15 shard_mean=12.45 global=12.45 t=167s
+[v2] round 5/15 shard_mean=13.68 global=13.68 t=209s
+[v2] round 6/15 shard_mean=9.10 global=9.10 t=250s
+[v2] round 7/15 shard_mean=10.34 global=10.34 t=291s
+[v2] round 8/15 shard_mean=13.45 global=13.45 t=332s
+[v2] round 9/15 shard_mean=10.00 global=10.00 t=372s
+[v2] round 10/15 shard_mean=10.90 global=10.90 t=412s
+[v2] round 11/15 shard_mean=11.88 global=11.88 t=452s
+[v2] round 12/15 shard_mean=10.00 global=10.00 t=492s
+[v2] round 13/15 shard_mean=13.68 global=13.68 t=532s
+[v2] round 14/15 shard_mean=12.69 global=12.69 t=572s
+[v2] round 15/15 shard_mean=13.39 global=13.39 t=612s
+===== metrics =====
+{
+ "fl_final_shard_mean_acc": 12.54,
+ "fl_final_global_acc": 12.54,
+ "fl_best_shard_mean_acc": 32.15,
+ "fl_best_round": 12.0,
+ "fl_wallclock_s": 1042.29580950737,
+ "sl_final_shard_mean_acc": 10.330000000000002,
+ "sl_final_global_acc": 10.34,
+ "sl_best_shard_mean_acc": 14.39,
+ "sl_best_round": 11.0,
+ "sl_wallclock_s": 1028.3349056243896,
+ "v1_final_shard_mean_acc": 25.020000000000003,
+ "v1_final_global_acc": 25.02,
+ "v1_best_shard_mean_acc": 26.580000000000002,
+ "v1_best_round": 13.0,
+ "v1_wallclock_s": 623.1431021690369,
+ "v2_final_shard_mean_acc": 13.39,
+ "v2_final_global_acc": 13.39,
+ "v2_best_shard_mean_acc": 13.680000000000001,
+ "v2_best_round": 5.0,
+ "v2_wallclock_s": 612.1341867446899
+}

@@ -1,0 +1,1 @@
+{"section":"conclusion","actions":[{"issue":"revoked passports are never trusted on stale local state","action":"fixed","detail":"Reworded to 'in the tested scenarios the live check never trusted a revoked passport on stale local state'."}]}

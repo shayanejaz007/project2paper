@@ -1,0 +1,4 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\.venv\Scripts\python.exe' 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/project2paper/scripts/p2p.py' lit-check --topic sfl_heterogeneity_analysis
+[exit 0]
+sfl_heterogeneity_analysis: 8 selected paper(s) verified
+

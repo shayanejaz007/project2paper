@@ -1,0 +1,52 @@
+{
+ "papers": [
+  {
+   "key": "zhao2018federated",
+   "says": "Shows FedAvg accuracy falls by up to 55% when each client holds one class, explains it by weight divergence measured with earth mover's distance, and proposes a small globally shared dataset (30% gain on CIFAR-10 with 5% shared data).",
+   "why_relevant": "Foundational evidence and mechanism for why label skew degrades averaging.",
+   "how_we_differ": "FL only and relies on shared data; we compare FL, SL and two SFL variants without sharing data."
+  },
+  {
+   "key": "hsu2019measuring",
+   "says": "Synthesises CIFAR-10 client datasets with a continuous range of identicalness, shows FedAvg degrades as distributions differ, and shows server momentum raises accuracy from 30.1% to 76.9% in the most skewed setting.",
+   "why_relevant": "Motivates a graded heterogeneity sweep.",
+   "how_we_differ": "We sweep Dirichlet alpha for SFL-V1 and SFL-V2 and use no server momentum."
+  },
+  {
+   "key": "li2022federated",
+   "says": "Proposes comprehensive non-IID partitioning strategies and experimentally evaluates FL algorithms; finds non-IID brings significant accuracy challenges and no algorithm wins in all cases.",
+   "why_relevant": "Closest methodological precedent for a systematic multi-partition comparison.",
+   "how_we_differ": "Covers FL algorithms; we compare split-learning variants with FedAvg."
+  },
+  {
+   "key": "karimireddy2020scaffold",
+   "says": "Proves FedAvg suffers client-drift with heterogeneous data, giving unstable slow convergence, and proposes SCAFFOLD with control variates.",
+   "why_relevant": "Theoretical explanation of client drift.",
+   "how_we_differ": "We run no drift correction; we measure drift effects on split variants empirically."
+  },
+  {
+   "key": "wang2020tackling",
+   "says": "Shows naive aggregation under heterogeneous local update counts converges to a mismatched objective, and proposes FedNova normalised averaging.",
+   "why_relevant": "Explains objective inconsistency when client data sizes differ, as in the repository split.",
+   "how_we_differ": "We use the repository's sample-size aggregation without normalisation."
+  },
+  {
+   "key": "tian2018federated",
+   "says": "Introduces FedProx, a FedAvg generalisation with convergence guarantees under statistical and systems heterogeneity, reporting 22% average absolute accuracy improvement in highly heterogeneous settings.",
+   "why_relevant": "The standard mitigation baseline cited for heterogeneity.",
+   "how_we_differ": "No proximal term in any of our four algorithms."
+  },
+  {
+   "key": "zhang2022federated",
+   "says": "Studies label distribution skew, argues softmax cross-entropy makes local models overfit minority and missing classes, and proposes FedLC logit calibration.",
+   "why_relevant": "Specific to label skew, the heterogeneity type in our partitions.",
+   "how_we_differ": "Focuses on a FL loss fix; we do not modify the loss."
+  },
+  {
+   "key": "gao2022feddc",
+   "says": "Proposes FedDC for non-IID data, decoupling and correcting local drift to reduce inconsistency of client models.",
+   "why_relevant": "Recent drift-correction method.",
+   "how_we_differ": "FL only, no split architecture; not a baseline here."
+  }
+ ]
+}

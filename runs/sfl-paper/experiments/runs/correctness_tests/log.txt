@@ -1,0 +1,35 @@
+device cuda NVIDIA GeForce RTX 3080 torch 2.14.1+cu126
+[PASS] 1_split_equivalence_repository_classes {"max_abs_logit_diff": 0.0, "batch": 64, "mode": "eval", "num_classes": 100, "missing_keys": [], "tol": 0.0001}
+[PASS] 2_output_shapes_repository_classes {"input": [64, 3, 32, 32], "client_out": [64, 512, 4, 4], "server_out": [64, 100], "full_out": [64, 100], "note": "repository classes default to num_classes=100 although CIFAR-10 has 10 classes"}
+[PASS] 1b_harness_equals_repository_architecture {"max_abs_logit_diff": 0.0, "unexpected_keys": [], "missing_keys_only": ["fc"]}
+[PASS] 2b_output_shapes_harness {"client_out": [64, 512, 4, 4], "server_out": [64, 10]}
+[PASS] 3_partition_exact_cover_repo {"total": 50000, "unique": 50000, "n_clients": 10, "min_size": 1384, "max_size": 8920}
+[PASS] 3_partition_exact_cover_iid {"total": 50000, "unique": 50000, "n_clients": 10, "min_size": 5000, "max_size": 5000}
+[PASS] 3_partition_exact_cover_dirichlet_0.1 {"total": 50000, "unique": 50000, "n_clients": 10, "min_size": 963, "max_size": 10189}
+[PASS] 3_partition_exact_cover_dirichlet_0.5 {"total": 50000, "unique": 50000, "n_clients": 10, "min_size": 3399, "max_size": 7712}
+[PASS] 3_partition_exact_cover_dirichlet_1.0 {"total": 50000, "unique": 50000, "n_clients": 10, "min_size": 3759, "max_size": 7331}
+[PASS] 3_repo_file_structure {"type": "list", "n": 10}
+[PASS] 4_repo_label_counts {"classes_per_client": [7, 5, 6, 7, 5, 5, 3, 5, 5, 9], "client_sizes": [8920, 5929, 1384, 5749, 3899, 4493, 2122, 4612, 7607, 5285], "class_totals": [5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000], "dominant_class_share": [0.4928, 0.8079, 0.5116, 0.8694, 0.7592, 0.5658, 0.491, 0.8187, 0.4529, 0.6698]}
+[FAIL] 6_fedavg_identical_models {"max_abs_diff_repository_FedAvg": 5.960464477539063e-08, "max_abs_diff_harness_fedavg": 5.960464477539063e-08, "n_models": 5}
+[PASS] 6b_fedavg_mean_of_two {"max_abs_diff_to_elementwise_mean": 0.0}
+[fl] round 1/1 shard_mean=10.00 global=10.00 t=35s
+  determinism fl rep0 acc=10.0 t=35s
+[fl] round 1/1 shard_mean=10.00 global=10.00 t=35s
+  determinism fl rep1 acc=10.0 t=35s
+[PASS] 5_determinism_fl {"rounds": 1, "local_epochs": 1, "seed": 1234, "acc_run1": 10.0, "acc_run2": 10.0, "max_abs_acc_diff": 0.0, "max_abs_shard_acc_diff": 0.0, "max_abs_weight_diff": 0.0}
+[sl] round 1/1 shard_mean=10.00 global=10.00 t=46s
+  determinism sl rep0 acc=10.0 t=46s
+[sl] round 1/1 shard_mean=10.00 global=10.00 t=47s
+  determinism sl rep1 acc=10.0 t=47s
+[PASS] 5_determinism_sl {"rounds": 1, "local_epochs": 1, "seed": 1234, "acc_run1": 10.0, "acc_run2": 10.0, "max_abs_acc_diff": 0.0, "max_abs_shard_acc_diff": 0.0, "max_abs_weight_diff": 0.0}
+[v1] round 1/1 shard_mean=10.00 global=10.00 t=200s
+  determinism v1 rep0 acc=10.0 t=200s
+[v1] round 1/1 shard_mean=10.00 global=10.00 t=347s
+  determinism v1 rep1 acc=10.0 t=347s
+[PASS] 5_determinism_v1 {"rounds": 1, "local_epochs": 1, "seed": 1234, "acc_run1": 10.0, "acc_run2": 10.0, "max_abs_acc_diff": 0.0, "max_abs_shard_acc_diff": 0.0, "max_abs_weight_diff": 0.0}
+[v2] round 1/1 shard_mean=10.00 global=10.00 t=887s
+  determinism v2 rep0 acc=10.0 t=887s
+[v2] round 1/1 shard_mean=10.00 global=10.00 t=64s
+  determinism v2 rep1 acc=10.0 t=64s
+[PASS] 5_determinism_v2 {"rounds": 1, "local_epochs": 1, "seed": 1234, "acc_run1": 10.0, "acc_run2": 10.0, "max_abs_acc_diff": 0.0, "max_abs_shard_acc_diff": 0.0, "max_abs_weight_diff": 0.0}
+16/17 tests passed

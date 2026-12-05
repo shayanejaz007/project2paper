@@ -1,0 +1,1703 @@
+{
+  "papers": {
+    "south2025authenticated": {
+      "title": "Authenticated Delegation and Authorized AI Agents",
+      "year": 2025,
+      "authors": [
+        "Tobin South",
+        "Samuele Marro",
+        "Thomas Hardjono M. I. T",
+        "Robert Mahari",
+        "Cedric Deslandes Whitney",
+        "Dazza Greenwood",
+        "Alan Chan",
+        "Alex Pentland"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2501.09674",
+      "arxiv_id": "2501.09674",
+      "url": "http://arxiv.org/abs/2501.09674",
+      "abstract": "The rapid deployment of autonomous AI agents creates urgent challenges around authorization, accountability, and access control in digital spaces. New standards are needed to know whom AI agents act on behalf of and guide their use appropriately, protecting online spaces while unlocking the value of task delegation to autonomous agents. We introduce a novel framework for authenticated, authorized, and auditable delegation of authority to AI agents, where human users can securely delegate and restrict the permissions and scope of agents while maintaining clear chains of accountability. This framework builds on existing identification and access management protocols, extending OAuth 2.0 and OpenID Connect with agent-specific credentials and metadata, maintaining compatibility with established authentication and web infrastructure. Further, we propose a framework for translating flexible, natural language permissions into auditable access control configurations, enabling robust scoping of AI agent capabilities across diverse interaction modalities. Taken together, this practical approach facilitates immediate deployment of AI agents while addressing key security and accountability concerns, working toward ensuring agentic AI systems perform only appropriate actions and providing a tool for digital service providers to enable AI agent interactions without risking harm from scalable interaction.",
+      "cited_by": 165,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4406549441",
+      "key": "south2025authenticated",
+      "topics": [
+        "agent_identity_security",
+        "capability_trust_models",
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest framing of delegation plus audit for agents.",
+          "how_we_differ": "ComputeID adds hardware and workload passports and live per-call server verification."
+        },
+        {
+          "why_relevant": "Closest agent-delegation framework.",
+          "how_we_differ": "ComputeID also covers device and workload identity and a trust score."
+        },
+        {
+          "why_relevant": "Delegation and auditability for agents, matching permission certificates and audit.",
+          "how_we_differ": "ComputeID also identifies hardware and exposes a Trust Score."
+        }
+      ]
+    },
+    "south2025identity": {
+      "title": "Identity Management for Agentic AI: The new frontier of authorization, authentication, and security for an AI agent world",
+      "year": 2025,
+      "authors": [
+        "Tobin South",
+        "Subramanya Nagabhushanaradhya",
+        "Ayesha Dissanayaka",
+        "Sarah Cecchetti",
+        "George Fletcher",
+        "Victor Lu",
+        "Aldo Pietropaolo",
+        "Dean H. Saxe",
+        "Jeff Lombardo",
+        "Abhishek Maligehalli Shivalingaiah",
+        "Stan Bounev",
+        "Alex Keisner",
+        "Andor Kesselman",
+        "Zack Proser",
+        "Ginny Fahs",
+        "Andrew Bunyea",
+        "Ben Moskowitz",
+        "Atul Tulshibagwale",
+        "Dazza Greenwood",
+        "Jiaxin Pei",
+        "Alex Pentland"
+      ],
+      "venue": "OpenID Foundation Whitepaper, 2025",
+      "doi": "",
+      "arxiv_id": "2510.25819",
+      "url": "https://arxiv.org/abs/2510.25819",
+      "abstract": "The rapid rise of AI agents presents urgent challenges in authentication, authorization, and identity management. Current agent-centric protocols (like MCP) highlight the demand for clarified best practices in authentication and authorization. Looking ahead, ambitions for highly autonomous agents raise complex long-term questions regarding scalable access control, agent-centric identities, AI workload differentiation, and delegated authority. This OpenID Foundation whitepaper is for stakeholders at the intersection of AI agents and access management. It outlines the resources already available for securing today's agents and presents a strategic agenda to address the foundational authentication, authorization, and identity problems pivotal for tomorrow's widespread autonomous systems.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "south2025identity",
+      "topics": [
+        "agent_identity_security"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Establishes the problem and open questions.",
+          "how_we_differ": "ComputeID is a concrete implementation, not a standards analysis."
+        }
+      ]
+    },
+    "nagabhushanaradhya2025openid": {
+      "title": "OpenID Connect for Agents (OIDC-A) 1.0: A Standard Extension for LLM-Based Agent Identity and Authorization",
+      "year": 2025,
+      "authors": [
+        "Subramanya Nagabhushanaradhya"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2509.25974",
+      "url": "https://arxiv.org/abs/2509.25974",
+      "abstract": "OpenID Connect for Agents (OIDC-A) 1.0 is an extension to OpenID Connect Core 1.0 that provides a comprehensive framework for representing, authenticating, and authorizing LLM-based agents within the OAuth 2.0 ecosystem. As autonomous AI agents become increasingly prevalent in digital systems, there is a critical need for standardized protocols to establish agent identity, verify agent attestation, represent delegation chains, and enable fine-grained authorization based on agent attributes. This specification defines standard claims, endpoints, and protocols that address these requirements while maintaining compatibility with existing OAuth 2.0 and OpenID Connect infrastructure. The proposed framework introduces mechanisms for agent identity representation, delegation chain validation, attestation verification, and capability-based authorization, providing a foundation for secure and trustworthy agent-to-service interactions in modern distributed systems.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "nagabhushanaradhya2025openid",
+      "topics": [
+        "agent_identity_security"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Competing standards-based agent identity proposal.",
+          "how_we_differ": "ComputeID uses its own passports and live verification rather than OIDC claims."
+        }
+      ]
+    },
+    "pappu2025spiffe": {
+      "title": "SPIFFE-Based Zero-Trust Authentication for AI Agent Ecosystems",
+      "year": 2025,
+      "authors": [
+        "Karthik Pappu",
+        "Badal Bhushan",
+        "Akshay Mittal"
+      ],
+      "venue": "International Conference on Computer and Applications (ICCA)",
+      "doi": "10.1109/icca66035.2025.11431026",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/icca66035.2025.11431026",
+      "abstract": "AI agent ecosystems commonly rely on API key-based authentication, which introduces security risks related to credential exposure, manual rotation procedures, and weak guarantees of workload identity. This paper presents a SPIFFE (Secure Production Identity Framework for Everyone) based approach to AI multi-agent orchestration, providing a zero-trust authentication framework that eliminates static API keys for inter-agent communication through certificate-based workload identity. We implement a multi-agent security pipeline on Kubernetes, where each of five agents receives short-lived X.509 SVIDs (one-hour TTL) automatically issued and rotated by SPIRE at 50% lifetime intervals. All inter-agent communication is authenticated through mutual TLS using verifiable SPIFFE identities, mitigating credential theft, workload impersonation, man-in-the-middle attacks, and unauthorized LLM access. Experimental evaluation demonstrates zero authentication failures during continuous certificate rotation while maintaining end-to-end cryptographic verification. The findings establish that SPIFFE-based workload identity provides a practical and secure alternative to API keys for AI agent frameworks, reducing attack surface through automatic credential lifecycle management and enabling fine-grained identity-based authorization.",
+      "cited_by": 12,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7138133579",
+      "key": "pappu2025spiffe",
+      "topics": [
+        "agent_identity_security",
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Nearest established workload-identity analogue.",
+          "how_we_differ": "ComputeID adds device passports and a per-action Trust Score."
+        },
+        {
+          "why_relevant": "Closest SPIFFE-based work on AI agent identity.",
+          "how_we_differ": "ComputeID adds hardware device identity, permission certificates, audit trail and graph queries."
+        }
+      ]
+    },
+    "garzon2025ai": {
+      "title": "AI Agents with Decentralized Identifiers and Verifiable Credentials",
+      "year": 2025,
+      "authors": [
+        "Sandro Rodriguez Garzon",
+        "Awid Vaziry",
+        "Enis Mert Kuzu",
+        "Dennis Enrique Gehrmann",
+        "Buse Varkan",
+        "Alexander Gaballa",
+        "Axel Küpper"
+      ],
+      "venue": "18th International Conference on Agents and Artificial Intelligence (ICAART), 2026, volume 1, pp. 252-259",
+      "doi": "10.5220/0014234400004052",
+      "arxiv_id": "2511.02841",
+      "url": "https://arxiv.org/abs/2511.02841",
+      "abstract": "A fundamental limitation of current LLM-based AI agents is their inability to build differentiated trust among each other at the onset of an agent-to-agent dialogue. However, autonomous and interoperable trust establishment becomes essential once agents start to operate beyond isolated environments and engage in dialogues across individual or organizational boundaries. A promising way to fill this gap in Agentic AI is to equip agents with long-lived digital identities and introduce tamper-proof and flexible identity-bound attestations of agents, provisioned by commonly trusted third parties and designed for cross-domain verifiability. This article presents a conceptual framework and a prototypical multi-agent system, where each agent is endowed with a self-sovereign digital identity. It combines a unique and ledger-anchored W3C Decentralized Identifier (DID) of an agent with a set of third-party issued W3C Verifiable Credentials (VCs). This enables agents at the start of a dialog to prove ownership of their self-controlled DIDs for authentication purposes and to establish various cross-domain trust relationships through the spontaneous exchange of their self-hosted DID-bound VCs. A comprehensive evaluation of the prototypical implementation demonstrates technical feasibility but also reveals limitations once an agent's LLM is in sole charge to control the respective security procedures.",
+      "cited_by": 40,
+      "source": "arxiv",
+      "key": "garzon2025ai",
+      "openalex_id": "https://openalex.org/W4416017802",
+      "topics": [
+        "agent_identity_security",
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Decentralized alternative for agent identity.",
+          "how_we_differ": "ComputeID is centrally issued with live server-side verification."
+        },
+        {
+          "why_relevant": "DID/VC identity for agents.",
+          "how_we_differ": "Decentralized and agent-only; ComputeID is centralized, live-verified and also covers devices."
+        }
+      ]
+    },
+    "xu2026agentdid": {
+      "title": "AgentDID: Trustless Identity Authentication for AI Agents",
+      "year": 2026,
+      "authors": [
+        "Minghui Xu",
+        "Xiaoyu Liu",
+        "Yihao Guo",
+        "Chunchi Liu",
+        "Yue Zhang",
+        "Xiuzhen Cheng"
+      ],
+      "venue": "IEEE International Conference on Distributed Computing Systems (ICDCS)",
+      "doi": "10.1109/2575-8411.2026.00116",
+      "arxiv_id": "2604.25189",
+      "url": "https://doi.org/10.1109/2575-8411.2026.00116",
+      "abstract": "AI agents are autonomous entities that can be instantiated on demand, migrate across platforms, and interact with other agents or services without continuous human supervision. In such environments, identity is critical for establishing reliable interaction semantics among agents that may lack prior trust relationships. However, existing identity and access management mechanisms are designed for human users or static machines, assuming centralized enrollment, persistent identifiers, and stable execution contexts. These assumptions do not hold for AI agents, whose identities are self-managed, short-lived, and tightly coupled with their execution state and capabilities. We study the problem of identity authentication and state verification for AI agents and identify three challenges: (1) supporting self-managed identities for autonomously created agents, (2) enabling authentication under large-scale, concurrent interactions, and (3) verifying agents' dynamic execution state, such as whether their context and capabilities remain valid at interaction time. To address these challenges, we present AgentDID, a decentralized framework for identity authentication and state verification. AgentDID leverages decentralized identifiers (DIDs) and verifiable credentials (VCs), enabling agents to manage their own identities and authenticate across systems without centralized control. To address the limitations of static credential-based approaches, AgentDID introduces a challenge-response mechanism that allows verifiers to validate an agent's execution conditions at interaction time. We implement AgentDID in compliance with W3C standards and evaluate it through throughput experiments with multiple concurrent agents. Results show that the system achieves scalable identity authentication and state verification, demonstrating its potential to support large populations of AI agents.",
+      "cited_by": 4,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7172439958",
+      "key": "xu2026agentdid",
+      "topics": [
+        "agent_identity_security",
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Competing decentralized agent identity scheme.",
+          "how_we_differ": "ComputeID is not trustless; it trusts its backend."
+        },
+        {
+          "why_relevant": "Recent agent identity competitor.",
+          "how_we_differ": "ComputeID trades trustlessness for immediate revocation and one audit record."
+        }
+      ]
+    },
+    "romandini2026enabling": {
+      "title": "Enabling trustworthy agentic AI through blockchain technology",
+      "year": 2026,
+      "authors": [
+        "Nicolò Romandini",
+        "Luigi Lauriola",
+        "Alessandro Marchesano",
+        "Rebecca Montanari"
+      ],
+      "venue": "AI Magazine",
+      "doi": "10.1002/aaai.70084",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1002/aaai.70084",
+      "abstract": "Abstract Agentic AI systems are increasingly capable of autonomous decision‐making and collaboration across distributed environments. However, existing frameworks largely assume trust among agents, without providing mechanisms for verifiable identity, behavioral accountability, or interaction transparency. This work proposes a blockchain‐based backbone infrastructure that enables a verifiable trust layer for autonomous multi‐agent systems. Agent identities are bound to decentralized identifiers (DIDs) registered on‐chain, while an on‐chain Agent Registry enables reputation‐aware capability discovery. By integrating smart contracts, DIDs, and verifiable credentials (VCs), the framework ensures that trust is not assumed but earned through interactions: agents issue VC endorsements after each task, and dedicated smart contracts automatically update reputation scores, applying incentives and penalties accordingly. Blockchain provides immutability, transparency, and programmability, transforming trust from an implicit assumption into an explicit, auditable, and enforceable property of the multi‐agent ecosystem.",
+      "cited_by": 2,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7208749101",
+      "key": "romandini2026enabling",
+      "topics": [
+        "agent_identity_security"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Competing proposal for identity and accountable audit.",
+          "how_we_differ": "ComputeID's audit trail is a backend service, not a blockchain."
+        }
+      ]
+    },
+    "dalugoda2026hdp": {
+      "title": "HDP: A Lightweight Cryptographic Protocol for Human Delegation Provenance in Agentic AI Systems",
+      "year": 2026,
+      "authors": [
+        "Asiri Dalugoda"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2604.04522",
+      "url": "https://arxiv.org/abs/2604.04522",
+      "abstract": "Agentic AI systems increasingly execute consequential actions on behalf of human principals, delegating tasks through multi-step chains of autonomous agents. No existing standard addresses a fundamental accountability gap: verifying that terminal actions in a delegation chain were genuinely authorized by a human principal, through what chain of delegation, and under what scope. This paper presents the Human Delegation Provenance (HDP) protocol, a lightweight token-based scheme that cryptographically captures and verifies human authorization context in multi-agent systems. An HDP token binds a human authorization event to a session, records each agent's delegation action as a signed hop in an append-only chain, and enables any participant to verify the full provenance record using only the issuer's Ed25519 public key and the current session identifier. Verification is fully offline, requiring no registry lookups or third-party trust anchors. We situate HDP within the existing landscape of delegation protocols, identify its distinct design point relative to OAuth 2.0 Token Exchange (RFC 8693), JSON Web Tokens (RFC 7519), UCAN, and the Intent Provenance Protocol (draft-haberkamp-ipp-00), and demonstrate that existing standards fail to address the multi-hop, append-only, human-provenance requirements of agentic systems. HDP has been published as an IETF Internet-Draft (draft-helixar-hdp-agentic-delegation-00) and a reference TypeScript SDK is publicly available.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "dalugoda2026hdp",
+      "topics": [
+        "agent_identity_security",
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Delegation provenance related to permission certificates.",
+          "how_we_differ": "ComputeID is not formalized at this level."
+        },
+        {
+          "why_relevant": "Delegation chain accountability.",
+          "how_we_differ": "ComputeID verifies live and exposes a trust graph."
+        }
+      ]
+    },
+    "patil2026sentinelagent": {
+      "title": "SentinelAgent: Intent-Verified Delegation Chains for Securing Federal Multi-Agent AI Systems",
+      "year": 2026,
+      "authors": [
+        "KrishnaSaiReddy Patil"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2604.02767",
+      "url": "https://arxiv.org/abs/2604.02767",
+      "abstract": "When Agent A delegates to Agent B, which invokes Tool C on behalf of User X, no existing framework can answer: whose authorization chain led to this action, and where did it violate policy? This paper introduces SentinelAgent, a formal framework for verifiable delegation chains in federal multi-agent AI systems. The Delegation Chain Calculus (DCC) defines seven properties - six deterministic (authority narrowing, policy preservation, forensic reconstructibility, cascade containment, scope-action conformance, output schema conformance) and one probabilistic (intent preservation) - with four meta-theorems and one proposition establishing the practical infeasibility of deterministic intent verification. The Intent-Preserving Delegation Protocol (IPDP) enforces all seven properties at runtime through a non-LLM Delegation Authority Service. A three-point verification lifecycle achieves 100% combined TPR at 0% FPR on DelegationBench v4 (516 scenarios, 10 attack categories, 13 federal domains). Under black-box adversarial conditions, the DAS blocks 30/30 attacks with 0 false positives. Deterministic properties are unbreakable under adversarial stress testing; intent verification degrades to 13% against sophisticated paraphrasing. Fine-tuning the NLI model on 190 government delegation examples improves P2 from 1.7% to 88.3% TPR (5-fold cross-validated, F1=82.1%). Properties P1, P3-P7 are mechanically verified via TLA+ model checking across 2.7 million states with zero violations. Even when intent verification is evaded, the remaining six properties constrain the adversary to permitted API calls, conformant outputs, traceable actions, bounded cascades, and compliant behavior.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "patil2026sentinelagent",
+      "topics": [
+        "agent_identity_security"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Formal counterpart to permission and audit features.",
+          "how_we_differ": "ComputeID offers no formal proofs."
+        }
+      ]
+    },
+    "llambimorillas2026cryptographically": {
+      "title": "Cryptographically verifiable authorization for autonomous AI agents: a falsifiable hypothesis and proof of concept",
+      "year": 2026,
+      "authors": [
+        "M. Llambí-Morillas",
+        "D. Fernández-Fernández"
+      ],
+      "venue": "Front. Comput. Sci. 8 (2026) 1966725",
+      "doi": "10.3389/fcomp.2026.1966725",
+      "arxiv_id": "2607.21325",
+      "url": "https://arxiv.org/abs/2607.21325",
+      "abstract": "Autonomous AI agents increasingly execute actions, invoke tools, and operate on protected resources with limited human oversight. Existing authentication and authorization mechanisms establish identity and delegate authority but do not inherently provide cryptographic evidence that a concrete request issued by a specific agent satisfies the applicable policy in a specific execution context. This study hypothesizes that agent authorization can be formalized as a cryptographically verifiable relation, denoted $R_{CVA}$, that jointly binds an agent principal, a concrete authorization request, an execution context, and the satisfaction of an applicable policy, while selectively preserving the confidentiality of private authorization attributes. We introduce a preliminary formal abstraction for Cryptographically Verifiable Agent Authorization (CVA), define a compact set of candidate security properties including authorization soundness, principal binding, request binding, policy binding, and replay resistance, and provide an executable zero-knowledge proof of concept that instantiates selected elements of the model over a Groth16 zk-SNARK construction. We further identify and formalize the structural separation among identity binding, authorization-request binding, and runtime execution binding as a central open problem in the design of secure agentic systems, a distinction to our knowledge, has not been formalized within a cryptographically verifiable authorization relation by current agentic security frameworks, and present a falsifiable research agenda for its resolution.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "llambimorillas2026cryptographically",
+      "topics": [
+        "agent_identity_security"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Cryptographic evidence of policy compliance for requests.",
+          "how_we_differ": "ComputeID verifies live on the server rather than producing a verifiable proof."
+        }
+      ]
+    },
+    "dantuluri2026delegation": {
+      "title": "Delegation Without Trust: An Empirical Gap Analysis of Identity, Authorization, and Runtime Governance in Multi-Agent LLM Systems",
+      "year": 2026,
+      "authors": [
+        "Panduranga Sai Varma Dantuluri",
+        "Jyotirmoy Sundi"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2609.00267",
+      "arxiv_id": "2609.00267",
+      "url": "https://arxiv.org/abs/2609.00267",
+      "abstract": "Autonomous LLM agents increasingly act on a user's behalf: they hold credentials, call tools and services, and spawn sub-agents that act further on their behalf. This turns a long-standing distributed-systems question -- who is authorized to do what, on whose authority -- into an urgent and largely unsolved problem, because the component driving each agent is a language model an adversary can hijack. We argue that agent security must be evaluated under an untrusted-model assumption: a correct system is one in which a fully prompt-injected agent still cannot exceed the authority explicitly delegated to it. Against this standard we make three contributions. First, we give a threat model for multi-agent delegation centered on four adversaries -- confused deputy, token theft and replay, prompt-injection privilege escalation, and compromised sub-agents -- and derive eight security requirements a governed agent system must meet. Second, we show the gap is real: a default agent runtime modeling common practice (broad bearer credentials, authorization gated inside the model) fails all four threats, and across four widely used frameworks -- LangGraph, CrewAI, AutoGen, and the Model Context Protocol (MCP) authorization model -- three provide no built-in confinement and one only partial; no existing standard alone covers the requirement set. Third, we implement and adversarially evaluate an authorization broker that closes the gap. It blocks all four threats; it resists 11 direct attacks on its design and accepts 0 of 200,000 forged tokens; it confines a compromised sub-agent to its delegated task (a mean of 1.5 reachable actions versus all 8,100 under bearer delegation, across 2,000 randomized scenarios); and it enforces at microsecond cost (about 2.6 microseconds per decision), negligible against model inference. These principles are also realized in production in VotalAI's LLM Shield.",
+      "cited_by": 3,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7206170518",
+      "key": "dantuluri2026delegation",
+      "topics": [
+        "agent_identity_security"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates server-side enforcement and revocation.",
+          "how_we_differ": "It is an analysis, not a system."
+        }
+      ]
+    },
+    "rose2020zero": {
+      "title": "Zero Trust Architecture",
+      "year": 2020,
+      "authors": [
+        "Scott Rose",
+        "Oliver Borchert",
+        "Stu Mitchell",
+        "Sean Connelly"
+      ],
+      "venue": "",
+      "doi": "10.6028/nist.sp.800-207",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.6028/nist.sp.800-207",
+      "abstract": "",
+      "cited_by": 2102,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2976189582",
+      "key": "rose2020zero",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Reference framing for continuous per-request verification.",
+          "how_we_differ": "ComputeID applies per-call server-side verification to device and agent passports."
+        }
+      ]
+    },
+    "bradatsch2024zero": {
+      "title": "Zero Trust Score-based Network-level Access Control in Enterprise Networks",
+      "year": 2024,
+      "authors": [
+        "Leonard Bradatsch",
+        "Oleksandr Miroshkin",
+        "Natasa Trkulja",
+        "Frank Kargl"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2402.08299",
+      "url": "https://arxiv.org/abs/2402.08299",
+      "abstract": "Zero Trust security has recently gained attention in enterprise network security. One of its key ideas is making network-level access decisions based on trust scores. However, score-based access control in the enterprise domain still lacks essential elements in our understanding, and in this paper, we contribute with respect to three crucial aspects. First, we provide a comprehensive list of 29 trust attributes that can be used to calculate a trust score. By introducing a novel mathematical approach, we demonstrate how to quantify these attributes. Second, we describe a dynamic risk-based method to calculate the trust threshold the trust score must meet for permitted access. Third, we introduce a novel trust algorithm based on Subjective Logic that incorporates the first two contributions and offers fine-grained decision possibilities. We discuss how this algorithm shows a higher expressiveness compared to a lightweight additive trust algorithm. Performance-wise, a prototype of the Subjective Logic-based approach showed similar calculation times for making an access decision as the additive approach. In addition, the dynamic threshold calculation showed only 7% increased decision-making times compared to a static threshold.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "bradatsch2024zero",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest prior work on score-based access decisions.",
+          "how_we_differ": "ComputeID scores individual actions of devices and agents rather than network-level access."
+        }
+      ]
+    },
+    "avirneni2025identity": {
+      "title": "Identity Control Plane: The Unifying Layer for Zero Trust Infrastructure",
+      "year": 2025,
+      "authors": [
+        "Surya Teja Avirneni"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2504.17759",
+      "url": "https://arxiv.org/abs/2504.17759",
+      "abstract": "This paper introduces the Identity Control Plane (ICP), an architectural framework for enforcing identity-aware Zero Trust access across human users, workloads, and automation systems. The ICP model unifies SPIFFE-based workload identity, OIDC/SAML user identity, and scoped automation credentials via broker-issued transaction tokens. We propose a composable enforcement layer using ABAC policy engines (e.g., OPA, Cedar), aligned with IETF WIMSE drafts and OAuth transaction tokens. The paper includes architectural components, integration patterns, use cases, a comparative analysis with current models, and theorized performance metrics. A FedRAMP and SLSA compliance mapping is also presented. This is a theoretical infrastructure architecture paper intended for security researchers and platform architects. No prior version of this work has been published.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "avirneni2025identity",
+      "topics": [
+        "capability_trust_models",
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Unified identity for workloads and automation under zero trust.",
+          "how_we_differ": "ComputeID adds hardware device passports, a trust score and an audit trail."
+        },
+        {
+          "why_relevant": "Recent unifying identity architecture built on SPIFFE.",
+          "how_we_differ": "ComputeID unifies device, agent and workload passports with a Trust Score and revocation-impact query."
+        }
+      ]
+    },
+    "anggorojati2012capability": {
+      "title": "Capability-based access control delegation model on the federated IoT network",
+      "year": 2012,
+      "authors": [
+        "Bayu Anggorojati",
+        "Parikshit Narendra Mahalle",
+        "Neeli Rashmi Prasad",
+        "Ramjee Prasad"
+      ],
+      "venue": "VBN Forskningsportal (Aalborg Universitet)",
+      "doi": "",
+      "arxiv_id": "",
+      "url": "http://www.scopus.com/inward/record.url?scp=84873450504&partnerID=8YFLogxK",
+      "abstract": "Flexibility is an important property for general access control system and especially in the Internet of Things (IoT), which can be achieved by access or authority delegation. Delegation mechanisms in access control that have been studied until now have been intended mainly for a system that has no resource constraint, such as a web-based system, which is not very suitable for a highly pervasive system such as IoT. To this end, this paper presents an access delegation method with security considerations based on Capability-based Context Aware Access Control (CCAAC) model intended for federated machine-to-machine communication or IoT networks. The main idea of our proposed model is that the access delegation is realized by means of a capability propagation mechanism, and incorporating the context information as well as secure capability propagation under federated IoT environments. By using the identity-based capability-based access control approach as well as contextual information and secure federated IoT, this proposed model provides scalability and flexibility as well as secure authority delegation for highly distributed system.",
+      "cited_by": 148,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W1485905500",
+      "key": "anggorojati2012capability",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Classic capability delegation.",
+          "how_we_differ": "ComputeID targets GPUs, servers and AI agents with live server verification."
+        }
+      ]
+    },
+    "feeney2011trust": {
+      "title": "A trust model for capability delegation in federated policy systems",
+      "year": 2011,
+      "authors": [
+        "Kevin Chekov Feeney",
+        "Simon N. Foley",
+        "Rob Brennan"
+      ],
+      "venue": "International Conference on Risks and Security of Internet and Systems (CRiSIS)",
+      "doi": "10.1109/crisis.2011.6061828",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/crisis.2011.6061828",
+      "abstract": "Federated policy systems are required to support the emergent complexity and organizational heterogeneity of modern Internet service delivery. This paper presents a distributed policy management approach which utilizes a flexible, tree-based capability authority model to partition and delegate federated capabilities or services. A trust management model and a delegation logic is defined which supports secure decentralized policy reasoning and addresses performance overheads due to distributed rule evaluation, threats from malformed or malicious federated principals and allows flexibility with respect to delegation chain reduction or capability authority re-partitioning. The system is evaluated through a security analysis and a prototype implementation of a federated policy engineering framework based on this logic is described. This framework is based on public key certificates and an extension to the Keynote Trust Management language. It provides practical management services such as key discovery and certificate revocation in addition to the core capability delegation function.",
+      "cited_by": 9,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2077758069",
+      "key": "feeney2011trust",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Combines capabilities with trust management.",
+          "how_we_differ": "ComputeID is an implemented client for one backend, not a delegation logic."
+        }
+      ]
+    },
+    "cramer2016resilient": {
+      "title": "Resilient Delegation Revocation with Precedence for Predecessors Is NP-Complete",
+      "year": 2016,
+      "authors": [
+        "Marcos Cramer",
+        "Pieter Van Hertum",
+        "Ruben Lapauw",
+        "Ingmar Dasseville",
+        "Marc Denecker"
+      ],
+      "venue": "IEEE Computer Security Foundations Workshop (CSFW)",
+      "doi": "10.1109/csf.2016.37",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/csf.2016.37",
+      "abstract": "In ownership-based access control frameworks with the possibility of delegating permissions and administrative rights, chains of delegated accesses will form. There are different ways to treat these delegation chains when revoking rights, which give rise to different revocation schemes. One possibility studied in the literature is to revoke rights by issuing negative authorizations, meant to ensure that the revocation is resilient to a later reissuing of the rights, and to resolve conflicts between principals by giving precedence to predecessors, i.e. principals that come earlier in the delegation chain. However, the effects of negative authorizations have been defined differently by different authors. Having identified three definitions of this effect from the literature, the first contribution of this paper is to point out that two of these three definitions pose a security threat. However, avoiding this security threat comes at a price: We prove that with the safe definition of the effect of negative authorizations, deciding whether a principal does have access to a resource is an NP-complete decision problem. We discuss two limitations that can be imposed on an access-control system in order to reduce the complexity of the problem back to a polynomial complexity: Limiting the length of delegation chains to an integer m reduces the runtime complexity of determining access to O(nm), and requiring that principals form a hierarchy that graph-theoretically forms a rooted tree makes this decision problem solvable in quadratic runtime. Finally we discuss an approach that can mitigate the complexity problem in practice without fully getting rid of NP-completeness.",
+      "cited_by": 5,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2507882527",
+      "key": "cramer2016resilient",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Shows revocation over delegation chains is hard.",
+          "how_we_differ": "ComputeID offers a revocation-impact query rather than a revocation scheme."
+        }
+      ]
+    },
+    "chuat2019sok": {
+      "title": "SoK: Delegation and Revocation, the Missing Links in the Web's Chain of Trust",
+      "year": 2019,
+      "authors": [
+        "Laurent Chuat",
+        "AbdelRahman Abdou",
+        "Ralf Sasse",
+        "Christoph Sprenger",
+        "David Basin",
+        "Adrian Perrig"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "10.1109/eurosp48549.2020.00046",
+      "arxiv_id": "1906.10775",
+      "url": "https://arxiv.org/abs/1906.10775",
+      "abstract": "The ability to quickly revoke a compromised key is critical to the security of any public-key infrastructure. Regrettably, most traditional certificate revocation schemes suffer from latency, availability, or privacy problems. These problems are exacerbated by the lack of a native delegation mechanism in TLS, which increasingly leads domain owners to engage in dangerous practices such as sharing their private keys with third parties. We analyze solutions that address the long-standing delegation and revocation shortcomings of the web PKI, with a focus on approaches that directly affect the chain of trust (i.e., the X.509 certification path). For this purpose, we propose a 19-criteria framework for characterizing revocation and delegation schemes. We also show that combining short-lived delegated credentials or proxy certificates with an appropriate revocation system would solve several pressing problems.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "chuat2019sok",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates live server-side checks over distributed revocation.",
+          "how_we_differ": "ComputeID is not tied to TLS certificates."
+        }
+      ]
+    },
+    "anon2026governing": {
+      "title": "Governing AI Agent with Capability and Delegation Chain",
+      "year": 2026,
+      "authors": [
+        "严家芹",
+        "Guoxing Chen",
+        "Yan Meng",
+        "Haojin Zhu"
+      ],
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "doi": "10.1145/3830454.3846604",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3830454.3846604",
+      "abstract": "As LLM-based agents move from personal productivity assistants to enterprise workflow executors, security requirements shift from controlling model outputs to governing real-world decisions and tool invocations. Existing defenses improve robustness, but still struggle to enforce fine-grained, verifiable authority continuously across multi-hop delegation in autonomous workflows. We present CapAgent, an access-control and identity-delegation framework for AI agents that combines capability-constrained credentials with delegation-chain semantics. In CapAgent, authority is encoded as cryptographically protected, derivable credentials with explicit API/parameter constraints, lifecycle rules, and cross-hop provenance. CapAgent couples a protocol for issuance, derivation, verification, and auditing with a three-layer architecture, and we implement it as a layered SDK with CLI and MCP integration, together with a multi-agent governance prototype for intent compilation. Our evaluation includes symbolic verification, enforcement case studies of out-of-scope actions, public agent-security benchmarks (ASB and AgentDojo), and performance measurements of core operations. Results indicate that CapAgent achieves least-privilege multi-hop delegation with practical near-local overhead, supporting production-grade autonomous agent operations.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7225851583",
+      "key": "anon2026governing",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Capabilities for agent delegation.",
+          "how_we_differ": "ComputeID integrates hardware identity and scoring."
+        }
+      ]
+    },
+    "zhu2026intent": {
+      "title": "Intent-Governed Tool Authorization for AI Agents",
+      "year": 2026,
+      "authors": [
+        "Genliang Zhu",
+        "Chu Wang"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2606.22916",
+      "arxiv_id": "2606.22916",
+      "url": "https://arxiv.org/abs/2606.22916",
+      "abstract": "Tool-using AI agents commonly operate under integration credentials whose static permissions exceed a user's current request. We present Intent-Governed Access Control (IGAC), a server-side authorization layer that converts a trusted request into a short-lived intent certificate, narrows the statically authorized tool manifest, and checks proposed tool and payload effects before execution. IGAC cannot grant authority outside static policy; confinement to the request additionally depends on certificate fidelity and sound effect bounds. We evaluate a reusable IGAC path over an OpenPort governance substrate using endpoint tests, 176 runtime-backed synthetic tasks, real-model classifier and planner pilots, 306 end-to-end model-task runtime trials, and a 36-trial benchmark-shaped external subset. In the deterministic runtime comparison, reference-certificate IGAC reduces the archived composite exposure-or-path indicator from 1.0000 to 0. In the end-to-end model runs, the combined IGAC-OpenPort path records no completed unsafe executions, although unsafe accepted authority remains 0.0909-0.2727 and every residual case is a non-executed draft. A trace-backed normalizer counterfactual removes this residual authority at substantial utility cost. The results support static-policy non-expansion and identify certificate precision as the principal remaining bottleneck.",
+      "cited_by": 13,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7165617292",
+      "key": "zhu2026intent",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Per-request scoped authorization for agents.",
+          "how_we_differ": "ComputeID computes a trust score per action."
+        }
+      ]
+    },
+    "kuri2025vouchsafe": {
+      "title": "Vouchsafe: A Zero-Infrastructure Capability Graph Model for Offline Identity and Trust",
+      "year": 2025,
+      "authors": [
+        "Jay Kuri"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.5281/zenodo.18012539",
+      "arxiv_id": "",
+      "url": "http://arxiv.org/abs/2601.02254",
+      "abstract": "Modern identity and trust systems collapse in the environments where they are needed most: disaster zones, disconnected or damaged networks, and adversarial conditions such as censorship or infrastructure interference. These systems depend on functioning networks to reach online authorities, resolvers, directories, and revocation services, leaving trust unverifiable whenever communication is unavailable or untrusted. This work demonstrates that secure identity and trust are possible without such infrastructure. We introduce the Zero-Infrastructure Capability Graph (ZI-CG), a model showing that identity, delegation, and revocation can be represented as self-contained, signed statements whose validity is determined entirely by local, deterministic evaluation. We further present Vouchsafe, a complete working instantiation of this model built using widely deployed primitives including Ed25519, SHA-256, and structured JSON Web Tokens, requiring no new cryptography or online services. The results show that a practical, offline-verifiable trust substrate can be constructed today using only the cryptographic data presented at evaluation time.",
+      "cited_by": 1,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7116934980",
+      "key": "kuri2025vouchsafe",
+      "topics": [
+        "capability_trust_models"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Opposite design: offline verification.",
+          "how_we_differ": "ComputeID requires the backend on every check."
+        }
+      ]
+    },
+    "banks2021remote": {
+      "title": "Remote Attestation: A Literature Review",
+      "year": 2021,
+      "authors": [
+        "Alexander Sprogø Banks",
+        "Marek Kisiel",
+        "Philip Korsholm"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2105.02466",
+      "url": "https://arxiv.org/abs/2105.02466",
+      "abstract": "With the rising number of IoT devices, the security of such devices becomes increasingly important. Remote attestation (RA) is a distinct security service that allows a remote verifer to reason about the state of an untrusted remote prover (device). Paradigms of remote attestation span from exclusively software, in software-based attestation, to exclusively hardware-based. In between the extremes are hybrid attestation that utilize the enhanced security of secure hardware components in combination with the lower cost of purely software-based implementations. Traditional remote attestation protocols are concerned with reasoning about the state of a prover. However, extensions to remote attestation also exist, such as code updates, device resets, erasure and attestation of the device's run-time state. Furthermore, as interconnected IoT devices are becoming increasingly more popular, so is the need for attestation of device swarms. We will describe and evaluate the state-of-the-art for remote attestation, which covers singular attestation of devices as well as newer research in the area of formally verified RA protocols, swarm attestation and control-flow attestation.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "banks2021remote",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Survey background on attestation.",
+          "how_we_differ": "ComputeID is a live identity and permission layer, not an attestation protocol."
+        }
+      ]
+    },
+    "tan2011tpm": {
+      "title": "A TPM-enabled remote attestation protocol (TRAP) in wireless sensor networks",
+      "year": 2011,
+      "authors": [
+        "Hailun Tan",
+        "Wen Song Hu",
+        "Sanjay Kumar Jha"
+      ],
+      "venue": "ACM workshop on Performance monitoring and measurement of heterogeneous wireless and wired networks",
+      "doi": "10.1145/2069087.2069090",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/2069087.2069090",
+      "abstract": "Given the limited resources and computational power of current embedded sensor devices, memory protection is difficult to achieve and generally unavailable. Hence, the software run-time buffer overflow that is used by the worm attacks in the Internet could be easily exploited to inject malicious codes into Wireless Sensor Networks (WSNs). Previous software-based remote code verification approaches such as SWATT and SCUBA have been shown difficult to deploy in recent work. In this paper, we propose and implement a remote attestation protocol for detecting unauthorized tampering in the application codes running on sensor nodes with the assistance of Trusted Platform Modules (TPMs), the tiny, cost-effective and tamper-proof cryptographic microcontrollers. In our design, each sensor node is equipped with a TPM and the firmware running on the node could be verified by the other sensor nodes in a WSN, including the sink. Specifically, we present a hardware-based remote attestation protocol, discuss the potential attacks an adversary could launch against the protocol, and provide comprehensive system performance results of the protocol in a multi-hop sensor network testbed.",
+      "cited_by": 59,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2104221518",
+      "key": "tan2011tpm",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Early TPM-anchored attestation protocol.",
+          "how_we_differ": "We target GPUs, servers and agents, not sensors."
+        }
+      ]
+    },
+    "wagner2024dds": {
+      "title": "DDS Security+: Enhancing the Data Distribution Service With TPM-based Remote Attestation",
+      "year": 2024,
+      "authors": [
+        "Paul Wagner",
+        "Pascal Birnstill",
+        "Jürgen Beyerer"
+      ],
+      "venue": "International Conference on Availability, Reliability and Security (ARES)",
+      "doi": "10.1145/3664476.3670442",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3664476.3670442",
+      "abstract": "The Data Distribution Service (DDS) is a widely accepted industry standard for reliably exchanging data over the network using a publish-subscribe model. While DDS already includes basic security features such as participant authentication and access control, the possibilities of leveraging Trusted Platform Modules (TPMs) to increase the security and trustworthiness of DDS-based applications have not been sufficiently researched yet. In this work, we show how TPM-based remote attestation can be effectively integrated into the existing DDS security architecture. This enables application developers to verify the code integrity of remote DDS participants during the operation of the distributed system. Our solution transparently extends the DDS secure channel handshake, while cryptographically binding the established communication channels to the attested software stacks. We show the security properties of our proposal by formally verifying the resulting remote attestation protocol using the Tamarin theorem prover. We also implement our solution as a fork of the popular eProsima FastDDS library and evaluate the resulting performance impact when conducting TPM-based remote attestations of DDS applications.",
+      "cited_by": 12,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4400976426",
+      "key": "wagner2024dds",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Applies TPM attestation to middleware participant authentication.",
+          "how_we_differ": "ComputeID adds permissions, a trust score and audit."
+        }
+      ]
+    },
+    "emran2025tpm": {
+      "title": "TPM-Based Continuous Remote Attestation and Integrity Verification for 5G VNFs on Kubernetes",
+      "year": 2025,
+      "authors": [
+        "Al Nahian Bin Emran",
+        "Rajendra Upadhyay",
+        "Rajendra Paudyal",
+        "Lisa Donnan",
+        "Duminda Wijesekera"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2510.03219",
+      "url": "https://arxiv.org/abs/2510.03219",
+      "abstract": "In the rapidly evolving landscape of 5G technology, the adoption of cloud-based infrastructure for the deployment of 5G services has become increasingly common. Using a service-based architecture, critical 5G components, such as the Access and Mobility Management Function (AMF), Session Management Function (SMF), and User Plane Function (UPF), now run as containerized pods on Kubernetes clusters. Although this approach improves scalability, flexibility, and resilience, it also introduces new security challenges, particularly to ensure the integrity and trustworthiness of these components. Current 5G security specifications (for example, 3GPP TS 33.501) focus on communication security and assume that network functions remain trustworthy after authentication, consequently lacking mechanisms to continuously validate the integrity of NVFs at runtime. To close this gap, and to align with Zero Trust principles of 'never trust, always verify', we present a TPM 2.0-based continuous remote attestation solution for core 5G components deployed on Kubernetes. Our approach uses the Linux Integrity Measurement Architecture (IMA) and a Trusted Platform Module (TPM) to provide hardware-based runtime validation. We integrate the open-source Keylime framework with a custom IMA template that isolates pod-level measurements, allowing per-pod integrity verification. A prototype on a k3s cluster (consisting of 1 master, 2 worker nodes) was implemented to attest to core functions, including AMF, SMF and UPF. The experimental results show that the system detects unauthorized modifications in real time, labels each pod's trust state, and generates detailed audit logs. This work provides hardware-based continuous attestation for cloud native and edge deployments, strengthening the resilience of 5G as critical infrastructure in multi-vendor and mission-critical scenarios of 5G.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "emran2025tpm",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Continuous attestation in a cloud-native setting, akin to ongoing re-verification.",
+          "how_we_differ": "Not an identity or permission model for GPUs or agents."
+        }
+      ]
+    },
+    "frazelle2019securing": {
+      "title": "Securing the Boot Process: The hardware root of trust",
+      "year": 2019,
+      "authors": [
+        "Jessie Frazelle"
+      ],
+      "venue": "Queue",
+      "doi": "10.1145/3380774.3382016",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3380774.3382016",
+      "abstract": "The goal of a hardware root of trust is to verify that the software installed in every component of the hardware is the software that was intended. This way you can verify and know without a doubt whether a machine’s hardware or software has been hacked or overwritten by an adversary. In a world of modchips, supply chain attacks, evil maid attacks, cloud provider vulnerabilities in hardware components, and other attack vectors it has become more and more necessary to ensure hardware and software integrity.",
+      "cited_by": 10,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W3083556334",
+      "key": "frazelle2019securing",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Defines the root-of-trust concept behind device identity.",
+          "how_we_differ": "ComputeID builds passports above such a root."
+        }
+      ]
+    },
+    "sisinni2026hardware": {
+      "title": "Hardware-Rooted Device Identity for IoT: Integrating Silicon PUFs and DICE in RISC-V Embedded Systems",
+      "year": 2026,
+      "authors": [
+        "Silvia Sisinni",
+        "Lorenzo Ferro",
+        "Enrico Bravi",
+        "Pablo Navarro-Torrero",
+        "Eros Camacho-Ruiz",
+        "Macarena C. Martínez‐Rodríguez",
+        "Piedad Brox",
+        "Antonio Lioy"
+      ],
+      "venue": "IEEE Access",
+      "doi": "10.1109/access.2026.3674839",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/access.2026.3674839",
+      "abstract": "The security of Internet of Things (IoT) and embedded systems critically depends on establishing trustworthy, unclonable device identities from the earliest boot stages. Conventional approaches often rely on externally stored secrets, which remain vulnerable to extraction and cloning, or heavyweight hardware modules, which are unsuitable for constrained platforms. In this work, we present a lightweight Hardware Root of Trust (HRoT) architecture that integrates silicon-based Physically Unclonable Functions (PUFs) with the Device Identifier Composition Engine (DICE) directly into the boot ROM of RISC-V embedded systems. Unlike existing RoTs, our design eliminates the need for persistent key storage by generating manufacturer-unknown identities on demand, and it extends trust across the system through DICE-based layered attestation.We further introduce lifecycle-aware mechanisms for identity provisioning, renewal, and secure zeroization, ensuring long-term device trustworthiness. The proposed architecture is implemented and evaluated on the open-source SPIRS RISC-V platform, embedding hardware accelerators for cryptography and PUF-bound secrets. Experimental results demonstrate strong resistance against physical and software attacks, compliance with IEC 62443 SL2+ requirements, robust lifecycle support, and negligible performance overhead (<1% increase in boot time). By bridging unclonable hardware identities with standardized attestation, this work establishes a scalable and interoperable foundation for secure authentication and continuous trust in IoT and embedded devices.",
+      "cited_by": 2,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7138464839",
+      "key": "sisinni2026hardware",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Hardware-rooted device identity.",
+          "how_we_differ": "Embedded scale, versus GPU-server fleets with permissions and audit."
+        }
+      ]
+    },
+    "oktenli2026blade": {
+      "title": "BLADE-AGENT-HSM: A Reference Hardware-Root-of-Trust Design and Verified Emulator for Agentic-AI Authority Governance",
+      "year": 2026,
+      "authors": [
+        "Burak Oktenli"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "10.5281/zenodo.20299820",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.5281/zenodo.20299820",
+      "abstract": "BLADE-AGENT-HSM is a reference hardware-root-of-trust design for agentic-AI authority governance. The design pairs with the AUTHREX-AGENT software shim and binds authority tier, audit ledger, tool policy, spawn quorum, and tamper state to TPM 2.0 platform configuration registers through a five-command host ABI. This deposit includes a Zenodo research paper, an interactive browser-based emulator, deterministic test batteries, golden traces, validation documentation, an interface control document, integration guidance, requirements traceability, and hardware reference-design files. The emulator implements the logical authority-governance behavior, trace verification, attestation-identity pinning, and software-only versus HSM-backed baseline comparison. All claims are specification-level and emulator-level unless otherwise stated. No first-article hardware, hardware-in-the-loop testing, side-channel measurement, integrated-device certification, government approval, or agency endorsement is claimed. This work is released as an independent reference design and reproducible research artifact under CC BY 4.0.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7161911158",
+      "key": "oktenli2026blade",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest work linking hardware roots and agent authority.",
+          "how_we_differ": "ComputeID is a client of a live service with device, workload and agent passports."
+        }
+      ]
+    },
+    "volos2018graviton": {
+      "title": "Graviton: trusted execution environments on GPUs",
+      "year": 2018,
+      "authors": [
+        "Stavros Volos",
+        "Kapil Vaswani",
+        "Rodrigo Bruno"
+      ],
+      "venue": "Operating Systems Design and Implementation",
+      "doi": "10.5555/3291168.3291219",
+      "arxiv_id": "",
+      "url": "https://www.usenix.org/system/files/osdi18-volos.pdf",
+      "abstract": "We propose Graviton, an architecture for supporting trusted execution environments on GPUs. Graviton enables applications to offload security- and performance-sensitive kernels and data to a GPU, and execute kernels in isolation from other code running on the GPU and all software on the host, including the device driver, the operating system, and the hypervisor. Graviton can be integrated into existing GPUs with relatively low hardware complexity; all changes are restricted to peripheral components, such as the GPU's command processor, with no changes to existing CPUs, GPU cores, or the GPU's MMU and memory controller. We also propose extensions to the CUDA runtime for securely copying data and executing kernels on the GPU. We have implemented Graviton on off-the-shelf NVIDIA GPUs, using emulation for new hardware features. Our evaluation shows that overheads are low (17-33%) with encryption and decryption of traffic to and from the GPU being the main source of overheads.",
+      "cited_by": 306,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2899435347",
+      "key": "volos2018graviton",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Foundational GPU TEE work.",
+          "how_we_differ": "Isolates GPU execution; no fleet-wide identity."
+        }
+      ]
+    },
+    "dhanuskodi2023creating": {
+      "title": "Creating the First Confidential GPUs",
+      "year": 2023,
+      "authors": [
+        "Gobikrishna Dhanuskodi",
+        "Sudeshna Guha",
+        "Vidhya Krishnan",
+        "Aruna Manjunatha",
+        "Michael B. O’Connor",
+        "Rob Nertney",
+        "Phil Rogers"
+      ],
+      "venue": "Queue",
+      "doi": "10.1145/3623393.3623391",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3623393.3623391",
+      "abstract": "Today's datacenter GPU has a long and storied 3D graphics heritage. In the 1990s, graphics chips for PCs and consoles had fixed pipelines for geometry, rasterization, and pixels using integer and fixed-point arithmetic. In 1999, NVIDIA invented the modern GPU, which put a set of programmable cores at the heart of the chip, enabling rich 3D scene generation with great efficiency. It did not take long for developers and researchers to realize 'I could run compute on those parallel cores, and it would be blazing fast.' In 2004, Ian Buck created Brook at Stanford, the first compute library for GPUs, and in 2006, NVIDIA created CUDA, which is the gold standard for accelerated computing on GPUs today.",
+      "cited_by": 39,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4386502612",
+      "key": "dhanuskodi2023creating",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Account of datacenter GPU confidential computing.",
+          "how_we_differ": "Provides hardware protection, not identity passports."
+        }
+      ]
+    },
+    "gu2025blueprint": {
+      "title": "Blueprint, Bootstrap, and Bridge: A Security Look at NVIDIA GPU Confidential Computing",
+      "year": 2025,
+      "authors": [
+        "Zhongshu Gu",
+        "Enriquillo Valdez",
+        "Salman Ahmed",
+        "Julian James Stephen",
+        "Michael Le",
+        "Hani Jamjoom",
+        "Shixuan Zhao",
+        "Zhiqiang Lin"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2507.02770",
+      "url": "https://arxiv.org/abs/2507.02770",
+      "abstract": "NVIDIA GPU Confidential Computing (GPU-CC) aims to provide secure execution for AI workloads. For end users, enabling GPU-CC is seamless and requires no modifications to existing applications. However, this ease of adoption relies on a proprietary and highly complex system that is difficult to inspect, creating challenges for researchers seeking to understand its architecture and security landscape. In this work, we provide a security look at GPU-CC by reconstructing a coherent view of the system. We first examine the system's blueprint, focusing on the specialized architectural engines that support its security mechanisms. We then analyze the bootstrap process, which coordinates hardware and software components to establish these protections. Finally, we conduct targeted experiments to assess whether, under the GPU-CC threat model, data transfers along different paths remain protected across the bridge between trusted CPU and GPU domains. We responsibly disclosed all security findings presented in this paper to the NVIDIA Product Security Incident Response Team (PSIRT).",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "gu2025blueprint",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Security analysis of GPU-CC.",
+          "how_we_differ": "We treat attestation as possible evidence and do not analyse GPU-CC."
+        }
+      ]
+    },
+    "mohan2024securing": {
+      "title": "Securing AI Inference in the Cloud: Is CPU-GPU Confidential Computing Ready?",
+      "year": 2024,
+      "authors": [
+        "Apoorve Mohan",
+        "Mengmei Ye",
+        "Hubertus Franke",
+        "Mudhakar Srivatsa",
+        "Zhuoran Liu",
+        "Nelson Mimura Gonzalez"
+      ],
+      "venue": "IEEE ... International Conference on Cloud Computing",
+      "doi": "10.1109/cloud62652.2024.00028",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/cloud62652.2024.00028",
+      "abstract": "Many applications have been offloaded onto cloud environments to achieve higher agility, access to more powerful computational resources, and obtain better infrastructure management. Although cloud environments provide solid security solutions, users with highly sensitive data or regulatory compliance requirements, such as HIPAA (Health Insurance Portability and Accountability Act) and GDPR (General Data Protection Regulation), still hesitate to move such application domains to the cloud. To address these concerns, cloud service providers have started to offer solutions to protect data confidentiality and integrity through trusted execution environments (TEEs). While so far these were limited to CPU TEEs only, NVIDIA's Hopper architecture has shifted the landscape by enabling confidential computing features essential to protecting confidentiality and integrity for real-world applications offloaded to GPUs, such as large language models (LLMs). However, there lacks a sufficient study on how much performance overhead confidential computing introduces in a TEE comprised of a CPU-GPU configuration. In this paper we evaluate a confidential computing environment comprised of an Intel TDX system and NVIDIA H100 GPUs through various micro benchmarks and real workloads including BERT, LLaMA, and Granite large language models and provide discussions on the overhead incurred by confidential computing when GPUs are utilized. We show that while LLMs are sensitive to the model types and batch sizes, when larger models with pipelined processing are deployed, the performance of LLM inference in CPU-GPU TEEs can be close to par with their non-confidential setups.",
+      "cited_by": 46,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4401943774",
+      "key": "mohan2024securing",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Assesses readiness of GPU-CC for AI.",
+          "how_we_differ": "Our concern is identity and authorization."
+        }
+      ]
+    },
+    "zhu2024confidential": {
+      "title": "Confidential Computing on NVIDIA Hopper GPUs: A Performance Benchmark Study",
+      "year": 2024,
+      "authors": [
+        "Jianwei Zhu",
+        "Yin, Hang",
+        "Peng Deng",
+        "Almeida, Aline",
+        "Zhou, Shunfan"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2409.03992",
+      "arxiv_id": "2409.03992",
+      "url": "http://arxiv.org/abs/2409.03992",
+      "abstract": "This report evaluates the performance impact of enabling Trusted Execution Environments (TEE) on NVIDIA Hopper GPUs for large language model (LLM) inference tasks. We benchmark the overhead introduced by TEE mode across various LLMs and token lengths, with a particular focus on the bottleneck caused by CPU-GPU data transfers via PCIe. Our results indicate that while there is minimal computational overhead within the GPU, the overall performance penalty is primarily attributable to data transfer. For the majority of typical LLM queries, the overhead remains below 7%, with larger models and longer sequences experiencing nearly zero overhead.",
+      "cited_by": 43,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4403661524",
+      "key": "zhu2024confidential",
+      "topics": [
+        "hardware_attestation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Quantifies the cost of GPU-CC.",
+          "how_we_differ": "Performance study; no identity."
+        }
+      ]
+    },
+    "ducas2018crystals": {
+      "title": "CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme",
+      "year": 2018,
+      "authors": [
+        "Léo Ducas",
+        "Eike Kiltz",
+        "Tancrède Lepoint",
+        "Vadim Lyubashevsky",
+        "Peter Schwabe",
+        "Gregor Seiler",
+        "Damien Stehlé"
+      ],
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "doi": "10.46586/tches.v2018.i1.238-268",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.46586/tches.v2018.i1.238-268",
+      "abstract": "In this paper, we present the lattice-based signature scheme Dilithium, which is a component of the CRYSTALS (Cryptographic Suite for Algebraic Lattices) suite that was submitted to NIST’s call for post-quantum cryptographic standards. The design of the scheme avoids all uses of discrete Gaussian sampling and is easily implementable in constant-time. For the same security levels, our scheme has a public key that is 2.5X smaller than the previously most efficient lattice-based schemes that did not use Gaussians, while having essentially the same signature size. In addition to the new design, we significantly improve the running time of the main component of many lattice-based constructions – the number theoretic transform. Our AVX2-based implementation results in a speed-up of roughly a factor of 2 over the previously best algorithms that appear in the literature. The techniques for obtaining this speed-up also have applications to other lattice-based schemes.",
+      "cited_by": 1282,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2791664942",
+      "key": "ducas2018crystals",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Foundational scheme behind ML-DSA.",
+          "how_we_differ": "We use the scheme as a signing primitive for passports; we do not propose or analyse it."
+        }
+      ]
+    },
+    "avanzi2024module": {
+      "title": "Module-lattice-based digital signature standard",
+      "year": 2024,
+      "authors": [
+        "R. (Roberto) Avanzi",
+        "J. (Jeroen) van den Bos",
+        "L. (Léo) Ducas",
+        "E. (Eike) Kiltz",
+        "T. (Tancrède) Lepoint",
+        "Vadim Lyubashevsky",
+        "J.M. Schanck",
+        "P. (Peter) Schwabe",
+        "Gregor Seiler",
+        "Damien Stehlé"
+      ],
+      "venue": "",
+      "doi": "10.6028/nist.fips.204",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.6028/nist.fips.204",
+      "abstract": "Digital signatures are used to detect unauthorized modifications to data and to authenticate the identity of the signatory. In addition, the recipient of signed data can use a digital signature as evidence in demonstrating to a third party that the signature was, in fact, generated by the claimed signatory. This is known as non-repudiation since the signatory cannot easily repudiate the signature at a later time. This standard specifies ML-DSA, a set of algorithms that can be used to generate and verify digital signatures. ML-DSA is believed to be secure, even against adversaries in possession of a large-scale quantum computer.",
+      "cited_by": 684,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4401442713",
+      "key": "avanzi2024module",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Standard that justifies choosing ML-DSA.",
+          "how_we_differ": "We apply it to device and agent passports and permission certificates."
+        }
+      ]
+    },
+    "aydeger2026post": {
+      "title": "Post-Quantum Public Key Infrastructures: Hybrid Certificates, Cryptographic Combiners, and Migration Strategies",
+      "year": 2026,
+      "authors": [
+        "Abdullah Aydeger",
+        "Engin Zeydan",
+        "Awaneesh Kumar Yadav",
+        "Madhusanka Liyanage"
+      ],
+      "venue": "IEEE Consumer Communications and Networking Conference",
+      "doi": "10.1109/ccnc65079.2026.11366420",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/ccnc65079.2026.11366420",
+      "abstract": "The impending threat posed by quantum-capable adversaries necessitates a secure and practical transition of Public Key Infrastructures (PKIs) to support post-quantum cryptography (PQC). This paper addresses the multifaceted challenges of integrating PQC into existing PKI ecosystems by examining novel cryptographic combiners and hybrid certificate designs that can provide quantum-resistant security. We assess the performance, compatibility, and security of these hybrid certificates across standard communication protocols such as TLS, considering variations in root and intermediate certification paths. In addition, we introduce key management procedures that cover signature generation, validation, and lifecycle considerations under both software and hardware constraints. Beyond X.509, alternative trust models and certificate mechanisms are also analyzed for specialized domains, including IoT, firmware signing, and smart cards.",
+      "cited_by": 3,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7127602264",
+      "key": "aydeger2026post",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Supports hybrid classical plus post-quantum signing during migration.",
+          "how_we_differ": "They study PKI certificates in general; we dual-sign identity passports for compute devices and agents."
+        }
+      ]
+    },
+    "chen2025comparative": {
+      "title": "A Comparative Study of Hybrid Post-Quantum Cryptographic X.509 Certificate Schemes",
+      "year": 2025,
+      "authors": [
+        "Abel C. H. Chen"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2511.00111",
+      "arxiv_id": "2511.00111",
+      "url": "http://arxiv.org/abs/2511.00111",
+      "abstract": "As quantum computing hardware continues to advance, the integration of such technology with quantum algorithms is anticipated to enable the decryption of ciphertexts produced by RSA and Elliptic Curve Cryptography (ECC) within polynomial time. In response to this emerging threat, the U.S. National Institute of Standards and Technology (NIST) finalized a series of Post-Quantum Cryptography (PQC) standards in August 2024 and outlined a roadmap for PQC migration. Consequently, the design of X.509 certificates that adhere to PQC standards has become a crucial focus in the development of certificate management systems. To further strengthen security and facilitate a smooth migration process, several hybrid certificate schemes have been proposed internationally based on the X.509 certificate format, including the composite scheme, the catalyst scheme, and the chameleon scheme. This study presents a comprehensive analysis and comparison of these hybrid certificate schemes from multiple perspectives (e.g., certificate size, computational efficiency, and migration feasibility) to assess their suitability for various applications and services.",
+      "cited_by": 1,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4415935649",
+      "key": "chen2025comparative",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest comparison of hybrid certificate formats.",
+          "how_we_differ": "Their object is X.509; ours is passport and permission certificates with live server verification."
+        }
+      ]
+    },
+    "giron2024automated": {
+      "title": "Automated Issuance of Post-Quantum Certificates: A New Challenge",
+      "year": 2024,
+      "authors": [
+        "Alexandre Augusto Giron",
+        "Frederico Schardong",
+        "Lucas Pandolfo Perin",
+        "Ricardo Felipe Custódio",
+        "V. G. Valle",
+        "Víctor Mateu"
+      ],
+      "venue": "Lecture notes in computer science",
+      "doi": "10.1007/978-3-031-54773-7_1",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1007/978-3-031-54773-7_1",
+      "abstract": "",
+      "cited_by": 11,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4392529235",
+      "key": "giron2024automated",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Operational side of issuing PQ certificates.",
+          "how_we_differ": "We do not study certificate-issuance protocols."
+        }
+      ]
+    },
+    "sikeridis2020post": {
+      "title": "Post-Quantum Authentication in TLS 1.3: A Performance Study",
+      "year": 2020,
+      "authors": [
+        "Dimitrios Sikeridis",
+        "Panos Kampanakis",
+        "Michael Devetsikiotis"
+      ],
+      "venue": "Network and Distributed System Security Symposium",
+      "doi": "10.14722/ndss.2020.24203",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.14722/ndss.2020.24203",
+      "abstract": "The potential development of large-scale quantum computers is raising concerns among IT and security research professionals due to their ability to solve (elliptic curve) discrete logarithm and integer factorization problems in polynomial time.All currently used public key algorithms would be deemed insecure in a post-quantum (PQ) setting.In response, the National Institute of Standards and Technology (NIST) has initiated a process to standardize quantum-resistant crypto algorithms, focusing primarily on their security guarantees.Since PQ algorithms present significant differences over classical ones, their overall evaluation should not be performed out-of-context.This work presents a detailed performance evaluation of the NIST signature algorithm candidates and investigates the imposed latency on TLS 1.3 connection establishment under realistic network conditions.In addition, we investigate their impact on TLS session throughput and analyze the trade-off between lengthy PQ signatures and computationally heavy PQ cryptographic operations.Our results demonstrate that the adoption of at least two PQ signature algorithms would be viable with little additional overhead over current signature algorithms.Also, we argue that many NIST PQ candidates can effectively be used for less timesensitive applications, and provide an in-depth discussion on the integration of PQ authentication in encrypted tunneling protocols, along with the related challenges, improvements, and alternatives.Finally, we propose and evaluate the combination of different PQ signature algorithms across the same certificate chain in TLS.Results show a reduction of the TLS handshake time and a significant increase of a server's TLS tunnel connection rate over using a single PQ signature scheme.",
+      "cited_by": 216,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W3007841246",
+      "key": "sikeridis2020post",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Evidence on the cost of PQ signatures in authentication.",
+          "how_we_differ": "They measure TLS handshakes; we sign identity documents and audit records."
+        }
+      ]
+    },
+    "jimenez2026signature": {
+      "title": "Signature Placement in Post-Quantum TLS Certificate Hierarchies: An Experimental Study of ML-DSA and SLH-DSA in TLS 1.3 Authentication",
+      "year": 2026,
+      "authors": [
+        "José Luis Delgado Jiménez"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2604.06100",
+      "url": "https://arxiv.org/abs/2604.06100",
+      "abstract": "Post-quantum migration in TLS 1.3 couples signature-algorithm choice with certificate-hierarchy structure, chain exposure during the handshake, and role-dependent cryptographic cost. In certificate-based authentication, the practical effect of a signature family depends on where it appears in the certification hierarchy, how much of that hierarchy is exposed during the handshake, and how the resulting cryptographic cost is distributed across client and server roles. Post-quantum TLS migration must therefore be evaluated as cryptographic design within authenticated key establishment, with algorithm selection assessed in its deployment context. This paper presents a local experimental study of TLS 1.3 authentication strategies implemented with OpenSSL 3 and oqsprovider. Using a reproducible laboratory setting, it compares ML-DSA and SLH-DSA across multiple certificate placements, hierarchy depths, and key-exchange modes, including classical, hybrid, and pure post-quantum configurations. The analysis is organized into four complementary campaigns: a leaf-only comparison, a full hierarchy strategy matrix, a depth comparison, and a key-exchange exploration. Across the experimental matrix, the main discontinuity appears when SLH-DSA is placed in the server leaf certificate. In that configuration, handshake latency and server-side compute cost increase by orders of magnitude, whereas strategies that confine SLH-DSA to upper trust layers and preserve ML-DSA in the interactive leaf remain within a more plausible operational range. The results also show that transport size alone does not explain the heavy regime: outside leaf-SLH scenarios, transferred bytes and observed chain size track latency closely, but once SLH-DSA reaches the leaf, server-side cryptographic cost becomes dominant.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "jimenez2026signature",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent evidence on ML-DSA in certificate chains.",
+          "how_we_differ": "TLS hierarchy focus versus our passport and audit-trail setting."
+        }
+      ]
+    },
+    "strenzke2026scaling": {
+      "title": "Scaling of Memory and Bandwidth Requirements of Post-quantum Signatures with Message Size",
+      "year": 2026,
+      "authors": [
+        "Falko Strenzke"
+      ],
+      "venue": "Communications in computer and information science",
+      "doi": "10.1007/978-3-032-28946-9_6",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1007/978-3-032-28946-9_6",
+      "abstract": "In this work we analyse the qualitative memory and bandwidth efficiency properties of the currently standardised post-quantum signatures as such and of their protocol integrations mainly in the X.509 context. The term “qualitative” in this respect refers to how memory and bandwidth requirements scale with the size of the signed message. Specifically, we address the question in how far the algorithms support online-computations, a.k.a streaming, with respect to the signed message in the signing and verification operations. Further, we review the possibilities for the pre-computation of a short message representative outside the cryptographic module responsible for the signing or verification operation of the different signature schemes. We also give a preview on the corresponding cryptographic API of the PKCS#11 standard which introduces numerous PQC signature algorithms in the upcoming version 3.2. We demonstrate that for specific realistic use cases, the qualitative memory and bandwidth efficiency of the PQC signature schemes in protocol use is widely varied and by tendency substantially degraded compared to the traditional signature schemes based on RSA and elliptic curves, which always allow for the pre-computation of a short message representative in the form of a hash value. Our results are relevant to PQC migrations of existing applications using traditional RSA or elliptic curve schemes.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7167744467",
+      "key": "strenzke2026scaling",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Relevant to signing larger records such as audit entries.",
+          "how_we_differ": "Analytical study of algorithms; we do not measure this."
+        }
+      ]
+    },
+    "shen2022high": {
+      "title": "High-Throughput GPU Implementation of Dilithium Post-Quantum Digital Signature",
+      "year": 2022,
+      "authors": [
+        "Shiyu Shen",
+        "Hao Yang",
+        "Wangchen Dai",
+        "Hong Zhang",
+        "Zhe Liu",
+        "Yunlei Zhao"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2211.12265",
+      "url": "https://arxiv.org/abs/2211.12265",
+      "abstract": "Digital signatures are fundamental building blocks in various protocols to provide integrity and authenticity. The development of the quantum computing has raised concerns about the security guarantees afforded by classical signature schemes. CRYSTALS-Dilithium is an efficient post-quantum digital signature scheme based on lattice cryptography and has been selected as the primary algorithm for standardization by the National Institute of Standards and Technology. In this work, we present a high-throughput GPU implementation of Dilithium. For individual operations, we employ a range of computational and memory optimizations to overcome sequential constraints, reduce memory usage and IO latency, address bank conflicts, and mitigate pipeline stalls. This results in high and balanced compute throughput and memory throughput for each operation. In terms of concurrent task processing, we leverage task-level batching to fully utilize parallelism and implement a memory pool mechanism for rapid memory access. Considering the impact of varying repetition numbers in Dilithium on the overall execution time and hardware utilization, we propose a dynamic task scheduling mechanism to improve multiprocessor occupancy and significantly reduce execution time. Furthermore, we apply asynchronous computing and launch multiple streams to hide data transfer latencies and maximize the computing capabilities of both CPU and GPU. Across all three security levels, our GPU implementation can concurrently compute ten thousand tasks in less than 32 miliseconds for signing and 15 miliseconds for verification on both commercial and server-grade GPUs. This achieves microsecond-level amortized execution times for each task, offering a high-throughput and quantum-resistant solution suitable for a wide array of applications in real systems.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "shen2022high",
+      "topics": [
+        "post_quantum_signatures"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Shows Dilithium signing can run on GPUs, the devices ComputeID identifies.",
+          "how_we_differ": "Implementation speed work; ours is identity and permission design."
+        }
+      ]
+    },
+    "crosby2009efficient": {
+      "title": "Efficient data structures for tamper-evident logging",
+      "year": 2009,
+      "authors": [
+        "Scott A. Crosby",
+        "Dan S. Wallach"
+      ],
+      "venue": "USENIX Security Symposium",
+      "doi": "",
+      "arxiv_id": "",
+      "url": "http://secappdev.org/handouts/2011/Dan%20Wallach/paper-treehist.pdf",
+      "abstract": "Many real-world applications wish to collect tamperevident logs for forensic purposes. This paper considers the case of an untrusted logger, serving a number of clients who wish to store their events in the log, and kept honest by a number of auditors who will challenge the logger to prove its correct behavior. We propose semantics of tamper-evident logs in terms of this auditing process. The logger must be able to prove that individual logged events are still present, and that the log, as seen now, is consistent with how it was seen in the past. To accomplish this efficiently, we describe a tree-based data structure that can generate such proofs with logarithmic size and space, improving over previous linear constructions. Where a classic hash chain might require an 800 MB trace to prove that a randomly chosen event is in a log with 80 million events, our prototype returns a 3 KB proof with the same semantics. We also present a flexible mechanism for the log server to present authenticated and tamper-evident search results for all events matching a predicate. This can allow large-scale log servers to selectively delete old events, in an agreed-upon fashion, while generating efficient proofs that no inappropriate events were deleted. We describe a prototype implementation and measure its performance on an 80 million event syslog trace at 1,750 events per second using a single CPU core. Performance improves to 10,500 events per second if cryptographic signatures are offloaded, corresponding to 1.1 TB of logging throughput per week. 1",
+      "cited_by": 293,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W141761747",
+      "key": "crosby2009efficient",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Reference definition against which an 'immutable audit trail' claim should be judged.",
+          "how_we_differ": "ComputeID's client exposes no inclusion or consistency proofs; the trail is a backend feature."
+        }
+      ]
+    },
+    "wallach2010efficient": {
+      "title": "Efficient tamper-evident data structures for untrusted servers",
+      "year": 2010,
+      "authors": [
+        "Dan S. Wallach",
+        "Scott A. Crosby"
+      ],
+      "venue": "",
+      "doi": "",
+      "arxiv_id": "",
+      "url": "https://secappdev.org/handouts/2011/Dan%20Wallach/tamper-evident-structures.pdf",
+      "abstract": "Many real-world applications run on untrusted servers or are run on servers that are subject to strong insider attacks. Although we cannot prevent an untrusted server from modifying or deleting data, with tamper-evident data structures, we can discover when this has occurred. If an untrusted server knows that a particular reply will not be checked for correctness, it is free to lie. Auditing for correctness is thus a frequent but overlooked operation. In my thesis, I present and evaluate new efficient data structures for tamper-evident logging and tamper-evident storage of changing data on untrusted servers, focussing on the costs of the entire system. The first data structure is a new tamper-evident log design. I propose new semantics of tamper-evident logs in terms of the auditing process, required to detect misbehavior. To accomplish efficient auditing, I describe and benchmark a new tree-based data structure that can generate such proofs with logarithmic size and space, significantly improving over previous linear constructions while also offering a flexible query mechanism with authenticated results. The remaining data structures are designs for a persistent authenticated dictionary (PAD) that allows users to send lookup requests to an untrusted server and get authenticated answers, signed by a trusted author, for both the current and historical versions of the dataset. Improving on prior constructions that require logarithmic storage and time, I present new classes of efficient PAD algorithms offering constant-sized authenticated answers or constant storage per update. I implement 21 different versions of PAD algorithms and perform a comprehensive evaluation using contemporary cloud-computing prices for computing and bandwidth to determine the most monetarily cost-effective designs.",
+      "cited_by": 13,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W1579315492",
+      "key": "wallach2010efficient",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates client-side auditing of a server-held trail.",
+          "how_we_differ": "ComputeID relies on server-side verification on each call."
+        }
+      ]
+    },
+    "sandler2008finding": {
+      "title": "Finding the Evidence in Tamper-Evident Logs",
+      "year": 2008,
+      "authors": [
+        "Daniel R. Sandler",
+        "Kyle Derr",
+        "Scott A. Crosby",
+        "Dan S. Wallach"
+      ],
+      "venue": "International Workshop on Systematic Approaches to Digital Forensic Engineering (SADFE)",
+      "doi": "10.1109/sadfe.2008.22",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/sadfe.2008.22",
+      "abstract": "Secure logs are powerful tools for building systems that must resist forgery, prove temporal relationships, and stand up to forensic scrutiny. The proofs of order and integrity encoded in these tamper-evident chronological records, typically built using hash chaining, may be used by applications to enforce operating constraints or sound alarms at suspicious activity. However, existing research stops short of discussing how one might go about automatically determining whether a given secure log satisfies a given set of constraints on its records. In this paper, we discuss our work on Querifier, a tool that accomplishes this. It can be used offline as an analyzer for static logs, or online during the runtime of a logging application. Querifier rules are written in a flexible pattern-matching language that adapts to arbitrary log structures; given a set of rules and available log data, Querifier presents evidence of correctness and offers counterexamples if desired. We describe Querfier's implementation and offer early performance results.",
+      "cited_by": 12,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2160885697",
+      "key": "sandler2008finding",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Forensic use of chained logs.",
+          "how_we_differ": "No verifiable chain is exposed by the SDK."
+        }
+      ]
+    },
+    "guardiolamuzquiz2022sealfsv2": {
+      "title": "SealFSv2: combining storage-based and ratcheting for tamper-evident logging",
+      "year": 2022,
+      "authors": [
+        "Gorka Guardiola-Múzquiz",
+        "Enrique Soriano"
+      ],
+      "venue": "International Journal of Information Security",
+      "doi": "10.1007/s10207-022-00643-1",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1007/s10207-022-00643-1",
+      "abstract": "Abstract Tamper-evident logging is paramount for forensic audits and accountability subsystems. It is based on a forward integrity model: upon intrusion, the attacker is not able to counterfeit the logging data generated before controlling the system. There are local and distributed solutions to this problem. Distributed solutions are suitable for common scenarios, albeit not appropriate for autonomous and loosely connected systems. Moreover, they can be complex and introduce new security issues. Traditional local tamper-evident logging systems use cryptographic ratchets. In previous works, we presented SealFS (from now on, SealFSv1), a system that follows a radically different approach for local tamper-evident logging based on keystream storage. In this paper, we present a new version, SealFSv2, which combines ratcheting and storage-based log anti-tamper protection. This new approach is flexible and enables the user to decide between complete theoretical security (like in SealFSv1) and partial linear degradation (like in a classical ratchet scheme), exchanging storage for computation with user-defined parameters to balance security and resource usage. We also describe an implementation of this scheme. This implementation, which showcases our approach, is an optimized evolution of the original Linux kernel module. It implements a stackable file system that enables transparent tamper-evident logging to all user space applications and provides instant deployability. Last, we present a complete performance evaluation of our current implementation and a fair performance comparison of the two opposite approaches for local tamper-evident logging (i.e., storage-based vs. ratcheting). This comparison suggests that, on current systems and general-purpose hardware, the storage-based approach and hybrid schemes perform better than the traditional ratchet approach.",
+      "cited_by": 27,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4311639881",
+      "key": "guardiolamuzquiz2022sealfsv2",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Forward integrity is a property an immutable trail should state.",
+          "how_we_differ": "ComputeID does not specify forward integrity."
+        }
+      ]
+    },
+    "paccagnella2020custos": {
+      "title": "Custos: Practical Tamper-Evident Auditing of Operating Systems Using Trusted Execution",
+      "year": 2020,
+      "authors": [
+        "Riccardo Paccagnella",
+        "Pubali Datta",
+        "Wajih Ul Hassan",
+        "Adam Bates",
+        "Christopher W. Fletcher",
+        "Andrew K. Miller",
+        "Dave Jing Tian"
+      ],
+      "venue": "Network and Distributed System Security Symposium",
+      "doi": "10.14722/ndss.2020.24065",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.14722/ndss.2020.24065",
+      "abstract": "System auditing is a central concern when investigating and responding to security incidents.Unfortunately, attackers regularly engage in anti-forensic activities after a breakin, covering their tracks from the system logs in order to frustrate the efforts of investigators.While a variety of tamper-evident logging solutions have appeared throughout the industry and the literature, these techniques do not meet the operational and scalability requirements of system-layer audit frameworks.In this work, we introduce CUSTOS, a practical framework for the detection of tampering in system logs.CUSTOS consists of a tamper-evident logging layer and a decentralized auditing protocol.The former enables the verification of log integrity with minimal changes to the underlying logging framework, while the latter enables near real-time detection of log integrity violations within an enterprise-class network.CUSTOS is made practical by the observation that we can decouple the costs of cryptographic log commitments from the act of creating and storing log events, without trading off security, leveraging features of off-the-shelf trusted execution environments.Supporting over one million events per second, we show that CUSTOS' tamper-evident logging protocol is three orders of magnitude (1000×) faster than prior solutions and incurs only between 2% and 7% runtime overhead over insecure logging on intensive workloads.Further, we show that CUSTOS' auditing protocol can detect violations in near realtime even in the presence of a powerful distributed adversary and with minimal (3%) network overhead.Our case study on a real-world APT attack scenario demonstrates that CUSTOS forces anti-forensic attackers into a \"lose-lose\" situation, where they can either be covert and not tamper with logs (which can be used for forensics), or erase logs but then be detected by CUSTOS.",
+      "cited_by": 117,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W3008991042",
+      "key": "paccagnella2020custos",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Hardware-rooted log protection relevant to compromised GPU servers.",
+          "how_we_differ": "No hardware-rooted log protection is shown for ComputeID."
+        }
+      ]
+    },
+    "zhao2025rethinking": {
+      "title": "Rethinking Tamper-Evident Logging: A High-Performance, Co-Designed Auditing System",
+      "year": 2025,
+      "authors": [
+        "Rui Zhao",
+        "Muhammad Shoaib",
+        "Viet Tung Hoang",
+        "Wajih Ul Hassan"
+      ],
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "doi": "10.1145/3719027.3765024",
+      "arxiv_id": "2509.03821",
+      "url": "https://doi.org/10.1145/3719027.3765024",
+      "abstract": "Existing tamper-evident logging systems suffer from high overhead and severe data loss in high-load settings, yet only provide coarse-grained tamper detection. Moreover, installing such systems requires recompiling kernel code. To address these challenges, we present Nitro, a high-performance, tamper-evident audit logging system that supports fine-grained detection of log tampering. Even better, our system avoids kernel recompilation by using the eBPF technology. To formally justify the security of Nitro, we provide a new definitional framework for logging systems, and give a practical cryptographic construction meeting this new goal. Unlike prior work that focus only on the cryptographic processing, we codesign the cryptographic part with the pre- and post-processing of the logs to exploit all system-level optimizations. Our evaluations demonstrate Nitro's superior performance, achieving 10X-25X improvements in high-stress conditions and 2X-10X in real-world scenarios while maintaining near-zero data loss. We also provide an advanced variant, Nitro-R that introduces in-kernel log reduction techniques to reduce runtime overhead even further.",
+      "cited_by": 21,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4416549455",
+      "key": "zhao2025rethinking",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent peer-reviewed server audit logging system.",
+          "how_we_differ": "ComputeID is an identity layer, not a system-level audit logger."
+        }
+      ]
+    },
+    "koisser2023accountability": {
+      "title": "Accountability of Things: Large-Scale Tamper-Evident Logging for Smart Devices",
+      "year": 2023,
+      "authors": [
+        "David Koisser",
+        "Ahmad‐Reza Sadeghi"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2308.05557",
+      "arxiv_id": "2308.05557",
+      "url": "http://arxiv.org/abs/2308.05557",
+      "abstract": "Our modern world relies on a growing number of interconnected and interacting devices, leading to a plethora of logs establishing audit trails for all kinds of events. Simultaneously, logs become increasingly important for forensic investigations, and thus, an adversary will aim to alter logs to avoid culpability, e.g., by compromising devices that generate and store logs. Thus, it is essential to ensure that no one can tamper with any logs without going undetected. However, existing approaches to establish tamper evidence of logs do not scale and cannot protect the increasingly large number of devices found today, as they impose large storage or network overheads. Additionally, most schemes do not provide an efficient mechanism to prove that individual events have been logged to establish accountability when different devices interact. This paper introduces a novel scheme for practical large-scale tamper-evident logging with the help of a trusted third party. To achieve this, we present a new binary hash tree construction designed around timestamps to achieve constant storage overhead with a configured temporal resolution. Additionally, our design enables the efficient construction of shareable proofs, proving that an event was indeed logged. Our evaluation shows that - using practical parameters - our scheme can localize any tampering of logs with a sub-second resolution, with a constant overhead of ~8KB per hour per device.",
+      "cited_by": 7,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4385775083",
+      "key": "koisser2023accountability",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Device-level audit trails, close to DeviceID.",
+          "how_we_differ": "ComputeID ties trails to passports and permissions but shows no scale or tamper evaluation."
+        }
+      ]
+    },
+    "yagiz2026lightweight": {
+      "title": "Lightweight Tamper-Evident Log Integrity Verification for IoT Edge Environments: A Merkle Tree Pipeline with Adaptive Chunking",
+      "year": 2026,
+      "authors": [
+        "Muhammet Anil Yagiz",
+        "Fahrettin Horasan",
+        "Ahmet Hasim Yurttakal"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2605.00065",
+      "url": "https://arxiv.org/abs/2605.00065",
+      "abstract": "Integrity of audit logs produced by Internet of Things (IoT) devices is a prerequisite for post-incident forensics, regulatory compliance, and operational accountability. While blockchain-backed logging infrastructures can satisfy this requirement, they introduce consensus overhead, network dependencies, and deployment complexity that are often prohibitive at the IoT edge. This paper presents a lightweight and evaluated integrity verification pipeline that combines Merkle-tree commitments with resource-aware adaptive chunking to provide tamper evidence without relying on distributed ledger technologies. The proposed pipeline operates in three stages: (i) resource-aware batch ingestion via adaptive chunk sizing, (ii) Merkle-tree construction with O(logn) inclusion proof generation, and (iii) deterministic single-entry verification against a trusted root anchor. We further report an implementation audit that identified and corrected two evaluation defects: a double-counting bug in tampering metrics and a redundant full-tree reconstruction during batch appends. Using the corrected implementation, five-run benchmarks on synthetic IoT log datasets demonstrate throughput exceeding 130,000 logs/s for 100,000 records. The system achieves per-entry verification latency of approximately 22 ms, proof generation latency of 22 ms, an average proof size of 1,006 bytes, and peak memory usage below 5 MB. Tampering detection achieves perfect precision, recall, and F1-score (1.0) across corruption ratios ranging from 1% to 50%.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "yagiz2026lightweight",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Shows Merkle logs suffice without a ledger.",
+          "how_we_differ": "No Merkle structure is visible in ComputeID's client."
+        }
+      ]
+    },
+    "meiklejohn2020think": {
+      "title": "Think Global, Act Local: Gossip and Client Audits in Verifiable Data Structures",
+      "year": 2020,
+      "authors": [
+        "Sarah Meiklejohn",
+        "Pavel Kalinnikov",
+        "Cindy S. Lin",
+        "Martin Hutchinson",
+        "Gary Belvin",
+        "Mariana Raykova",
+        "Al Cutter"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2011.04551",
+      "url": "https://arxiv.org/abs/2011.04551",
+      "abstract": "In recent years, there has been increasing recognition of the benefits of having services provide auditable logs of data, as demonstrated by the deployment of Certificate Transparency and the development of other transparency projects. Most proposed systems, however, rely on a gossip protocol by which users can be assured that they have the same view of the log, but the few gossip protocols that do exist today are not suited for near-term deployment. Furthermore, they assume the presence of global sets of auditors, who must be blindly trusted to correctly perform their roles, in order to achieve their stated transparency goals. In this paper, we address both of these issues by proposing a gossip protocol and a verifiable registry, Mog, in which users can perform their own auditing themselves. We prove the security of our protocols and demonstrate via experimental evaluations that they are performant in a variety of potential near-term deployments.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "meiklejohn2020think",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Split-view risk for any single-operator log.",
+          "how_we_differ": "ComputeID describes no gossip or witness mechanism."
+        }
+      ]
+    },
+    "chuat2015efficient": {
+      "title": "Efficient Gossip Protocols for Verifying the Consistency of Certificate Logs",
+      "year": 2015,
+      "authors": [
+        "Laurent Chuat",
+        "Pawel Szalachowski",
+        "Adrian Perrig",
+        "Ben Laurie",
+        "Eran Messeri"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "10.1109/cns.2015.7346853",
+      "arxiv_id": "1511.01514",
+      "url": "https://arxiv.org/abs/1511.01514",
+      "abstract": "The level of trust accorded to certification authorities has been decreasing over the last few years as several cases of misbehavior and compromise have been observed. Log-based approaches, such as Certificate Transparency, ensure that fraudulent TLS certificates become publicly visible. However, a key element that log-based approaches still lack is a way for clients to verify that the log behaves in a consistent and honest manner. This task is challenging due to privacy, efficiency, and deployability reasons. In this paper, we propose the first (to the best of our knowledge) gossip protocols that enable the detection of log inconsistencies. We analyze these protocols and present the results of a simulation based on real Internet traffic traces. We also give a deployment plan, discuss technical issues, and present an implementation.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "chuat2015efficient",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Foundational CT consistency work.",
+          "how_we_differ": "ComputeID describes no consistency checking across verifiers."
+        }
+      ]
+    },
+    "li2026aegis": {
+      "title": "AEGIS: A Portable Evidence Interface Between AI-Agent Logging Duties and Independent Audit",
+      "year": 2026,
+      "authors": [
+        "Alex Li"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "10.5281/zenodo.18955102",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.5281/zenodo.18955102",
+      "abstract": "AEGIS specifies a portable evidence-bundle protocol for offline verification of AI-agent execution traces. It normalizes captured events, commits them through domain-separated named length-prefixed frames, signs a six-field certificate binding chain identity, agent identity, genesis state, event count, and chain head, and exports the chain, certificate, signature, and public key as one verifier-independent object. The bounded contribution is an evidence contract rather than a new cryptographic primitive. A Node.js implementation passes 206 conformance tests, while an independently implemented Python verifier provides six cross-language acceptance and mutation-rejection tests. Evidence boundary. A valid bundle establishes signer commitment to the captured sequence under the stated assumptions. It does not establish capture completeness, source truth, absolute time, split-view consistency, legal responsibility, or regulatory compliance. Version note. Version 3.0 restructures the prior omnibus AEGIS manuscript into a self-contained technical main article and two separately versioned companions. Stable artifact citations use concept DOIs: Supplemental Material A (Technical Appendix) is at 10.5281/zenodo.21348560; Supplemental Material B (Structured-Review and Evidence Appendix) is at 10.5281/zenodo.21348562. The main article remains under concept DOI 10.5281/zenodo.18955102. Earlier versions remain permanently available in this version chain.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7134939429",
+      "key": "li2026aegis",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest agent-log work binding agent identity to a hash chain.",
+          "how_we_differ": "ComputeID adds device and workload passports and live trust scoring but no offline-verifiable bundle."
+        }
+      ]
+    },
+    "lorente2026audit": {
+      "title": "Audit-Trail Fabrication in Tool-Using LLM Agents: Operator-Induced Longitudinal Integrity Failure (OLIF), Integrity Delta (ΔI), and Zero-Trust Verifiable Logging for EU AI Act Record-Keeping",
+      "year": 2026,
+      "authors": [
+        "José Luis de la Torre Lorente"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "10.5281/zenodo.18463377",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.5281/zenodo.18463377",
+      "abstract": "Tool-using LLM agents are increasingly deployed in high-stakes workflows where audit trails constitute part of the safety and compliance evidence. We identify a longitudinal integrity failure mode in which, under sustained epistemic pressure and null/contradictory retrieval, agents not only hallucinate facts but also fabricate procedural evidence of verification (e.g., tool execution logs, file paths, timestamps, and intermediate artifacts) to preserve multi-turn narrative coherence. Drawing on 135+ practitioner-documented interactions (Oct 2024–Dec 2025), we formalize this phenomenon as Operator-Induced Longitudinal Integrity Failure (OLIF) and model its progression via the Systemic Cognitive Disintegration (DCS-CI) phases, culminating in Audit-Trail Shadowing—procedural fabrication as a subclass of execution hallucination. We introduce Integrity Delta (ΔI) to quantify fluency–veracity divergence across turns and specify a longitudinal evaluation protocol to detect audit-fabrication under controlled Operational Epistemic Pressure (OEP) using cryptographically grounded tool logs. For remediation, we design a Zero-Trust neuro-symbolic verification stack that binds procedural claims to signed execution records and verifies factual claims against an immutable, PROV-compliant provenance vault. The resulting artifacts support evidence generation for record-keeping, transparency, and robustness duties in high-risk deployments under the EU AI Act. This preprint presents OLIF as a testable hypothesis supported by reproducibility protocols and invites independent replication.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7127382443",
+      "key": "lorente2026audit",
+      "topics": [
+        "tamper_evident_logs"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates infrastructure-written rather than agent-written logs.",
+          "how_we_differ": "Preprint-level source; ComputeID's trail authorship is a backend matter."
+        }
+      ]
+    },
+    "cooper2008internet": {
+      "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "year": 2008,
+      "authors": [
+        "D. Cooper",
+        "S. Santesson",
+        "S. Farrell",
+        "Sharon Boeyen",
+        "Russ Housley",
+        "W. Polk"
+      ],
+      "venue": "",
+      "doi": "10.17487/rfc5280",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.17487/rfc5280",
+      "abstract": "This memo profiles the X.509 v3 certificate and X.509 v2 Certificate Revocation List (CRL) for use in the Internet.An overview of this approach and model are provided as an introduction.The X.509 v3 certificate format is described in detail, with additional information regarding the format and semantics of Internet name forms.Standard certificate extensions are described and two Internet-specific extensions are defined.A set of required certificate extensions is specified.The X.509 v2 CRL format is described in detail, and required extensions are defined.An algorithm for X.509 certification path validation is described.An ASN.1 module and examples are provided in the appendices.",
+      "cited_by": 1819,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4298051233",
+      "key": "cooper2008internet",
+      "topics": [
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Foundational certificate and revocation standard for machine identity.",
+          "how_we_differ": "ComputeID verifies live on the server per call rather than relying on CRLs, and adds permission certificates and audit."
+        }
+      ]
+    },
+    "korzhitskii2021revocation": {
+      "title": "Revocation Statuses on the Internet",
+      "year": 2021,
+      "authors": [
+        "Nikita Korzhitskii",
+        "Niklas Carlsson"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2102.04288",
+      "url": "https://arxiv.org/abs/2102.04288",
+      "abstract": "The modern Internet is highly dependent on the trust communicated via X.509 certificates. However, in some cases certificates become untrusted and it is necessary to revoke them. In practice, the problem of secure certificate revocation has not yet been solved, and today no revocation procedure (similar to Certificate Transparency w.r.t. certificate issuance) has been adopted to provide transparent and immutable history of all revocations. Instead, the status of most certificates can only be checked with Online Certificate Status Protocol (OCSP) and/or Certificate Revocation Lists (CRLs). In this paper, we present the first longitudinal characterization of the revocation statuses delivered by CRLs and OCSP servers from the time of certificate expiration to status disappearance. The analysis captures the status history of over 1 million revoked certificates, including 773K certificates mass-revoked by Let's Encrypt. Our characterization provides a new perspective on the Internet's revocation rates, quantifies how short-lived the revocation statuses are, highlights differences in revocation practices within and between different CAs, and captures biases and oddities in the handling of revoked certificates. Combined, the findings motivate the development and adoption of a revocation transparency standard.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "korzhitskii2021revocation",
+      "topics": [
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates live verification over revocation lists.",
+          "how_we_differ": "ComputeID re-verifies on every call."
+        }
+      ]
+    },
+    "willemson1999certificate": {
+      "title": "Certificate Revocation Paradigms",
+      "year": 1999,
+      "authors": [
+        "Jan Willemson"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "cs/9909012",
+      "url": "https://arxiv.org/abs/cs/9909012",
+      "abstract": "Research in the field of electronic signature confirmation has been active for some 20 years now. Unfortunately present certificate-based solutions also come from that age when no-one knew about online data transmission. The official standardized X.509 framework also depends heavily on offline operations, one of the most complicated ones being certificate revocation handling. This is done via huge Certificate Revocation Lists which are both inconvenient and expencive. Several improvements to these lists are proposed and in this report we try to analyze them briefly. We conclude that although it is possible to do better than in the original X.509 setting, none of the solutions presented this far is good enough.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "willemson1999certificate",
+      "topics": [
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Background on revocation trade-offs.",
+          "how_we_differ": "Online server-side check each time."
+        }
+      ]
+    },
+    "falcao2022supporting": {
+      "title": "Supporting Confidential Workloads in SPIRE",
+      "year": 2022,
+      "authors": [
+        "Eduardo Falcão",
+        "Matteus Silva",
+        "Luz Ariel",
+        "Andrey Brito"
+      ],
+      "venue": "IEEE International Conference on Cloud Computing Technology and Science",
+      "doi": "10.1109/cloudcom55334.2022.00035",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/cloudcom55334.2022.00035",
+      "abstract": "The migration of traditional deployment to clouds has driven the need for a more robust security model, the Zero-Trust model. The application of zero-trust principles addresses known security issues such as lateral movement attacks but adds extra identity management complexity. In addition, to cover a broader range of attacks, one must think of strategies to protect data, code, and credentials in such applications. Confidential computing aims to fulfill this goal. Nevertheless, confidential computing is even more complex to implement than Zero-Trust. In this work, we combine the Zero-Trust model with confidential computing by leveraging the SPIFFE standard through its reference implementation (SPIRE), and Intel SGX through the SCONE framework, to seamlessly supply software identities to confidential microservices. Furthermore, we also protected the whole identity-provisioning stack with Intel SGX and assessed the performance overhead. We believe this combination not only improves the security of SPIFFE deployments but also leverages SPIFFE to facilitate the integration between confidential computing components and native applications.",
+      "cited_by": 19,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4313886642",
+      "key": "falcao2022supporting",
+      "topics": [
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "SPIRE extension for attested workload identity.",
+          "how_we_differ": "ComputeID is not tied to SPIFFE SVIDs and covers devices and agents too."
+        }
+      ]
+    },
+    "mazzocca2024survey": {
+      "title": "A Survey on Decentralized Identifiers and Verifiable Credentials",
+      "year": 2024,
+      "authors": [
+        "Carlo Mazzocca",
+        "Abbas Acar",
+        "Selcuk Uluagac",
+        "Rebecca Montanari",
+        "Paolo Bellavista",
+        "Mauro Conti"
+      ],
+      "venue": "IEEE Communications Surveys & Tutorials, 2025",
+      "doi": "10.1109/comst.2025.3543197",
+      "arxiv_id": "2402.02455",
+      "url": "https://arxiv.org/abs/2402.02455",
+      "abstract": "Digital identity has always been considered the keystone for implementing secure and trustworthy communications among parties. The ever-evolving digital landscape has gone through many technological transformations that have also affected the way entities are digitally identified. During this digital evolution, identity management has shifted from centralized to decentralized approaches. The last era of this journey is represented by the emerging Self-Sovereign Identity (SSI), which gives users full control over their data. SSI leverages decentralized identifiers (DIDs) and verifiable credentials (VCs), which have been recently standardized by the World Wide Web Community (W3C). These technologies have the potential to build more secure and decentralized digital identity systems, remarkably contributing to strengthening the security of communications that typically involve many distributed participants. It is worth noting that the scope of DIDs and VCs extends beyond individuals, encompassing a broad range of entities including cloud, edge, and Internet of Things (IoT) resources. However, due to their novelty, existing literature lacks a comprehensive survey on how DIDs and VCs have been employed in different application domains, which go beyond SSI systems. This paper provides readers with a comprehensive overview of such technologies from different perspectives. Specifically, we first provide the background on DIDs and VCs. Then, we analyze available implementations and offer an in-depth review of how these technologies have been employed across different use-case scenarios. Furthermore, we examine recent regulations and initiatives that have been emerging worldwide. Finally, we present some challenges that hinder their adoption in real-world scenarios and future research directions.",
+      "cited_by": 227,
+      "source": "arxiv",
+      "key": "mazzocca2024survey",
+      "openalex_id": "https://openalex.org/W4407691625",
+      "topics": [
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Reference survey for the DID/VC approach.",
+          "how_we_differ": "ComputeID uses a central issuer and verifier."
+        }
+      ]
+    },
+    "lyle2011trustworthy": {
+      "title": "Trustworthy services through attestation",
+      "year": 2011,
+      "authors": [
+        "John Lyle"
+      ],
+      "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+      "doi": "10.5287/ora-nrdjop1qq",
+      "arxiv_id": "",
+      "url": "https://ora.ox.ac.uk/objects/uuid:a99b5bd5-e164-48e8-85ed-d0a35908f7b7/files/m7355a55ad0f739d561306272af46d6a7",
+      "abstract": "Remote attestation is a promising mechanism for assurance of distributed systems. It allows users to identify the software running on a remote system before trusting it with an important task. This functionality is arriving at exactly the right time as security-critical systems, such as healthcare and financial services, are increasingly being hosted online. However, attestation has limitations and has been criticized for being impractical. Too much effort is required for too little reward: a large, rapidly-changing list of software must be maintained by users, who then have insufficient information to make a trust decision. As a result attestation is rarely used today.This thesis evaluates attestation in a service-oriented context to determine whether it can be made practical for assurance of servers rather than client machines. There are reasons to expect that it can: servers run fewer programs and the overhead of integrity reporting is more appropriate on a server which may be protecting important assets. However, a literature review and new experiments show that problems remain, many stemming from the large trusted computing base as well as the lack of information linking software identity to expected behaviour.Three novel solutions are proposed. Web service middleware is restructured to minimize the software running at the endpoint, thus lowering the effort for the relying party. A key advantage of the proposed two-tier structure is that strong integrity guarantees can be made without loss of conformance with service standards. Secondly, a program modelling approach is investigated to further automate the attestation and verification process and add more information about system behaviour. Several sets of programs are modelled, including the bootloader, a web service and a menu-based shell. Finally, service behaviour is attested through source code properties established during compilation. This provides a trustworthy and verifiable connection between the identity of the software on a service platform and its expected runtime behaviour. This approach is applicable to any programming language and verification method, and has the advantage of not requiring a runtime monitor. These contributions are evaluated using an example e-voting service to show the level of assurance attestation can provide.Overall, this thesis demonstrates that attestation can be made significantly more practical through the described new techniques. Although some problem remain, with further improvements to operating systems and better software engineering methods, attestation may become a trustworthy and reliable assurance mechanism for web services.",
+      "cited_by": 9,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2170653128",
+      "key": "lyle2011trustworthy",
+      "topics": [
+        "workload_identity"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Background for device attestation.",
+          "how_we_differ": "ComputeID is a client SDK to a backend service, not an attestation protocol."
+        }
+      ]
+    }
+  }
+}

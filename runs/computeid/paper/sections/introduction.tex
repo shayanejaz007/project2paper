@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:introduction}
+
+AI compute is a chain of actors: physical hardware such as GPUs and servers, the software agents that act on that hardware, and the workloads they launch. Each link needs an identity that other parties can check, permissions that can be granted and withdrawn, and a record of what it did. When one link is compromised or retired, every party that still trusts it acts on a false belief, so the decision to trust must follow revocation promptly. Autonomous agents sharpen the problem because they act without a human in the loop, and recent proposals call for authenticated delegation and verifiable agent identity for exactly this reason \citep{south2025authenticated,south2025identity}.
+
+Existing work covers the links of this chain separately. Agent identity and delegation proposals bind an agent to an authorising principal \citep{south2025authenticated,south2025identity}. Workload identity frameworks in the SPIFFE family give services cryptographic identities in zero-trust deployments \citep{pappu2025spiffe}. Remote attestation ties a device identity to a hardware root of trust \citep{banks2021remote}. Each answers one question about one kind of actor, and a deployment that needs all three must combine different identity formats and different checks. The checks also differ in freshness: a verifier that reads trust information stored when a credential was issued cannot see a later revocation. Section~\ref{sec:related_work} places these lines of work in detail.
+
+This paper studies ComputeID, which offers one passport model and one verification interface for devices, agents and workloads. A device passport (DeviceID) and an agent passport (AgentID) are two of three passport types; the third is a workload passport. Passports carry permission certificates, expressed as capabilities, and actions are recorded in a server-side audit trail. The open-source client SDK (computeid.py v2.0.0) keeps no trust state. Every \texttt{is\_trusted()} call is a fresh server query, which we call live verification, and it returns true only if both signature flags are valid and the status is active. The question we test is whether live verification removes the stale-trust failure of local checks, and what it costs.
+
+We drove the real SDK against a mock server on loopback. Live verification matched the expected decision in 30 of 30 semantic cases. In an ablation over 20 scenarios it was correct in 20 of 20, whereas a local-flag baseline, a 1.x-style check that reads only the status and flags saved at issuance, was correct in 8 of 20 and trusted all 12 revoked or invalid passports. The price is one request per check, so listing N agents costs N requests. The SDK is the object of study; the cryptography and the audit trail live on the server and are outside what we measured.
+
+The contributions are as follows.
+\begin{itemize}
+\item A unified passport model and SDK interface for devices, agents and workloads. Capability checks and action logging are part of it; the Trust Score, trust graph and revocation-impact query are further interfaces the SDK exposes and are not evaluated here.
+\item A design principle of live verification with no client trust state, and a semantic check of \texttt{is\_trusted()} against expected decisions.
+\item An ablation of a local-flag baseline against live verification, counting correct decisions and false-trust decisions.
+\item A measured cost model for live verification, and an audit of what the SDK does not itself provide: signing or hashing code, hardware attestation, and consistent algorithm names across documents.
+\end{itemize}
+Section~\ref{sec:method} describes the system, Section~\ref{sec:experiments} reports the experiments, and Section~\ref{sec:discussion} interprets them and states limitations.

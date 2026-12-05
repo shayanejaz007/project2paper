@@ -1,0 +1,13 @@
+{
+ "n": 20,
+ "server_requests_for_live_checks": 20,
+ "baseline_correct": 8,
+ "baseline_accuracy": 0.4,
+ "baseline_false_trust": 12,
+ "baseline_false_deny": 0,
+ "live_correct": 20,
+ "live_accuracy": 1.0,
+ "live_false_trust": 0,
+ "live_false_deny": 0,
+ "ground_truth_untrusted": 12
+}

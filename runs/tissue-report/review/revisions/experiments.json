@@ -1,0 +1,5 @@
+{"section":"experiments","actions":[
+{"issue":"calibration genes mean presented as supporting held-out evidence","action":"fixed","detail":"Q1 and Summary now state 0.788688 is in-sample on calibration genes; plp1 is the only held-out evidence; 'for both quantities' removed."},
+{"issue":"negative control only on C; loose Summary claim","action":"fixed","detail":"Setup and Q2 say the control was applied to C and shows sensitivity to a calibration-seed change; Summary sentence replaced."},
+{"issue":"spend/token counts not comparable; Python version difference","action":"fixed","detail":"Kept the columns with a sharper caveat in the caption (usage-limit pauses). The Python-version statement belongs to the Limitations section, which this section does not own, so it was not added here."}
+]}

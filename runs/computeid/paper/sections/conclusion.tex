@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to test whether an identity SDK for AI compute can remove the stale-trust failure of local checks by verifying live on every call. The ComputeID SDK offers one passport interface for devices, agents and workloads and keeps no client-side trust state. Driven against a mock server, its \texttt{is\_trusted()} call matched the expected value in 30 of 30 semantic cases. In the ablation, live verification was correct in 20 of 20 scenarios, whereas the local-flag baseline was correct in 8 of 20 and made 12 false-trust decisions. The price is one server request per check, so listing N agents costs N requests.
+
+Live verification therefore trades request cost for freshness, and in the tested scenarios the live check never trusted a revoked passport on stale local state. The most important next step is to evaluate the design against a real server deployment, including its signatures and audit trail, with batched or bounded-age checks to reduce request cost.

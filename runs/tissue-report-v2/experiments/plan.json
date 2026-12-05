@@ -1,0 +1,30 @@
+{
+  "mode": "existing",
+  "claims_under_test": [
+    "TISSUE 77% calibrated intervals cover held-out plp1 measured expression at or above nominal level on the bundled test data",
+    "An agent-built MCP pipeline (C) and agent tutorial execution (B) reproduce the direct run (A) exactly per cell",
+    "A negative control (different CV seed) is detected by the comparison",
+    "The first pipeline run failed workflow integrity (wpca omitted, file-ownership violation) and the second passed after enforced ownership and a fixed environment step"
+  ],
+  "experiments": [],
+  "existing_evidence": [
+    {"id": "validation_summary", "path": "sources/results/VALIDATION.md", "what": "Written summary of the three-way validation, coverage and negative control"},
+    {"id": "direct_metrics", "path": "sources/results/direct_run/metrics.json", "what": "Metrics of direct run A: plp1 and calibration-gene coverage against nominal 0.77"},
+    {"id": "direct_predictions", "path": "sources/results/direct_run/predictions.npz", "what": "Per-cell predictions of direct run"},
+    {"id": "comparison_json", "path": "sources/results/comparison/comparison.json", "what": "Per-cell comparison of A, B, C and seed-7 negative control"},
+    {"id": "comparison_md", "path": "sources/results/comparison/comparison.md", "what": "Readable comparison table"},
+    {"id": "comparison_log", "path": "sources/results/comparison/run.log", "what": "Log of the comparison script"},
+    {"id": "report_number_check", "path": "sources/results/report_number_check.txt", "what": "Output of the report number check"},
+    {"id": "run1_verify", "path": "sources/results/pipeline_evidence/run1_verify_workflow.json", "what": "Run 1 workflow integrity check (failed)"},
+    {"id": "run1_wpca", "path": "sources/results/pipeline_evidence/run1_wpca_evidence.md", "what": "Evidence that wpca was omitted from the environment in run 1"},
+    {"id": "run1_status", "path": "sources/results/pipeline_evidence/run1_status.txt", "what": "Run 1 status"},
+    {"id": "run2_verify", "path": "sources/results/pipeline_evidence/run2_verify_workflow.json", "what": "Run 2 workflow integrity check (passed)"},
+    {"id": "run2_env", "path": "sources/results/pipeline_evidence/run2_environment_manager_results.md", "what": "Run 2 environment step results"},
+    {"id": "run2_status", "path": "sources/results/pipeline_evidence/run2_status.txt", "what": "Run 2 status"},
+    {"id": "run2_usage", "path": "sources/results/pipeline_evidence/run2_usage_limit_blocks.txt", "what": "Provider usage-limit pauses in run 2"}
+  ],
+  "not_feasible": [
+    {"what": "Tangram and gimVI prediction", "why": "Not installed or validated; mode is existing, so no new runs"},
+    {"what": "Other genes, datasets or comparison with published numeric results", "why": "No published numbers exist and no new experiments are allowed in existing mode"}
+  ]
+}

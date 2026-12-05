@@ -1,0 +1,4 @@
+R=experiments/runs/repeat_iid_seed2
+run(){ python $R/sfl_harness.py --algos $1 --split iid --seed 2 --rounds 15 --local_epochs 1 --out $R/parts/$1 --data experiments/data > $R/log_$1.txt 2>&1; }
+run v1 & run v2 & wait
+echo done > $R/done.txt

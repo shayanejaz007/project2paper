@@ -1,0 +1,56 @@
+{
+  "validator": "paper2agent-workflow",
+  "schema_version": 1,
+  "success": false,
+  "through": "complete",
+  "errors": [
+    "ValueError: SHA-256 mismatch (changed artifact): reports/environment-requirements.txt"
+  ],
+  "passed_assignments": [],
+  "exclusions": [],
+  "scope": "Validates recorded state and artifact consistency; does not authenticate host identities or establish numerical/scientific correctness.",
+  "expected_assignments": [
+    {
+      "role": "environment",
+      "task": "project"
+    },
+    {
+      "role": "executor",
+      "task": "tissue_downstream_readme"
+    },
+    {
+      "role": "executor",
+      "task": "tissue_upstream_test"
+    },
+    {
+      "role": "implementer",
+      "task": "tissue_downstream"
+    },
+    {
+      "role": "implementer",
+      "task": "tissue_upstream"
+    },
+    {
+      "role": "scanner",
+      "task": "project"
+    },
+    {
+      "role": "verifier",
+      "task": "tissue_downstream"
+    },
+    {
+      "role": "verifier",
+      "task": "tissue_upstream"
+    }
+  ],
+  "active_tutorials": [
+    "tissue_downstream_readme",
+    "tissue_upstream_test"
+  ],
+  "active_modules": [
+    "tissue_downstream",
+    "tissue_upstream"
+  ],
+  "project_root": "C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue",
+  "state": "C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue\\reports\\agent-runs.json"
+}

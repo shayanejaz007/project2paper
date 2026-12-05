@@ -1,0 +1,33 @@
+{
+  "metrics": {
+    "target_gene": "plp1",
+    "n_cells": 3405,
+    "n_shared_genes": 32,
+    "n_rna_cells": 1000,
+    "pearson_r": 0.3096940521625914,
+    "spearman_rho": 0.20729669546927226,
+    "mae": 2.3958904145983775,
+    "target_alpha": 0.23,
+    "target_coverage": 0.77,
+    "pi_coverage_target_gene": 0.8599118942731278,
+    "pi_coverage_calibration_genes": 0.7886883615176922,
+    "pi_width_median": 7.262452678301736
+  },
+  "run": {
+    "seed": 0,
+    "tissue_commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf",
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "1.22.4",
+    "scanpy": "1.9.8",
+    "squidpy": "1.2.3",
+    "parameters": {
+      "method": "spage",
+      "n_folds": 10,
+      "n_pv": 10,
+      "graph": "fixed_radius/15",
+      "grouping": "kmeans_gene_cell k=4 k2=2",
+      "alpha_level": 0.23
+    }
+  }
+}

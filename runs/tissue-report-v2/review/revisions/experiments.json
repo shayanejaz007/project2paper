@@ -1,0 +1,7 @@
+{"section":"experiments","actions":[
+{"issue":"Q3 never states the ownership-violation cause","action":"fixed","detail":"Q3 now says a later stage edited a file it did not own."},
+{"issue":"Q1 single gene; calibration-gene mean is a different estimator","action":"fixed","detail":"Q1 now calls the plp1 intervals conservative for this gene and states that calibration-gene coverage uses cross-validated predictions, not the same estimator as the plp1 held-out figure; table caption updated. The abstract and conclusion wording belongs to other sections."},
+{"issue":"A=B=C agreement is near-tautological","action":"fixed","detail":"Q2 now opens by calling it a wrapper-fidelity check under matched environments, not a reproducibility test; the negative control is described as showing sensitivity to calibration-split changes."},
+{"issue":"Repeated full-precision numbers; Table 2; Summary subsection","action":"fixed","detail":"Metrics table collapsed to one value column plus max-diff column; Summary of results subsection deleted."},
+{"issue":"Width/MAE statement and 7.578/13.06 paragraph","action":"fixed","detail":"Removed the width-versus-MAE sentence and the 7.578/13.06 paragraph; caption notes that the median width differs in kind from the MAE."}
+]}

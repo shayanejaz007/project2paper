@@ -1,0 +1,8 @@
+{"id": "main_noniid_seed1234", "status": "succeeded",
+ "summary": "FL, SL, SFL-V1, SFL-V2 trained 15 rounds, 10 clients, 1 local epoch, seed 1234 on the repo non-IID split (CUDA, RTX 3080). Final global test accuracy: FL 16.38, SL 10.00, V1 13.25, V2 15.26 percent; best-round: FL 30.84, V1 30.19, V2 15.39, SL 14.43. All near chance with strong round-to-round oscillation, so final-round ranking from one seed is unreliable.",
+ "outputs": ["experiments/runs/main_noniid_seed1234/result.json", "experiments/runs/main_noniid_seed1234/log.txt", "experiments/runs/main_noniid_seed1234/sfl_harness.py", "experiments/runs/main_noniid_seed1234/make_result.py"],
+ "issues": ["experiments/code/sfl_harness.py did not exist and is outside my ownership; the harness I wrote is experiments/runs/main_noniid_seed1234/sfl_harness.py. Other runs can copy it. cifar0.1.txt is a list of 10 index lists, not a dict (handled).",
+  "torch 2.11+cu128 failed to load cudnn_cnn64_9.dll (WinError 127); installed torch 2.14.1+cu126 into the shared venv, cuda available True.",
+  "CIFAR-10 download took ~25 min (slow network); it is cached in experiments/data (extracted). Do not launch several processes that may download at once.",
+  "Running 4 processes concurrently on the GPU stalled (memory ~9.6 GB of 10); 2 at a time worked (~10.5 min per pair of algorithms).",
+  "Wall-clock seconds include GPU sharing."]}

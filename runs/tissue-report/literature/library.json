@@ -1,0 +1,1451 @@
+{
+  "papers": {
+    "miao2026reimagining": {
+      "title": "Reimagining research papers as interactive and reliable AI agents",
+      "year": 2026,
+      "authors": [
+        "Jiacheng Miao",
+        "Joe R. Davis",
+        "Yaohui Zhang",
+        "Jonathan K. Pritchard",
+        "James Zou"
+      ],
+      "venue": "Nature",
+      "doi": "10.1038/s41586-026-11044-y",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1038/s41586-026-11044-y",
+      "abstract": "Here we introduce Paper2Agent, an automated framework that converts research papers into artificial intelligence (AI) agents. Paper2Agent transforms research output from passive artefacts into active systems that accelerate use and discovery. Conventional research papers require readers to understand and adapt the paper’s code, data and methods to their work, creating barriers to dissemination and reuse. Paper2Agent addresses this challenge by converting a paper into an AI agent that functions as a virtual corresponding author, exposing its manuscript, supplementary materials, datasets, code and workflows as active, agent-native knowledge rather than static text. It analyses the paper and codebase using multiple agents to construct a model context protocol (MCP) server, then generates and runs tests to refine and increase robustness of the MCP. These paper MCPs can be connected to a chat agent (such as Claude Code) to carry out complex scientific queries through natural language while invoking tools and workflows from the paper. We demonstrate Paper2Agent’s effectiveness through case studies. Paper2Agent created an agent that leveraged AlphaGenome1 to interpret genomic variants and agents based on Scanpy2 and TISSUE (transcript imputation with spatial single-cell uncertainty estimation)3 to conduct single-cell and spatial transcriptomics analyses. We validate that these agents reproduce the results of the original papers and carry out novel user queries. Paper2Agent created multiple agents that collaborate to prioritize a causal gene for psoriasis. By turning static papers into interactive AI agents, Paper2Agent introduces a paradigm for knowledge dissemination and a collaborative ecosystem of AI co-scientists. Paper2Agent converts research papers into interactive artificial intelligence agents by turning manuscripts, code and data into model context protocol-based tool-invoking systems that reproduce original results, answer new scientific queries and collaborate to generate novel insights.",
+      "cited_by": 77,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7213419707",
+      "key": "miao2026reimagining",
+      "topics": [
+        "agentic_paper2agent",
+        "multi_agent",
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "The workflow adapted for this project's pipeline.",
+          "how_we_differ": "We adapt the workflow to wrap one existing method (TISSUE) and report an exact-agreement check and failures; we do not extend or evaluate Paper2Agent generally."
+        },
+        {
+          "why_relevant": "Base workflow from which the pipeline is adapted.",
+          "how_we_differ": "We reproduce one existing method with enforced file ownership and independent verifiers; no new framework is claimed."
+        },
+        {
+          "why_relevant": "Our pipeline is adapted from this workflow.",
+          "how_we_differ": "We apply an adapted workflow to TISSUE and report its failures and exact-agreement validation; we do not propose it."
+        }
+      ]
+    },
+    "miao2025paper2agent": {
+      "title": "Paper2Agent: Reimagining Research Papers As Interactive and Reliable AI Agents",
+      "year": 2025,
+      "authors": [
+        "Jiacheng Miao",
+        "Joe R. Davis",
+        "Yaohui Zhang",
+        "Jonathan K. Pritchard",
+        "James Zou"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2509.06917",
+      "url": "https://arxiv.org/abs/2509.06917",
+      "abstract": "We introduce Paper2Agent, an automated framework that converts research papers into AI agents. Paper2Agent transforms research output from passive artifacts into active systems that can accelerate downstream use, adoption, and discovery. Conventional research papers require readers to invest substantial effort to understand and adapt a paper's code, data, and methods to their own work, creating barriers to dissemination and reuse. Paper2Agent addresses this challenge by automatically converting a paper into an AI agent that acts as a knowledgeable research assistant. It systematically analyzes the paper and the associated codebase using multiple agents to construct a Model Context Protocol (MCP) server, then iteratively generates and runs tests to refine and robustify the resulting MCP. These paper MCPs can then be flexibly connected to a chat agent (e.g. Claude Code) to carry out complex scientific queries through natural language while invoking tools and workflows from the original paper. We demonstrate Paper2Agent's effectiveness in creating reliable and capable paper agents through in-depth case studies. Paper2Agent created an agent that leverages AlphaGenome to interpret genomic variants and agents based on ScanPy and TISSUE to carry out single-cell and spatial transcriptomics analyses. We validate that these paper agents can reproduce the original paper's results and can correctly carry out novel user queries. Paper2Agent automatically created AI co-scientist that identified new splicing variant associated with ADHD risk. By turning static papers into dynamic, interactive AI agents, Paper2Agent introduces a new paradigm for knowledge dissemination and a foundation for the collaborative ecosystem of AI co-scientists.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "miao2025paper2agent",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Earlier preprint of the same framework; cite when referring to the preprint.",
+          "how_we_differ": "Same as the published version; our contribution is a reproduction check, not a new framework."
+        }
+      ]
+    },
+    "hou2026model": {
+      "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
+      "year": 2026,
+      "authors": [
+        "Xinyi Hou",
+        "Yanjie Zhao",
+        "Shenao Wang",
+        "Haoyu Wang"
+      ],
+      "venue": "ACM Transactions on Software Engineering and Methodology",
+      "doi": "10.1145/3796519",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3796519",
+      "abstract": "The Model Context Protocol (MCP) is an emerging open standard that defines a unified, bi-directional communication and dynamic discovery protocol between AI models and external tools or resources, aiming to enhance interoperability and reduce fragmentation across diverse systems. This paper conducts a systematic study of MCP from both architectural and security perspectives. We first define the full lifecycle of an MCP server, comprising four phases (creation, deployment, operation, and maintenance), further decomposed into 16 key activities that capture its functional evolution. Building on this lifecycle analysis, we construct a comprehensive threat taxonomy that categorizes security and privacy risks across four major attacker types: malicious developers, external attackers, malicious users, and security flaws, encompassing 16 distinct threat scenarios. To validate these risks, we develop and analyze real-world case studies that demonstrate concrete attack surfaces and vulnerability manifestations within MCP implementations. Based on these findings, the paper proposes a set of fine-grained, actionable security safeguards tailored to each lifecycle phase and threat category, offering practical guidance for secure MCP adoption. We also analyze the current MCP landscape, covering industry adoption, integration patterns, and supporting tools, to identify its technological strengths as well as existing limitations that constrain broader deployment. Finally, we outline future research and development directions aimed at strengthening MCP’s standardization, trust boundaries, and sustainable growth within the evolving ecosystem of tool-augmented AI systems. All collected data and implementation examples are publicly available at https://github.com/security-pride/MCP_Landscape .",
+      "cited_by": 985,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7129030749",
+      "key": "hou2026model",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Describes the protocol through which TISSUE is exposed as tools.",
+          "how_we_differ": "We use MCP as an interface and do not study its security; our focus is numerical equivalence of the wrapped tools."
+        }
+      ]
+    },
+    "singh2025survey": {
+      "title": "A Survey of the Model Context Protocol (MCP): Standardizing Context to Enhance Large Language Models (LLMs)",
+      "year": 2025,
+      "authors": [
+        "Aditi Singh",
+        "Abul Ehtesham",
+        "Saket Kumar",
+        "Tala Talaei Khoei"
+      ],
+      "venue": "Preprints.org",
+      "doi": "10.20944/preprints202504.0245.v1",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.20944/preprints202504.0245.v1",
+      "abstract": "The Model Context Protocol (MCP), recently introduced by Anthropic, proposes a standardized framework for integrating large language models (LLMs) with dynamic external systems. This survey reviews the foundational architecture of MCP, including its client-server model, standardized messaging protocols, dynamic tool discovery, and security mechanisms, against the backdrop of current, fragmented API solutions. Although the protocol promises enhanced interoperability and scalability for Agentic AI systems, data supporting its long-term performance remains limited. MCP’s design is critically evaluated, potential applications in domains such as finance, healthcare, and customer service are discussed, and the key challenges are outlined. This work aims to inform researchers and practitioners of MCP’s potential benefits and its present limitations in the evolving AI integration landscape. The GitHub link for this survey is: Model-Context-Protocol-Survey.",
+      "cited_by": 80,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4409100563",
+      "key": "singh2025survey",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Background reference for MCP tool servers.",
+          "how_we_differ": "A survey of the protocol; we test one concrete set of tools against a direct run."
+        }
+      ]
+    },
+    "wolflein2025llm": {
+      "title": "LLM Agents Making Agent Tools",
+      "year": 2025,
+      "authors": [
+        "Georg Wölflein",
+        "Dyke Ferber",
+        "Daniel Truhn",
+        "Ognjen Arandjelović",
+        "Jakob Nikolas Kather"
+      ],
+      "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "doi": "10.18653/v1/2025.acl-long.1266",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.18653/v1/2025.acl-long.1266",
+      "abstract": "Georg Wölflein, Dyke Ferber, Daniel Truhn, Ognjen Arandjelovic, Jakob Nikolas Kather. Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). 2025.",
+      "cited_by": 108,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4412889943",
+      "key": "wolflein2025llm",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Related line of agents building tools for other agents.",
+          "how_we_differ": "Our agents wrap an existing repository and are checked by independent verifiers and a direct run."
+        }
+      ]
+    },
+    "xiao2024cellagent": {
+      "title": "CellAgent: An LLM-driven Multi-Agent Framework for Automated Single-cell Data Analysis",
+      "year": 2024,
+      "authors": [
+        "Yihang Xiao",
+        "Jinyi Liu",
+        "Yan Ping Zheng",
+        "Xiaohan Xie",
+        "Jianye Hao",
+        "Mingzhi Li",
+        "Wang, Ruitao",
+        "Ni, Fei",
+        "Yuxiao Li",
+        "Jintian Luo",
+        "Shaoqing Jiao",
+        "Jiajie Peng"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2407.09811",
+      "arxiv_id": "2407.09811",
+      "url": "http://arxiv.org/abs/2407.09811",
+      "abstract": "Single-cell RNA sequencing (scRNA-seq) data analysis is crucial for biological research, as it enables the precise characterization of cellular heterogeneity. However, manual manipulation of various tools to achieve desired outcomes can be labor-intensive for researchers. To address this, we introduce CellAgent (http://cell.agent4science.cn/), an LLM-driven multi-agent framework, specifically designed for the automatic processing and execution of scRNA-seq data analysis tasks, providing high-quality results with no human intervention. Firstly, to adapt general LLMs to the biological field, CellAgent constructs LLM-driven biological expert roles - planner, executor, and evaluator - each with specific responsibilities. Then, CellAgent introduces a hierarchical decision-making mechanism to coordinate these biological experts, effectively driving the planning and step-by-step execution of complex data analysis tasks. Furthermore, we propose a self-iterative optimization mechanism, enabling CellAgent to autonomously evaluate and optimize solutions, thereby guaranteeing output quality. We evaluate CellAgent on a comprehensive benchmark dataset encompassing dozens of tissues and hundreds of distinct cell types. Evaluation results consistently show that CellAgent effectively identifies the most suitable tools and hyperparameters for single-cell analysis tasks, achieving optimal performance. This automated framework dramatically reduces the workload for science data analyses, bringing us into the \"Agent for Science\" era.",
+      "cited_by": 105,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4400702967",
+      "key": "xiao2024cellagent",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest agentic work in single-cell analysis.",
+          "how_we_differ": "CellAgent automates analysis tasks; we convert one published method into verified tools and test its output for exact reproducibility."
+        }
+      ]
+    },
+    "gao2024empowering": {
+      "title": "Empowering biomedical discovery with AI agents",
+      "year": 2024,
+      "authors": [
+        "Shanghua Gao",
+        "Ada Fang",
+        "Yepeng Huang",
+        "Valentina Giunchiglia",
+        "Ayush Noori",
+        "Jonathan Richard Schwarz",
+        "Yasha Ektefaie",
+        "Jovana Kondic",
+        "Marinka Žitnik"
+      ],
+      "venue": "Cell",
+      "doi": "10.1016/j.cell.2024.09.022",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1016/j.cell.2024.09.022",
+      "abstract": "We envision \"AI scientists\" as systems capable of skeptical learning and reasoning that empower biomedical research through collaborative agents that integrate AI models and biomedical tools with experimental platforms. Rather than taking humans out of the discovery process, biomedical AI agents combine human creativity and expertise with AI's ability to analyze large datasets, navigate hypothesis spaces, and execute repetitive tasks. AI agents are poised to be proficient in various tasks, planning discovery workflows and performing self-assessment to identify and mitigate gaps in their knowledge. These agents use large language models and generative models to feature structured memory for continual learning and use machine learning tools to incorporate scientific knowledge, biological principles, and theories. AI agents can impact areas ranging from virtual cell simulation, programmable control of phenotypes, and the design of cellular circuits to developing new therapies.",
+      "cited_by": 556,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4403925918",
+      "key": "gao2024empowering",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Perspective motivating agents for biomedical research.",
+          "how_we_differ": "A vision piece; we report a concrete reproduction with measured agreement."
+        }
+      ]
+    },
+    "siegel2024core": {
+      "title": "CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark",
+      "year": 2024,
+      "authors": [
+        "Zachary S. Siegel",
+        "Sayash Kapoor",
+        "Nitya Nadgir",
+        "Benedikt Stroebl",
+        "Arvind Narayanan"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2409.11363",
+      "arxiv_id": "2409.11363",
+      "url": "https://arxiv.org/abs/2409.11363",
+      "abstract": "AI agents have the potential to aid users on a variety of consequential tasks, including conducting scientific research. To spur the development of useful agents, we need benchmarks that are challenging, but more crucially, directly correspond to real-world tasks of interest. This paper introduces such a benchmark, designed to measure the accuracy of AI agents in tackling a crucial yet surprisingly challenging aspect of scientific research: computational reproducibility. This task, fundamental to the scientific process, involves reproducing the results of a study using the provided code and data. We introduce CORE-Bench (Computational Reproducibility Agent Benchmark), a benchmark consisting of 270 tasks based on 90 scientific papers across three disciplines (computer science, social science, and medicine). Tasks in CORE-Bench consist of three difficulty levels and include both language-only and vision-language tasks. We provide an evaluation system to measure the accuracy of agents in a fast and parallelizable way, saving days of evaluation time for each run compared to a sequential implementation. We evaluated two baseline agents: the general-purpose AutoGPT and a task-specific agent called CORE-Agent. We tested both variants using two underlying language models: GPT-4o and GPT-4o-mini. The best agent achieved an accuracy of 21% on the hardest task, showing the vast scope for improvement in automating routine scientific tasks. Having agents that can reproduce existing work is a necessary step towards building agents that can conduct novel research and could verify and improve the performance of other research agents. We hope that CORE-Bench can improve the state of reproducibility and spur the development of future research agents.",
+      "cited_by": 178,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4403707291",
+      "key": "siegel2024core",
+      "topics": [
+        "agentic_paper2agent",
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Frames agent-driven reproduction of published computations.",
+          "how_we_differ": "We run one case study with a direct-run comparison and a negative control rather than a benchmark."
+        },
+        {
+          "why_relevant": "Closest benchmark framing agent-driven computational reproduction.",
+          "how_we_differ": "We reproduce one analysis in depth with exact per-cell comparison rather than scoring agents across many papers."
+        }
+      ]
+    },
+    "kapoor2024ai": {
+      "title": "AI Agents That Matter",
+      "year": 2024,
+      "authors": [
+        "Sayash Kapoor",
+        "Benedikt Stroebl",
+        "Zachary S. Siegel",
+        "Nitya Nadgir",
+        "Arvind Narayanan"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2407.01502",
+      "arxiv_id": "2407.01502",
+      "url": "http://arxiv.org/abs/2407.01502",
+      "abstract": "AI agents are an exciting new research direction, and agent development is driven by benchmarks. Our analysis of current agent benchmarks and evaluation practices reveals several shortcomings that hinder their usefulness in real-world applications. First, there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly, and the community has reached mistaken conclusions about the sources of accuracy gains. Our focus on cost in addition to accuracy motivates the new goal of jointly optimizing the two metrics. We design and implement one such optimization, showing its potential to greatly reduce cost while maintaining accuracy. Second, the benchmarking needs of model and downstream developers have been conflated, making it hard to identify which agent would be best suited for a particular application. Third, many agent benchmarks have inadequate holdout sets, and sometimes none at all. This has led to agents that are fragile because they take shortcuts and overfit to the benchmark in various ways. We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility. We hope that the steps we introduce for addressing these shortcomings will spur the development of agents that are useful in the real world and not just accurate on benchmarks.",
+      "cited_by": 471,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4400337927",
+      "key": "kapoor2024ai",
+      "topics": [
+        "agentic_paper2agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Supports careful, reproducible evaluation of agent outputs.",
+          "how_we_differ": "We do not benchmark agents; we verify a single pipeline's outputs."
+        }
+      ]
+    },
+    "shafer2007tutorial": {
+      "title": "A tutorial on conformal prediction",
+      "year": 2007,
+      "authors": [
+        "Glenn R. Shafer",
+        "Vladimir Vovk"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.0706.3188",
+      "arxiv_id": "0706.3188",
+      "url": "http://arxiv.org/abs/0706.3188",
+      "abstract": "Conformal prediction uses past experience to determine precise levels of confidence in new predictions. Given an error probability $ε$, together with a method that makes a prediction $\\hat{y}$ of a label $y$, it produces a set of labels, typically containing $\\hat{y}$, that also contains $y$ with probability $1-ε$. Conformal prediction can be applied to any method for producing $\\hat{y}$: a nearest-neighbor method, a support-vector machine, ridge regression, etc. Conformal prediction is designed for an on-line setting in which labels are predicted successively, each one being revealed before the next is predicted. The most novel and valuable feature of conformal prediction is that if the successive examples are sampled independently from the same distribution, then the successive predictions will be right $1-ε$ of the time, even though they are based on an accumulating dataset rather than on independent datasets. In addition to the model under which successive examples are sampled independently, other on-line compression models can also use conformal prediction. The widely used Gaussian linear model is one of these. This tutorial presents a self-contained account of the theory of conformal prediction and works through several numerical examples. A more comprehensive treatment of the topic is provided in \"Algorithmic Learning in a Random World\", by Vladimir Vovk, Alex Gammerman, and Glenn Shafer (Springer, 2005).",
+      "cited_by": 948,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2171585602",
+      "key": "shafer2007tutorial",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Defines nominal coverage and the conformal idea behind calibrated intervals.",
+          "how_we_differ": "We do not develop conformal theory; we empirically check coverage of TISSUE's intervals on one gene."
+        }
+      ]
+    },
+    "angelopoulos2023conformal": {
+      "title": "Conformal Prediction: A Gentle Introduction",
+      "year": 2023,
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Stephen Bates"
+      ],
+      "venue": "Foundations and Trends® in Machine Learning",
+      "doi": "10.1561/2200000101",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1561/2200000101",
+      "abstract": "Black-box machine learning models are now routinely used in high-risk settings, like medical diagnostics, which demand uncertainty quantification to avoid consequential model failures. Conformal prediction (a.k.a. conformal inference) is a user-friendly paradigm for creating statistically rigorous uncertainty sets/intervals for the predictions of such models. Critically, the sets are valid in a distribution-free sense: they possess explicit, non-asymptotic guarantees even without distributional assumptions or model assumptions. One can use conformal prediction with any pre-trained model, such as a neural network, to produce sets that are guaranteed to contain the ground truth with a user-specified probability, such as 90%. It is easy-to-understand, easy-to-use, and general, applying naturally to problems arising in the fields of computer vision, natural language processing, deep reinforcement learning, and so on. This hands-on introduction is aimed to provide the reader a working understanding of conformal prediction and related distribution-free uncertainty quantification techniques with one self-contained document. We lead the reader through practical theory for and examples of conformal prediction and describe its extensions to complex machine learning tasks involving structured outputs, distribution shift, timeseries, outliers, models that abstain, and more. Throughout, there are many explanatory illustrations, examples, and code samples in Python. With each code sample comes a Jupyter notebook implementing the method on a real-data example; the notebooks can be accessed and easily run by following the code footnotes.",
+      "cited_by": 3385,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4361012985",
+      "key": "angelopoulos2023conformal",
+      "topics": [
+        "conformal",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Accessible modern reference for what the guarantee states.",
+          "how_we_differ": "General introduction; we apply no new conformal procedure and test a specific existing tool."
+        },
+        {
+          "why_relevant": "Statistical background for calibrated prediction intervals.",
+          "how_we_differ": "We test empirical coverage of TISSUE; we do not derive guarantees."
+        }
+      ]
+    },
+    "lei2017distribution": {
+      "title": "Distribution-Free Predictive Inference for Regression",
+      "year": 2017,
+      "authors": [
+        "Jing Lei",
+        "Max G’Sell",
+        "Alessandro Rinaldo",
+        "Ryan J. Tibshirani",
+        "Larry Wasserman"
+      ],
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.2017.1307116",
+      "arxiv_id": "1604.04173",
+      "url": "https://doi.org/10.1080/01621459.2017.1307116",
+      "abstract": "We develop a general framework for distribution-free predictive inference in regression, using conformal inference. The proposed methodology allows for the construction of a prediction band for the response variable using any estimator of the regression function. The resulting prediction band preserves the consistency properties of the original estimator under standard assumptions, while guaranteeing finite-sample marginal coverage even when these assumptions do not hold. We analyze and compare, both empirically and theoretically, the two major variants of our conformal framework: full conformal inference and split conformal inference, along with a related jackknife method. These methods offer different tradeoffs between statistical accuracy (length of resulting prediction intervals) and computational efficiency. As extensions, we develop a method for constructing valid in-sample prediction intervals called rank-one-out conformal inference, which has essentially the same computational efficiency as split conformal inference. We also describe an extension of our procedures for producing prediction bands with locally varying length, to adapt to heteroscedasticity in the data. Finally, we propose a model-free notion of variable importance, called leave-one-covariate-out or LOCO inference. Accompanying this article is an R package conformalInference that implements all of the proposals we have introduced. In the spirit of reproducibility, all of our empirical results can also be easily (re)generated using this package.",
+      "cited_by": 2075,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W2964060211",
+      "key": "lei2017distribution",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest statement of the regression guarantee that calibrated intervals aim at.",
+          "how_we_differ": "We measure empirical coverage in a reproduction; we make no theoretical contribution."
+        }
+      ]
+    },
+    "barber2019limits": {
+      "title": "The limits of distribution-free conditional predictive inference",
+      "year": 2019,
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "1903.04684",
+      "url": "https://arxiv.org/abs/1903.04684",
+      "abstract": "We consider the problem of distribution-free predictive inference, with the goal of producing predictive coverage guarantees that hold conditionally rather than marginally. Existing methods such as conformal prediction offer marginal coverage guarantees, where predictive coverage holds on average over all possible test points, but this is not sufficient for many practical applications where we would like to know that our predictions are valid for a given individual, not merely on average over a population. On the other hand, exact conditional inference guarantees are known to be impossible without imposing assumptions on the underlying distribution. In this work we aim to explore the space in between these two, and examine what types of relaxations of the conditional coverage property would alleviate some of the practical concerns with marginal coverage guarantees while still being possible to achieve in a distribution-free setting.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "barber2019limits",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Explains why pooled coverage on one gene does not imply per-cell validity.",
+          "how_we_differ": "We report only pooled marginal coverage and do not attempt conditional guarantees."
+        }
+      ]
+    },
+    "bian2022training": {
+      "title": "Training-conditional coverage for distribution-free predictive inference",
+      "year": 2022,
+      "authors": [
+        "Michael Bian",
+        "Rina Foygel Barber"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2205.03647",
+      "url": "https://arxiv.org/abs/2205.03647",
+      "abstract": "The field of distribution-free predictive inference provides tools for provably valid prediction without any assumptions on the distribution of the data, which can be paired with any regression algorithm to provide accurate and reliable predictive intervals. The guarantees provided by these methods are typically marginal, meaning that predictive accuracy holds on average over both the training data set and the test point that is queried. However, it may be preferable to obtain a stronger guarantee of training-conditional coverage, which would ensure that most draws of the training data set result in accurate predictive accuracy on future test points. This property is known to hold for the split conformal prediction method. In this work, we examine the training-conditional coverage properties of several other distribution-free predictive inference methods, and find that training-conditional coverage is achieved by some methods but is impossible to guarantee without further assumptions for others.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "bian2022training",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Clarifies that one calibration realisation can deviate from nominal coverage.",
+          "how_we_differ": "We observe one fixed bundled dataset and do not study variability across calibration draws."
+        }
+      ]
+    },
+    "braun2025conditional": {
+      "title": "Conditional Coverage Diagnostics for Conformal Prediction",
+      "year": 2025,
+      "authors": [
+        "Sacha Braun",
+        "David Holzmüller",
+        "Michael I. Jordan",
+        "Francis Bach"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2512.11779",
+      "url": "https://arxiv.org/abs/2512.11779",
+      "abstract": "Evaluating conditional coverage remains one of the most persistent challenges in assessing the reliability of predictive systems. Although conformal methods can give guarantees on marginal coverage, no method can guarantee to produce sets with correct conditional coverage, leaving practitioners without a clear way to interpret local deviations. To overcome sample-inefficiency and overfitting issues of existing metrics, we cast conditional coverage estimation as a classification problem. Conditional coverage is violated if and only if some classifier can achieve lower risk than the target coverage. Through the choice of a (proper) loss function, the resulting risk difference gives a conservative estimate of natural miscoverage measures such as L1 and L2 distance, and can even separate the effects of over- and under-coverage, and non-constant target coverages. We call the resulting family of metrics excess risk of the target coverage (ERT). We show experimentally that the use of modern classifiers provides much higher statistical power than simple classifiers underlying established metrics like CovGap. Additionally, we use our metric to benchmark different conformal prediction methods. Finally, we release an open-source package for ERT as well as previous conditional coverage metrics. Together, these contributions provide a new lens for understanding, diagnosing, and improving the conditional reliability of predictive systems.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "braun2025conditional",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent support for the marginal versus conditional distinction.",
+          "how_we_differ": "We do not use such diagnostics; coverage is a pooled summary."
+        }
+      ]
+    },
+    "barber2023conformal": {
+      "title": "Conformal prediction beyond exchangeability",
+      "year": 2023,
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "venue": "The Annals of Statistics",
+      "doi": "10.1214/23-aos2276",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1214/23-aos2276",
+      "abstract": "Conformal prediction is a popular, modern technique for providing valid predictive inference for arbitrary machine learning models. Its validity relies on the assumptions of exchangeability of the data, and symmetry of the given model fitting algorithm as a function of the data. However, exchangeability is often violated when predictive models are deployed in practice. For example, if the data distribution drifts over time, then the data points are no longer exchangeable; moreover, in such settings, we might want to use a nonsymmetric algorithm that treats recent observations as more relevant. This paper generalizes conformal prediction to deal with both aspects: we employ weighted quantiles to introduce robustness against distribution drift, and design a new randomization technique to allow for algorithms that do not treat data points symmetrically. Our new methods are provably robust, with substantially less loss of coverage when exchangeability is violated due to distribution drift or other challenging features of real data, while also achieving the same coverage guarantees as existing conformal prediction methods if the data points are in fact exchangeable. We demonstrate the practical utility of these new tools with simulations and real-data experiments on electricity and election forecasting.",
+      "cited_by": 996,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4380490520",
+      "key": "barber2023conformal",
+      "topics": [
+        "conformal",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Spatial cells may violate exchangeability, qualifying the guarantee.",
+          "how_we_differ": "We do not test exchangeability or use weighted conformal methods."
+        },
+        {
+          "why_relevant": "Motivates checking coverage empirically when cells are spatially dependent.",
+          "how_we_differ": "We make an empirical check on one gene only."
+        }
+      ]
+    },
+    "kaiser2025tutorial": {
+      "title": "A Tutorial on Distribution-Free Uncertainty Quantification Using Conformal Prediction",
+      "year": 2025,
+      "authors": [
+        "Tim Kaiser",
+        "Philipp Herzog"
+      ],
+      "venue": "Advances in Methods and Practices in Psychological Science",
+      "doi": "10.1177/25152459251380452",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1177/25152459251380452",
+      "abstract": "Statistical prediction models are ubiquitous in psychological research and practice. Increasingly, machine-learning models are used. Quantifying the uncertainty of such predictions is rarely considered, partly because prediction intervals are not defined for many of the algorithms used. However, generating and reporting prediction models without information on the uncertainty of the predictions carries the risk of overinterpreting their accuracy. Conventional methods for prediction intervals (e.g., those defined for ordinary least squares regression) are sensitive to violations of several distributional assumptions. In this tutorial, we introduce conformal prediction, a model-agnostic, distribution-free method for generating prediction intervals with guaranteed marginal coverage, to psychological research. We start by introducing the basic rationale of prediction intervals using a motivating example. Then, we proceed to conformal prediction, which is illustrated in three increasingly complex examples using publicly available data and R code.",
+      "cited_by": 12,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4415893073",
+      "key": "kaiser2025tutorial",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent practitioner-level reference on interpreting conformal intervals.",
+          "how_we_differ": "Not specific to genomics; we reproduce a particular tool."
+        }
+      ]
+    },
+    "taquet2022mapie": {
+      "title": "MAPIE: an open-source library for distribution-free uncertainty quantification",
+      "year": 2022,
+      "authors": [
+        "Vianney Taquet",
+        "Vincent Blot",
+        "Thomas Morzadec",
+        "Louis Lacombe",
+        "Nicolas Brunel"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "",
+      "arxiv_id": "2207.12274",
+      "url": "https://arxiv.org/abs/2207.12274",
+      "abstract": "Estimating uncertainties associated with the predictions of Machine Learning (ML) models is of crucial importance to assess their robustness and predictive power. In this submission, we introduce MAPIE (Model Agnostic Prediction Interval Estimator), an open-source Python library that quantifies the uncertainties of ML models for single-output regression and multi-class classification tasks. MAPIE implements conformal prediction methods, allowing the user to easily compute uncertainties with strong theoretical guarantees on the marginal coverages and with mild assumptions on the model or on the underlying data distribution. MAPIE is hosted on scikit-learn-contrib and is fully \"scikit-learn-compatible\". As such, it accepts any type of regressor or classifier coming with a scikit-learn API. The library is available at: https://github.com/scikit-learn-contrib/MAPIE/.",
+      "cited_by": null,
+      "source": "arxiv",
+      "key": "taquet2022mapie",
+      "topics": [
+        "conformal"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Example of a conformal software implementation for context.",
+          "how_we_differ": "We do not use or benchmark MAPIE."
+        }
+      ]
+    },
+    "he2025llm": {
+      "title": "LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision, and the Road Ahead",
+      "year": 2025,
+      "authors": [
+        "Junda He",
+        "Christoph Treude",
+        "David Lo"
+      ],
+      "venue": "ACM Transactions on Software Engineering and Methodology",
+      "doi": "10.1145/3712003",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3712003",
+      "abstract": "Integrating Large Language Models (LLMs) into autonomous agents marks a significant shift in the research landscape by offering cognitive abilities that are competitive with human planning and reasoning. This article explores the transformative potential of integrating Large Language Models into Multi-Agent (LMA) systems for addressing complex challenges in software engineering (SE). By leveraging the collaborative and specialized abilities of multiple agents, LMA systems enable autonomous problem-solving, improve robustness, and provide scalable solutions for managing the complexity of real-world software projects. In this article, we conduct a systematic review of recent primary studies to map the current landscape of LMA applications across various stages of the software development lifecycle (SDLC). To illustrate current capabilities and limitations, we perform two case studies to demonstrate the effectiveness of state-of-the-art LMA frameworks. Additionally, we identify critical research gaps and propose a comprehensive research agenda focused on enhancing individual agent capabilities and optimizing agent synergy. Our work outlines a forward-looking vision for developing fully autonomous, scalable, and trustworthy LMA systems, laying the foundation for the evolution of Software Engineering 2.0.",
+      "cited_by": 726,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4406325768",
+      "key": "he2025llm",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Context for role-separated agents.",
+          "how_we_differ": "We describe a specific staged pipeline for one scientific repository."
+        }
+      ]
+    },
+    "tawosi2025almas": {
+      "title": "ALMAS: an Autonomous LLM-based Multi-Agent Software Engineering Framework",
+      "year": 2025,
+      "authors": [
+        "Vali Tawosi",
+        "Keshav Ramani",
+        "Salwa Alamir",
+        "Xiaomo Liu"
+      ],
+      "venue": "IEEE/ACM International Conference on Automated Software Engineering Workshops (ASEW)",
+      "doi": "10.1109/asew67777.2025.00059",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1109/asew67777.2025.00059",
+      "abstract": "Multi-agent Large Language Model (LLM) systems have been leading the way in applied LLM research across a number of fields. One notable area is software development, where researchers have advanced the automation of code implementation, code testing, code maintenance, inter alia, using LLM agents. However, software development is a multifaceted environment that extends beyond just code. As such, a successful LLM system must factor in multiple stages of the software development life-cycle (SDLC). In this paper, we propose a vision for ALMAS, an Autonomous LLM-based Multi-Agent Software Engineering framework, which follows the above SDLC philosophy such that it may work within an agile software development team to perform several tasks end-to-end. ALMAS aligns its agents with agile roles, and can be used in a modular fashion to seamlessly integrate with human developers and their development environment. We showcase the progress towards ALMAS through our published works and a use case demonstrating the framework, where ALMAS is able to seamlessly generate an application and add new feature.",
+      "cited_by": 17,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7124866172",
+      "key": "tawosi2025almas",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Example of staged multi-agent software engineering.",
+          "how_we_differ": "Our stages target environment building, tutorial execution and tool wrapping for a bioinformatics method."
+        }
+      ]
+    },
+    "kumar2026agentforge": {
+      "title": "AgentForge: Execution-Grounded Multi-Agent LLM Framework for Autonomous Software Engineering",
+      "year": 2026,
+      "authors": [
+        "Rajesh Kumar",
+        "Waqar Ali",
+        "Junaid Ahmed",
+        "Najma Imtiaz Ali",
+        "Shaban Usman"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2604.13120",
+      "arxiv_id": "2604.13120",
+      "url": "https://arxiv.org/abs/2604.13120",
+      "abstract": "Large language models generate plausible code but cannot verify correctness. Existing multi-agent systems simulate execution or leave verification optional. We introduce execution-grounded verification as a first-class principle: every code change must survive sandboxed execution before propagation. We instantiate this principle in AGENTFORGE, a multi-agent framework where Planner, Coder, Tester, Debugger, and Critic agents coordinate through shared memory and a mandatory Docker sandbox. We formalize software engineering with LLMs as an iterative decision process over repository states, where execution feedback provides a stronger supervision signal than next-token likelihood. AGENTFORGE achieves 40.0\\% resolution on SWE-BENCH Lite, outperforming single-agent baselines by 26--28 points. Ablations confirm that execution feedback and role decomposition each independently drive performance. The framework is open-source at https://github.com/raja21068/AutoCodeAI.",
+      "cited_by": 9,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7154629359",
+      "key": "kumar2026agentforge",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Closest on verification as a mandatory step.",
+          "how_we_differ": "Our verifiers compare outputs to an independent direct run and use a negative control."
+        }
+      ]
+    },
+    "vieira2026catalogue": {
+      "title": "A Catalogue of Evaluation Metrics for LLM-Based Multi-Agent Frameworks in Software Engineering",
+      "year": 2026,
+      "authors": [
+        "Ingrid Lima Vieira",
+        "Vitor Fontenele de Oliveira Linhares",
+        "Anderson Martins Gomes",
+        "Paulo Henrique M. Maia"
+      ],
+      "venue": "International Workshop on Agentic Engineering",
+      "doi": "10.1145/3786167.3788430",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3786167.3788430",
+      "abstract": "LLM-based Multi-Agent (LMA) frameworks have recently gained traction in software engineering, attracting attention due to their potential to enhance productivity by automating tasks such as code generation, testing, and quality assurance. However, evaluation practices in this area remain fragmented due to the lack of standardised methodologies. Frameworks often rely on self-defined or inconsistent metrics, hindering reproducibility and making frameworks appear optimal within their own settings, which obscures the true state of the art and can produce artificially inflated performance results. To address these challenges, this study conducts a comprehensive analysis of evaluation metrics used by state-of-the-art LMA frameworks, revealing inconsistencies and conceptual gaps. We propose 12 novel metrics, combine them with 26 existing ones, resulting in a structured catalogue of 38 metrics across four technical categories: Outcome, Process, Product, and Framework. These contributions provide a structured foundation for rigorous, reproducible LMA framework evaluation, enabling direct and meaningful comparisons between frameworks and supporting the systematic advancement of LMA frameworks for software engineering.",
+      "cited_by": 3,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7161964952",
+      "key": "vieira2026catalogue",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Supports comparing against an external reference.",
+          "how_we_differ": "We use exact per-cell agreement, not a metric catalogue."
+        }
+      ]
+    },
+    "zhu2025where": {
+      "title": "Where LLM Agents Fail and How They can Learn From Failures",
+      "year": 2025,
+      "authors": [
+        "Kunlun Zhu",
+        "Liu, Zijia",
+        "Li, Bingxuan",
+        "Muxin Tian",
+        "Yang, Yingxuan",
+        "Zhang, Jiaxun",
+        "Pengrui Han",
+        "Qipeng Xie",
+        "Cui, Fuyang",
+        "Zhang, Weijia",
+        "Ma, Xiaoteng",
+        "Yu, Xiaodong",
+        "Gowtham Ramesh",
+        "Wu, Jialian",
+        "Liu, Zicheng",
+        "Lu, Pan",
+        "James Zou",
+        "Jiaxuan You"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2509.25370",
+      "arxiv_id": "2509.25370",
+      "url": "http://arxiv.org/abs/2509.25370",
+      "abstract": "Large Language Model (LLM) agents, which integrate planning, memory, reflection, and tool-use modules, have shown promise in solving complex, multi-step tasks. Yet their sophisticated architectures amplify vulnerability to cascading failures, where a single root-cause error propagates through subsequent decisions, leading to task failure. Current systems lack a framework that can comprehensively understand agent error in a modular and systemic way, and therefore fail to detect these errors accordingly. We address this gap with three contributions. First, we introduce the AgentErrorTaxonomy, a modular classification of failure modes spanning memory, reflection, planning, action, and system-level operations. Second, we construct AgentErrorBench, the first dataset of systematically annotated failure trajectories from ALFWorld, GAIA, and WebShop, grounding error analysis in real-world agent rollouts. Third, we propose AgentDebug, a debugging framework that isolates root-cause failures and provides corrective feedback, enabling agents to recover and iteratively improve. Experiments on AgentErrorBench show that AgentDebug achieves 24% higher all-correct accuracy and 17% higher step accuracy compared to the strongest baseline. Beyond detection, the targeted feedback generated by AgentDebug enables LLM agents to iteratively recover from failures, yielding up to 26% relative improvements in task success across ALFWorld, GAIA, and WebShop. These results establish principled debugging as a pathway to more reliable and adaptive LLM agents. The code and data will be available at https://github.com/ulab-uiuc/AgentDebug",
+      "cited_by": 198,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7084066371",
+      "key": "zhu2025where",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Frames the omitted-dependency failure.",
+          "how_we_differ": "We report observed failures of one pipeline and the fixes."
+        }
+      ]
+    },
+    "reid2025risk": {
+      "title": "Risk Analysis Techniques for Governed LLM-based Multi-Agent Systems",
+      "year": 2025,
+      "authors": [
+        "Alistair Reid",
+        "Simon O’Callaghan",
+        "Liam Carroll",
+        "Tibério S. Caetano"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2508.05687",
+      "arxiv_id": "2508.05687",
+      "url": "http://arxiv.org/abs/2508.05687",
+      "abstract": "Organisations are starting to adopt LLM-based AI agents, with their deployments naturally evolving from single agents towards interconnected, multi-agent networks. Yet a collection of safe agents does not guarantee a safe collection of agents, as interactions between agents over time create emergent behaviours and induce novel failure modes. This means multi-agent systems require a fundamentally different risk analysis approach than that used for a single agent. This report addresses the early stages of risk identification and analysis for multi-agent AI systems operating within governed environments where organisations control their agent configurations and deployment. In this setting, we examine six critical failure modes: cascading reliability failures, inter-agent communication failures, monoculture collapse, conformity bias, deficient theory of mind, and mixed motive dynamics. For each, we provide a toolkit for practitioners to extend or integrate into their existing frameworks to assess these failure modes within their organisational contexts. Given fundamental limitations in current LLM behavioural understanding, our approach centres on analysis validity, and advocates for progressively increasing validity through staged testing across stages of abstraction and deployment that gradually increases exposure to potential negative impacts, while collecting convergent evidence through simulation, observational analysis, benchmarking, and red teaming. This methodology establishes the groundwork for robust organisational risk management as these LLM-based multi-agent systems are deployed and operated.",
+      "cited_by": 37,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4414934022",
+      "key": "reid2025risk",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates controls on inter-agent interaction.",
+          "how_we_differ": "We apply file ownership rather than a risk-analysis methodology."
+        }
+      ]
+    },
+    "margalit2026governed": {
+      "title": "Governed Shared Memory for Multi-Agent LLM Systems",
+      "year": 2026,
+      "authors": [
+        "Yanki Margalit",
+        "Nurit Cohen-Inger",
+        "Erni Avram",
+        "Ran Taig",
+        "Oded Margalit"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2606.24535",
+      "arxiv_id": "2606.24535",
+      "url": "https://arxiv.org/abs/2606.24535",
+      "abstract": "Multi-agent LLM environments require robust mechanisms for shared knowledge management. This paper formalizes the fleet-memory problem and identifies four foundational failure modes: unauthorized leakage, stale propagation, contradiction persistence, and provenance collapse. To address these, we define explicit systems-level primitives: scoped retrieval, temporal supersession, provenance tracking, and policy-governed memory propagation. These primitives are implemented in MemClaw, a production multi-tenant memory service, and evaluated via ArgusFleet, a reproducible harness testing four governance dimensions. Rather than a baseline comparison, this study measures a live production service, emphasizing real-world architectural insights and negative results. Key Evaluation Results Provenance: Successfully reconstructed 100% of depth-four derivation chains with correct writer identity at sub-second per-hop latency. Propagation: Demonstrated high intra-fleet visibility with zero cross-fleet leakage. Under strong write mode, write-to-visible latency was optimized to a single search round-trip. Production Architectural Issues Discovered Asymmetric Scope Enforcement: Tenant isolation held, but sub-tenant scope was initially bypassed on direct GET-by-id requests for agent-scoped credentials (disclosed and remediated during the study). Pipeline Ordering Conflict: While contradiction supersession works for admitted writes, a synchronous near-duplicate gate can prematurely reject contradictory writes before the asynchronous contradiction detector can evaluate them. Conclusion: Long-context retrieval alone is insufficient for production multi-agent memory. Governed shared memory demands explicit systems-level abstractions, and live evaluation is vital to expose enforcement and pipeline-ordering failures missed by design-only treatments.",
+      "cited_by": 23,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7169676276",
+      "key": "margalit2026governed",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Provenance and scoping parallel our ledger with hashes and file ownership.",
+          "how_we_differ": "We use file-level ownership and hashes, not a memory system."
+        }
+      ]
+    },
+    "baek2026automated": {
+      "title": "Automated Table Reproduction via Code Generation",
+      "year": 2026,
+      "authors": [
+        "Doehyun Baek",
+        "Michael Pradel"
+      ],
+      "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+      "doi": "10.1145/3832783.3834440",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3832783.3834440",
+      "abstract": "Reproducibility is an important goal in computer science research, e.g., for artifact evaluation and to build upon experimental results of prior work. Recently, LLM agents are being used to automatically reproduce research results, but they fail to provide executable evidence of reproduction and do not consider the method of reproduction, which limits their usefulness. We present Artisan, an LLM agent that reproduces tables of numeric results, given a paper and its artifact. The approach is enabled by two key contributions: First, we frame the reproduction problem as a code generation task, enabling users to audit and re-run the resulting reproduction script independently of the agent. Second, we design automated judging mechanisms that steer the agent toward correct results without exposing them, while preventing shortcuts like copying precomputed results. To evaluate Artisan, we introduce Artisan-Bench, the first benchmark assessing the ability to generate code that reproduces research results. Artisan-Bench comprises 60 tasks derived from 23 software engineering papers. Our experiments show that Artisan is effective and efficient, with the added benefit of aiding the discovery of 20 new errors in either the paper or artifact.",
+      "cited_by": 6,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7128638839",
+      "key": "baek2026automated",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Agent-based reproduction of results.",
+          "how_we_differ": "No published numeric results exist to match; we compare three computations."
+        }
+      ]
+    },
+    "kong2026ai": {
+      "title": "AI for Auto-Research: Roadmap & User Guide",
+      "year": 2026,
+      "authors": [
+        "Lingdong Kong",
+        "Xian Sun",
+        "Wei Chow",
+        "Linfeng Li",
+        "Kevin Qinghong Lin",
+        "Xuan Billy Zhang",
+        "Song Wang",
+        "Rong Li",
+        "Qing Wu",
+        "Wei Gao",
+        "Yingshuo Wang",
+        "Shaoyuan Xie",
+        "Jiachen Liu",
+        "Leigang Qu",
+        "Shijie Li",
+        "Lai Xing Ng",
+        "Benoit R. Cottereau",
+        "Ziwei Liu",
+        "Tat-Seng Chua",
+        "Wei Tsang Ooi"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2605.18661",
+      "arxiv_id": "2605.18661",
+      "url": "https://arxiv.org/abs/2605.18661",
+      "abstract": "AI-assisted research is crossing a threshold: fully automated systems can now generate research papers for as little as $15, while long-horizon agents can execute experiments, draft manuscripts, and simulate critique with minimal human input. Yet this productivity frontier exposes a deeper integrity problem: under scientific pressure, even frontier LLMs still fabricate results, miss hidden errors, and fail to judge novelty reliably. Studying developments through April 2026, we present an end-to-end analysis of AI across the complete research lifecycle, organized into four epistemological phases: Creation (idea generation, literature review, coding & experiments, tables & figures), Writing (paper writing), Validation (peer review, rebuttal & revision), and Dissemination (posters, slides, videos, social media, project pages, and interactive agents). We identify a sharp, stage-dependent boundary between reliable assistance and unreliable autonomy: AI excels at structured, retrieval-grounded, and tool-mediated tasks, but remains fragile for genuinely novel ideas, research-level experiments, and scientific judgment. Generated ideas often degrade after implementation, research code lags far behind pattern-matching benchmarks, and end-to-end autonomous systems have not yet consistently reached major-venue acceptance standards. We further show that greater automation can obscure rather than eliminate failure modes, making human-governed collaboration the most credible deployment paradigm. Finally, we provide a structured taxonomy, benchmark suite, and tool inventory, cross-stage design principles, and a practitioner-oriented playbook, with resources maintained at our project page.",
+      "cited_by": 28,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7161721808",
+      "key": "kong2026ai",
+      "topics": [
+        "multi_agent"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Justifies independent verification.",
+          "how_we_differ": "We offer a concrete verification case, not a roadmap."
+        }
+      ]
+    },
+    "zhao2025automated": {
+      "title": "The Automated LLM Speedrunning Benchmark: Reproducing NanoGPT Improvements",
+      "year": 2025,
+      "authors": [
+        "Bingchen Zhao",
+        "Despoina Magka",
+        "Minqi Jiang",
+        "Xian Li",
+        "Roberta Răileanu",
+        "Tatiana Shavrina",
+        "Jean-Christophe Gagnon-Audet",
+        "Kelvin Niu",
+        "Shagun Sodhani",
+        "Michael Shvartsman",
+        "Andrei Lupu",
+        "Alisia Lupidi",
+        "Karen Hambardzumyan",
+        "Martin Josifoski",
+        "Edan Toledo",
+        "Thomas Foster",
+        "Lucia Cipolina-Kun",
+        "Derek Dunfield",
+        "Abhishek Charnalia",
+        "Alexander Miller",
+        "Oisin Mac Aodha",
+        "Jakob Foerster",
+        "Yoram Bachrach"
+      ],
+      "venue": "neural information processing systems",
+      "doi": "10.52202/085713-0928",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.52202/085713-0928",
+      "abstract": "Rapid advancements in large language models (LLMs) have the potential to assist in scientific progress. A critical capability toward this endeavor is the ability to reproduce existing work. To evaluate the ability of AI agents to reproduce results in an active research area, we introduce the Automated LLM Speedrunning Benchmark, leveraging the research community contributions on the NanoGPT speedrun, a competition to train a GPT-2 model in the shortest time. Each of the 19 speedrun tasks provides the agent with the previous records training script, optionally paired with one of three hint formats, ranging from pseudocode to paper-like descriptions of the new records improvements. Records execute quickly by design and speedrun improvements encompass diverse code-level changes, ranging from high-level algorithmic advancements to hardware-aware optimizations. These features make the benchmark both accessible and realistic for the frontier problem of improving LLM training. We find that recent reasoning LLMs combined with SoTA scaffolds struggle to reimplement already-known innovations in our benchmark, even when given detailed hints. Our benchmark thus provides a simple, non-saturated measure of an LLMs ability to automate scientific reproduction, a necessary (but not sufficient) skill for an autonomous research agent.",
+      "cited_by": 29,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4416843760",
+      "key": "zhao2025automated",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Agent reproduction benchmark.",
+          "how_we_differ": "Different domain and metric; ours checks numerical identity of one analysis."
+        }
+      ]
+    },
+    "li2026reprorepo": {
+      "title": "ReproRepo: Scaling Reproducibility Audits with GitHub Repository Issues",
+      "year": 2026,
+      "authors": [
+        "Shanda Li",
+        "Qiuhong Anna Wei",
+        "Jingwu Tang",
+        "Valerie Chen",
+        "Nihar B. Shah",
+        "Tim Dettmers",
+        "Yiming Yang",
+        "Ameet Talwalkar"
+      ],
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "doi": "10.18653/2026.emnlp-main.2423",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.18653/2026.emnlp-main.2423",
+      "abstract": "Reproducing research results from papers and released code is central to scientific progress.Existing works have introduced benchmarks to evaluate whether LLM agents can assist with reproducibility, but they are difficult to scale due to their reliance on substantial manual effort for data curation and evaluation.We introduce ReproRepo, a scalable framework for reproducibility evaluation that leverages human-raised GitHub issues as naturally occurring supervision on realistic reproduction blockers.We instantiate ReproRepo on 1,149 recent machine learning papers from major conferences and evaluate four frontier model-agent configurations.Our results show that LLM agents, even without executing code, can identify many real-world reproducibility problems from paper-repository pairs: the best agent in our study, namely Codex with GPT-5.5, surfaces at least one semantically related humanreported blocker for ∼ 90% of papers in the study.Further analysis shows that agents are particularly effective for surfacing visible failures and identifying the right semantic region, but may still be insufficient in exact localization.ReproRepo can serve as a reusable, scalable framework for future evaluations of LLM agents on real-world reproducibility auditing.",
+      "cited_by": 2,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7165000826",
+      "key": "li2026reprorepo",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Relates to environment blockers such as our missing wpca dependency.",
+          "how_we_differ": "We examine a single repository's reproduction directly."
+        }
+      ]
+    },
+    "anon2025lmr": {
+      "title": "LMR-BENCH: Evaluating LLM Agent's Ability on Reproducing Language Modeling Research",
+      "year": 2025,
+      "authors": [
+        "Association for Computational Linguistics 2025",
+        "Chen, Zhiyu",
+        "Du, Xinya",
+        "He, Kaiyu",
+        "Jing, Liqiang",
+        "Li, Daoyang",
+        "Li, Ruochen",
+        "Luo, Ziming",
+        "Michalopoulos, George",
+        "Ni, Juntong",
+        "Wang, Zimu",
+        "Wu, Peilin",
+        "Yan, Shuo",
+        "Zhang, Mian",
+        "Zhang, Yue",
+        "Zhang, Ziyang"
+      ],
+      "venue": "Underline Science Inc.",
+      "doi": "10.48448/hy86-cd63",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.48448/hy86-cd63",
+      "abstract": "Large language model (LLM) agents have demonstrated remarkable potential in advancing scientific discovery. However, their capability in the fundamental yet crucial task of reproducing code from research papers, especially in the NLP domain, remains underexplored. This task includes unique complex reasoning challenges in the intellectual synthesis of abstract concepts and the comprehension of code repositories with interdependent files. Motivated by this gap, we present LMR-Bench, a comprehensive benchmark designed to systematically evaluate the capability of LLM agents on code reproduction from NLP research papers. It consists of 28 code reproduction tasks derived from 23 research papers published in top-tier NLP venues over the past five years, spanning nine fundamental categories. Models are provided with a research paper, a code repository containing one or more masked methods, and instructions for implementing these methods. We conduct extensive experiments in standalone and agent-based settings on state-of-the-art LLMs, evaluating the accuracy of unit tests and performing both LLM and human evaluation of code correctness. Experimental results reveal that even the most advanced models still exhibit persistent limitations in scientific reasoning and code synthesis, highlighting critical gaps in LLMs’ ability to autonomously reproduce scientific research. We will release our benchmark and code after publication.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7106844306",
+      "key": "anon2025lmr",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Agent reproduction benchmark.",
+          "how_we_differ": "NLP code from papers versus a bioinformatics package with an existing repository."
+        }
+      ]
+    },
+    "nguyen2026replicatorbench": {
+      "title": "ReplicatorBench: Benchmarking LLM Agents for Replicability in Social and Behavioral Sciences",
+      "year": 2026,
+      "authors": [
+        "Bang Nguyen",
+        "Dominik Soós",
+        "Qian Ma",
+        "Rochana R. Obadage",
+        "Zack Ranjan",
+        "Sai Koneru",
+        "Timothy M. Errington",
+        "Shakhlo Nematova",
+        "Sarah Michele Rajtmajer",
+        "Jian Feng Wu",
+        "Meng Jiang"
+      ],
+      "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "doi": "10.1145/3770855.3819003",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3770855.3819003",
+      "abstract": "The literature has witnessed an emerging interest in developing and evaluating AI agents for automated assessment of research claims in scientific papers. Existing benchmarks focus primarily on the computational aspect of this task, testing agents' ability to reproduce or replicate research outcomes when having access to the code and data. This setting, while foundational, (1) fails to capture the inconsistent availability of new data for replication as opposed to reproduction, and (2) lacks ground-truth diversity by focusing exclusively on fully reproducible or replicable papers, thereby failing to evaluate an agent's ability to identify non-replicable research. Furthermore, most benchmarks only evaluate the final reproducibility or replicability outcomes without an evaluation of the process. In response, we introduce ReplicatorBench, an end-to-end benchmark, including human-verified replicable and non-replicable research claims in social and behavioral sciences, for evaluating AI agents in research replication across three stages: (1) extraction of relevant information and retrieval of replication data; (2) design and execution of computational experiments; and (3) interpretation of replication results, allowing a test of AI agents' capability to mimic the activities of human replicators in real world. To set a baseline of AI agents' capability, we develop ReplicatorAgent, an agentic framework equipped with necessary tools like web search and iterative interaction with sandboxed environments, to accomplish tasks in ReplicatorBench. We evaluate ReplicatorAgent across four underlying large language models (LLMs), as well as different design choices of programming language and levels of code access. Our findings reveal that while current LLM agents are capable of effectively designing and executing computational experiments, they struggle with retrieving new data, necessary to replicate a claim. All code and data are publicly available at: https://github.com/CenterForOpenScience/llm-benchmarking.",
+      "cited_by": 13,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7196968176",
+      "key": "nguyen2026replicatorbench",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Clarifies reproduction versus replication.",
+          "how_we_differ": "Our study is reproduction with the bundled data only."
+        }
+      ]
+    },
+    "falck2026training": {
+      "title": "Training AI Scientists to Replicate Research",
+      "year": 2026,
+      "authors": [
+        "Damon Falck",
+        "Samer Sabri",
+        "Anja Surina",
+        "Thom Foster",
+        "Anya Sims",
+        "Sam Devlin",
+        "Dylan Rogers",
+        "Tantum Collins",
+        "Kaloyan Aleksiev",
+        "Louis Kirsch",
+        "Edward Hughes"
+      ],
+      "venue": "arXiv (Cornell University)",
+      "doi": "10.48550/arxiv.2608.13331",
+      "arxiv_id": "2608.13331",
+      "url": "https://arxiv.org/abs/2608.13331",
+      "abstract": "The replicability of papers is a cornerstone of scientific knowledge, ensuring the reliability of existing results and providing a base for further experiments. The act of replication typically illuminates details that were previously underspecified, and thus requires similar hypothesis-driven exploration to open-ended research. In this work, we develop Replica, a scalable task space for paper replication. To provide reward signal, we introduce an auto-generated rubric-based judge that has low noise and agrees with human assessment of replication quality. We post-train Faraday, a 27B-parameter \"AI Scientist\" agent that leverages coding agents as tools, surpassing the performance of Claude Opus 4.8 and GPT-5.5 on held-out replication tasks. Qualitative analysis of individual rollouts reveals that Faraday adopts a more scientifically-principled approach. We believe that our results provide a stepping stone towards AI agents capable of long-horizon scientific innovation without requiring complex harnesses.",
+      "cited_by": 12,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7203484586",
+      "key": "falck2026training",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent agent replication work.",
+          "how_we_differ": "We evaluate, not train, and use exact numerical comparison."
+        }
+      ]
+    },
+    "liu2026longverse": {
+      "title": "LongVerse: verified AI agents for Nanopore and PacBio DNA methylation analysis",
+      "year": 2026,
+      "authors": [
+        "Yang Liu",
+        "Q. Zhang",
+        "Sheng Li"
+      ],
+      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "doi": "10.64898/2026.10.13.758965",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.64898/2026.10.13.758965",
+      "abstract": "AI agents now run sequencing pipelines, but their outputs are checked by rubrics or language-model judges, not against an independent measurement. LongVerse turns one English sentence into haplotype-resolved DNA methylation from Nanopore or PacBio reads, through agents that read the data, supply arguments to a pinned pipeline and never write code. On HG002, a healthy reference genome, agent and human expert produced byte-identical calls (r = 1.000) that agreed with bisulfite sequencing (r = 0.943, 0.884), at $0.12 to $0.54 of conversation per run. A consensus agent that admits any per-site caller reduced error 10.7 percent against the best published caller.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7223060573",
+      "key": "liu2026longverse",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Precedent for exact agreement between agent and human analyses.",
+          "how_we_differ": "Different domain; we also include a negative control and report a failed run."
+        }
+      ]
+    },
+    "mohammadi2025evaluation": {
+      "title": "Evaluation and Benchmarking of LLM Agents: A Survey",
+      "year": 2025,
+      "authors": [
+        "Mahmoud Mohammadi",
+        "Yipeng Li",
+        "Jane Lo",
+        "Wendy Yip"
+      ],
+      "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "doi": "10.1145/3711896.3736570",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1145/3711896.3736570",
+      "abstract": "The rise of LLM-based agents has opened new frontiers in AI applications, yet evaluating these agents remains a complex and underdeveloped area.This survey provides an in-depth overview of the emerging field of LLM agent evaluation, introducing a twodimensional taxonomy that organizes existing work along (1) evaluation objectives-what to evaluate, such as agent behavior, capabilities, reliability, and safety-and (2) evaluation process-how to evaluate, including interaction modes, datasets and benchmarks, metric computation methods, and tooling.In addition to taxonomy, we highlight enterprise-specific challenges, such as role-based access to data, the need for reliability guarantees, dynamic and longhorizon interactions, and compliance, which are often overlooked in current research.We also identify the future research directions, including holistic, more realistic, and scalable evaluation.This work aims to bring clarity to the fragmented landscape of agent evaluation and provide a framework for systematic assessment, enabling researchers and practitioners to evaluate LLM agents for real-world deployment.",
+      "cited_by": 318,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4412877164",
+      "key": "mohammadi2025evaluation",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Frames agent reliability evaluation.",
+          "how_we_differ": "We evaluate one pipeline with concrete integrity checks."
+        }
+      ]
+    },
+    "collaboration2015estimating": {
+      "title": "Estimating the reproducibility of psychological science",
+      "year": 2015,
+      "authors": [
+        "Open Science Collaboration"
+      ],
+      "venue": "Science",
+      "doi": "10.1126/science.aac4716",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1126/science.aac4716",
+      "abstract": "Reproducibility is a defining feature of science, but the extent to which it characterizes current research is unknown. We conducted replications of 100 experimental and correlational studies published in three psychology journals using high-powered designs and original materials when available. Replication effects were half the magnitude of original effects, representing a substantial decline. Ninety-seven percent of original studies had statistically significant results. Thirty-six percent of replications had statistically significant results; 47% of original effect sizes were in the 95% confidence interval of the replication effect size; 39% of effects were subjectively rated to have replicated the original result; and if no bias in original results is assumed, combining original and replication results left 68% with statistically significant effects. Correlational tests suggest that replication success was better predicted by the strength of original evidence than by characteristics of the original and replication teams.",
+      "cited_by": 9788,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W1897139626",
+      "key": "collaboration2015estimating",
+      "topics": [
+        "reproducibility"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Motivates reproduction studies.",
+          "how_we_differ": "Computational rerun rather than new-data replication."
+        }
+      ]
+    },
+    "abdelaal2020spage": {
+      "title": "SpaGE: Spatial Gene Enhancement using scRNA-seq",
+      "year": 2020,
+      "authors": [
+        "Tamim Abdelaal",
+        "Soufiane M. C. Mourragui",
+        "Ahmed Essam Mahfouz",
+        "Marcel J. T. Reinders"
+      ],
+      "venue": "Nucleic Acids Research",
+      "doi": "10.1093/nar/gkaa740",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1093/nar/gkaa740",
+      "abstract": "Single-cell technologies are emerging fast due to their ability to unravel the heterogeneity of biological systems. While scRNA-seq is a powerful tool that measures whole-transcriptome expression of single cells, it lacks their spatial localization. Novel spatial transcriptomics methods do retain cells spatial information but some methods can only measure tens to hundreds of transcripts. To resolve this discrepancy, we developed SpaGE, a method that integrates spatial and scRNA-seq datasets to predict whole-transcriptome expressions in their spatial configuration. Using five dataset-pairs, SpaGE outperformed previously published methods and showed scalability to large datasets. Moreover, SpaGE predicted new spatial gene patterns that are confirmed independently using in situ hybridization data from the Allen Mouse Brain Atlas.",
+      "cited_by": 219,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W3087138957",
+      "key": "abdelaal2020spage",
+      "topics": [
+        "spatial_imputation",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "SpaGE is the base predictor used in the study (hold-out gene plp1).",
+          "how_we_differ": "We do not modify or benchmark SpaGE; we check the coverage of uncertainty intervals built on top of its predictions."
+        },
+        {
+          "why_relevant": "The base predictor used in our setup.",
+          "how_we_differ": "SpaGE gives point predictions; we evaluate TISSUE intervals around them."
+        }
+      ]
+    },
+    "biancalani2021deep": {
+      "title": "Deep learning and alignment of spatially resolved single-cell transcriptomes with Tangram",
+      "year": 2021,
+      "authors": [
+        "Tommaso Biancalani",
+        "Gabriele Scalia",
+        "Lorenzo Buffoni",
+        "Raghav Avasthi",
+        "Ziqing Lu",
+        "Aman Sanger",
+        "Neriman Tokcan",
+        "Charles R. Vanderburg",
+        "Åsa Segerstolpe",
+        "Meng Zhang",
+        "Inbal Avraham‐Davidi",
+        "Sanja Vicković",
+        "Mor Nitzan",
+        "Sai Ma",
+        "Ayshwarya Subramanian",
+        "Michał Lipiński",
+        "Jason D. Buenrostro",
+        "Nik Bear Brown",
+        "Duccio Fanelli",
+        "Xiaowei Zhuang",
+        "Evan Z. Macosko",
+        "Aviv Regev"
+      ],
+      "venue": "Nature Methods",
+      "doi": "10.1038/s41592-021-01264-7",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1038/s41592-021-01264-7",
+      "abstract": "Abstract Charting an organs’ biological atlas requires us to spatially resolve the entire single-cell transcriptome, and to relate such cellular features to the anatomical scale. Single-cell and single-nucleus RNA-seq (sc/snRNA-seq) can profile cells comprehensively, but lose spatial information. Spatial transcriptomics allows for spatial measurements, but at lower resolution and with limited sensitivity. Targeted in situ technologies solve both issues, but are limited in gene throughput. To overcome these limitations we present Tangram, a method that aligns sc/snRNA-seq data to various forms of spatial data collected from the same region, including MERFISH, STARmap, smFISH, Spatial Transcriptomics (Visium) and histological images. Tangram can map any type of sc/snRNA-seq data, including multimodal data such as those from SHARE-seq, which we used to reveal spatial patterns of chromatin accessibility. We demonstrate Tangram on healthy mouse brain tissue, by reconstructing a genome-wide anatomically integrated spatial map at single-cell resolution of the visual and somatomotor areas.",
+      "cited_by": 1040,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W3208940117",
+      "key": "biancalani2021deep",
+      "topics": [
+        "spatial_imputation",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Tangram is one of the base predictors TISSUE supports.",
+          "how_we_differ": "Tangram was not installed or validated in this study."
+        },
+        {
+          "why_relevant": "Alternative base predictor supported by TISSUE.",
+          "how_we_differ": "Not installed or validated in our reproduction."
+        }
+      ]
+    },
+    "lopez2019joint": {
+      "title": "A joint model of unpaired data from scRNA-seq and spatial transcriptomics for imputing missing gene expression measurements",
+      "year": 2019,
+      "authors": [
+        "Romain Lopez",
+        "Achille Nazaret",
+        "Maxime Langevin",
+        "Jules Samaran",
+        "Jeffrey Regier",
+        "Michael I. Jordan",
+        "Nir Yosef"
+      ],
+      "venue": "arXiv preprint",
+      "doi": "10.48550/arxiv.1905.02269",
+      "arxiv_id": "1905.02269",
+      "url": "https://arxiv.org/abs/1905.02269",
+      "abstract": "Spatial studies of transcriptome provide biologists with gene expression maps of heterogeneous and complex tissues. However, most experimental protocols for spatial transcriptomics suffer from the need to select beforehand a small fraction of genes to be quantified over the entire transcriptome. Standard single-cell RNA sequencing (scRNA-seq) is more prevalent, easier to implement and can in principle capture any gene but cannot recover the spatial location of the cells. In this manuscript, we focus on the problem of imputation of missing genes in spatial transcriptomic data based on (unpaired) standard scRNA-seq data from the same biological tissue. Building upon domain adaptation work, we propose gimVI, a deep generative model for the integration of spatial transcriptomic data and scRNA-seq data that can be used to impute missing genes. After describing our generative model and an inference procedure for it, we compare gimVI to alternative methods from computational biology or domain adaptation on real datasets and outperform Seurat Anchors, Liger and CORAL to impute held-out genes.",
+      "cited_by": 160,
+      "source": "arxiv",
+      "key": "lopez2019joint",
+      "openalex_id": "https://openalex.org/W2944323400",
+      "topics": [
+        "spatial_imputation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "gimVI is a base predictor supported by TISSUE.",
+          "how_we_differ": "gimVI was not installed or validated in this study."
+        }
+      ]
+    },
+    "sun2024tissue": {
+      "title": "TISSUE: uncertainty-calibrated prediction of single-cell spatial transcriptomics improves downstream analyses",
+      "year": 2024,
+      "authors": [
+        "Eric Sun",
+        "Rong Ma",
+        "Paloma Navarro Negredo",
+        "Anne Brunet",
+        "James Zou"
+      ],
+      "venue": "Nature Methods",
+      "doi": "10.1038/s41592-024-02184-y",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1038/s41592-024-02184-y",
+      "abstract": "",
+      "cited_by": 45,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4391746981",
+      "key": "sun2024tissue",
+      "topics": [
+        "spatial_imputation",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "The method under reproduction.",
+          "how_we_differ": "This is a reproduction on bundled test data; we claim no novelty."
+        },
+        {
+          "why_relevant": "The method under reproduction.",
+          "how_we_differ": "We reproduce it on bundled test data and check interval coverage for one held-out gene; no new method."
+        }
+      ]
+    },
+    "chen2021stplus": {
+      "title": "stPlus: a reference-based method for the accurate enhancement of spatial transcriptomics",
+      "year": 2021,
+      "authors": [
+        "Shengquan Chen",
+        "Zhang Boheng",
+        "Xiaoyang Chen",
+        "Zhang Xuegong",
+        "Jiang Rui"
+      ],
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btab298",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1093/bioinformatics/btab298",
+      "abstract": "MOTIVATION: Single-cell RNA sequencing (scRNA-seq) techniques have revolutionized the investigation of transcriptomic landscape in individual cells. Recent advancements in spatial transcriptomic technologies further enable gene expression profiling and spatial organization mapping of cells simultaneously. Among the technologies, imaging-based methods can offer higher spatial resolutions, while they are limited by either the small number of genes imaged or the low gene detection sensitivity. Although several methods have been proposed for enhancing spatially resolved transcriptomics, inadequate accuracy of gene expression prediction and insufficient ability of cell-population identification still impede the applications of these methods. RESULTS: We propose stPlus, a reference-based method that leverages information in scRNA-seq data to enhance spatial transcriptomics. Based on an auto-encoder with a carefully tailored loss function, stPlus performs joint embedding and predicts spatial gene expression via a weighted k-nearest-neighbor. stPlus outperforms baseline methods with higher gene-wise and cell-wise Spearman correlation coefficients. We also introduce a clustering-based approach to assess the enhancement performance systematically. Using the data enhanced by stPlus, cell populations can be better identified than using the measured data. The predicted expression of genes unique to scRNA-seq data can also well characterize spatial cell heterogeneity. Besides, stPlus is robust and scalable to datasets of diverse gene detection sensitivity levels, sample sizes and number of spatially measured genes. We anticipate stPlus will facilitate the analysis of spatial transcriptomics. AVAILABILITY AND IMPLEMENTATION: stPlus with detailed documents is freely accessible at http://health.tsinghua.edu.cn/software/stPlus/ and the source code is openly available on https://github.com/xy-chen16/stPlus.",
+      "cited_by": 126,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W3182503854",
+      "key": "chen2021stplus",
+      "topics": [
+        "spatial_imputation",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Another point-prediction imputation method of the same family, without interval calibration in its abstract.",
+          "how_we_differ": "Not used; context for the predictor landscape."
+        },
+        {
+          "why_relevant": "Another imputation approach in the same family.",
+          "how_we_differ": "Point predictions without calibrated intervals; not run by us."
+        }
+      ]
+    },
+    "li2024spadit": {
+      "title": "SpaDiT: diffusion transformer for spatial gene expression prediction using scRNA-seq",
+      "year": 2024,
+      "authors": [
+        "Xiaoyu Li",
+        "Fangfang Zhu",
+        "Wenwen Min"
+      ],
+      "venue": "Briefings in Bioinformatics",
+      "doi": "10.1093/bib/bbae571",
+      "arxiv_id": "2407.13182",
+      "url": "https://doi.org/10.1093/bib/bbae571",
+      "abstract": "The rapid development of spatially resolved transcriptomics (SRT) technologies has provided unprecedented opportunities for exploring the structure of specific organs or tissues. However, these techniques (such as image-based SRT) can achieve single-cell resolution, but can only capture the expression levels of tens to hundreds of genes. Such spatial transcriptomics (ST) data, carrying a large number of undetected genes, have limited its application value. To address the challenge, we develop SpaDiT, a deep learning framework for spatial reconstruction and gene expression prediction using scRNA-seq data. SpaDiT employs scRNA-seq data as an a priori condition and utilizes shared genes between ST and scRNA-seq data as latent representations to construct inputs, thereby facilitating the accurate prediction of gene expression in ST data. SpaDiT enhances the accuracy of spatial gene expression predictions over a variety of spatial transcriptomics datasets. We have demonstrated the effectiveness of SpaDiT by conducting extensive experiments on both seq-based and image-based ST data. We compared SpaDiT with eight highly effective baseline methods and found that our proposed method achieved an 8%-12% improvement in performance across multiple metrics. Source code and all datasets used in this paper are available at https://github.com/wenwenmin/SpaDiT and https://zenodo.org/records/12792074.",
+      "cited_by": 48,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4404122385",
+      "key": "li2024spadit",
+      "topics": [
+        "spatial_imputation",
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent predictor from the last three years.",
+          "how_we_differ": "Not used; our study concerns interval coverage for SpaGE predictions."
+        },
+        {
+          "why_relevant": "Recent imputation model.",
+          "how_we_differ": "Not evaluated by us; no interval calibration reported in the abstract excerpt."
+        }
+      ]
+    },
+    "yan2024integration": {
+      "title": "Integration tools for scRNA-seq data and spatial transcriptomics sequencing data",
+      "year": 2024,
+      "authors": [
+        "Chaorui Yan",
+        "Yanxu Zhu",
+        "Miao Chen",
+        "Kainan Yang",
+        "Feifei Cui",
+        "Quan Zou",
+        "Zilong Zhang"
+      ],
+      "venue": "Briefings in Functional Genomics",
+      "doi": "10.1093/bfgp/elae002",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1093/bfgp/elae002",
+      "abstract": "Numerous methods have been developed to integrate spatial transcriptomics sequencing data with single-cell RNA sequencing (scRNA-seq) data. Continuous development and improvement of these methods offer multiple options for integrating and analyzing scRNA-seq and spatial transcriptomics data based on diverse research inquiries. However, each method has its own advantages, limitations and scope of application. Researchers need to select the most suitable method for their research purposes based on the actual situation. This review article presents a compilation of 19 integration methods sourced from a wide range of available approaches, serving as a comprehensive reference for researchers to select the suitable integration method for their specific research inquiries. By understanding the principles of these methods, we can identify their similarities and differences, comprehend their applicability and potential complementarity, and lay the foundation for future method development and understanding. This review article presents 19 methods that aim to integrate scRNA-seq data and spatial transcriptomics data. The methods are classified into two main groups and described accordingly. The article also emphasizes the incorporation of High Variance Genes in annotating various technologies, aiming to obtain biologically relevant information aligned with the intended purpose.",
+      "cited_by": 28,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4391187816",
+      "key": "yan2024integration",
+      "topics": [
+        "spatial_imputation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Survey context for the family of methods.",
+          "how_we_differ": "Review; no experiments overlap."
+        }
+      ]
+    },
+    "stahl2025refinement": {
+      "title": "Refinement strategies for Tangram for reliable single-cell to spatial mapping",
+      "year": 2025,
+      "authors": [
+        "Merle Stahl",
+        "Lena J. Straßer",
+        "Chit Tong Lio",
+        "Judith Bernett",
+        "Richard Röttger",
+        "Markus List"
+      ],
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btaf194",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1093/bioinformatics/btaf194",
+      "abstract": "MOTIVATION: Single-cell RNA sequencing (scRNA-seq) provides comprehensive gene expression data at a single-cell level but lacks spatial context. In contrast, spatial transcriptomics captures both spatial and transcriptional information but is limited by resolution, sensitivity, or feasibility. No single technology combines both the high spatial resolution and deep transcriptomic profiling at the single-cell level without tradeoffs. Spatial mapping tools that integrate scRNA-seq and spatial transcriptomics data are crucial to bridge this gap. However, we found that Tangram, one of the most prominent spatial mapping tools, provides inconsistent results over repeated runs. RESULTS: We refine Tangram to achieve more consistent cell mappings and investigate the challenges that arise from data characteristics. We find that the mapping quality depends on the gene expression sparsity. To address this, we (1) train the model on an informative gene subset, (2) apply cell filtering, (3) introduce several forms of regularization, and (4) incorporate neighborhood information. Evaluations on real and simulated mouse datasets demonstrate that this approach improves both gene expression prediction and cell mapping. Consistent cell mapping strengthens the reliability of the projection of cell annotations and features into space, gene imputation, and correction of low-quality measurements. Our pipeline, which includes gene set and hyperparameter selection, can serve as guidance for applying Tangram on other datasets, while our benchmarking framework with data simulation and inconsistency metrics is useful for evaluating other tools or Tangram modifications. AVAILABILITY AND IMPLEMENTATION: The refinements for Tangram and our benchmarking pipeline are available at https://github.com/daisybio/Tangram_Refinement_Strategies.",
+      "cited_by": 5,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4412454213",
+      "key": "stahl2025refinement",
+      "topics": [
+        "spatial_imputation"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent work on the reliability of Tangram mapping.",
+          "how_we_differ": "We examine calibrated intervals for one held-out gene with SpaGE, not Tangram refinement."
+        }
+      ]
+    },
+    "sun2024single": {
+      "title": "Single-cell Spatial Transcriptomics Data with Paired RNAseq for TISSUE spatial gene expression prediction",
+      "year": 2024,
+      "authors": [
+        "Eric Sun"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "10.5281/zenodo.8259941",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.5281/zenodo.8259941",
+      "abstract": "Dataset folders from \"TISSUE: uncertainty-calibrated prediction of single-cell spatial transcriptomics improves downstream analyses\". If using the processed data or TISSUE algorithm, please cite: https://doi.org/10.1101/2023.04.25.538326. The directory of datasets are compressed in tar gzip format. The top level contains folders with dataset names and within each of those folders, there are the relevant data files which include: - Spatial_count.txt --- a tab-delimited file containing spatial transcriptomics counts matrix - scRNA_count.txt --- a tab-delimited file containing RNAseq counts matrix - Locations.txt --- a tab-delimited file containing the (x,y) spatial coordinates of cells in the spatial transcriptomics data - Metadata.txt --- for some datasets, this is a comma-separated file containing the metadata table for the spatial transcriptomics data These files are formatted and organized to be read into AnnData objects using the native loading functions in the TISSUE package (https://github.com/sunericd/TISSUE). Some folders will also have additional accessory files such as gene lists corresponding to some experiments present in our manuscript and/or adjacency matrix objects. Also included are the two simulated spatial transcriptomics datasets that we generated using SRTsim. The SVZ folders contain our processed MERFISH spatial transcriptomics dataset on the adult mouse subventricular zone. Refer to the SVZFullFinal folder for the full dataset with TISSUE-informed cell labels. All other folders are processed data accessed from publicly available sources. The identity of numbered folders can be found in the Data Availability statement of the benchmarking paper from which they were retrieved: https://doi.org/10.1038/s41592-022-01480-9 \"svz_merfish_data.zip\" includes the raw MERFISH dataset on the adult mouse subventricular zone.",
+      "cited_by": 1,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4393511612",
+      "key": "sun2024single",
+      "topics": [
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Data release accompanying TISSUE.",
+          "how_we_differ": "We use the small bundled test data from the code repository, not these datasets."
+        }
+      ]
+    },
+    "li2025spaim": {
+      "title": "SpaIM: single-cell spatial transcriptomics imputation via style transfer",
+      "year": 2025,
+      "authors": [
+        "Bo Li",
+        "Ziyang Tang",
+        "Aishwarya Budhkar",
+        "Xiang Liu",
+        "Tonglin Zhang",
+        "Baijian Yang",
+        "Jing Su",
+        "Qianqian Song"
+      ],
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-025-63185-9",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.1038/s41467-025-63185-9",
+      "abstract": "Spatial transcriptomics (ST) technologies have transformed our understanding of cellular organization but are limited by sparse signals and restricted gene coverage. To address these challenges, we introduce SpaIM, a style transfer learning model that leverages single-cell RNA sequencing (scRNA-seq) data to predict unmeasured gene expressions in ST profiles. By disentangling shared content and modality-specific styles, SpaIM effectively integrates scRNA-seq’s rich gene expression with the spatial context of ST. Evaluated across 53 datasets spanning sequencing- and imaging-based spatial technologies in various tissue types, SpaIM consistently outperforms 12 state-of-the-art methods in improving gene coverage and expression accuracy. Furthermore, SpaIM enhances downstream analyses, including ligand-receptor interaction inference, spatial domain characterization, and differential gene expression analysis. Released as open-source software, SpaIM expands accessibility and utility in ST research. Overall, SpaIM represents a robust and generalizable framework for enriching ST data with single-cell information, enabling deeper insights into tissue architecture and cellular function. SpaIM is an open-source style transfer learning model that enriches spatial transcriptomics using single-cell RNA-seq, improving gene coverage, imputation accuracy, and downstream analyses across diverse tissues and platforms.",
+      "cited_by": 42,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W4413445013",
+      "key": "li2025spaim",
+      "topics": [
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent imputation work in the last three years.",
+          "how_we_differ": "Point prediction; we study interval coverage of TISSUE."
+        }
+      ]
+    },
+    "zhang2026detection": {
+      "title": "Detection of Spatially Aberrant Cells in Spatial Transcriptomics Data by Conformal Prediction",
+      "year": 2026,
+      "authors": [
+        "Zheng Zhang",
+        "Xubin Zheng",
+        "Qiuyue Yuan",
+        "Rui Luo"
+      ],
+      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "doi": "10.64898/2026.08.12.744448",
+      "arxiv_id": "",
+      "url": "https://doi.org/10.64898/2026.08.12.744448",
+      "abstract": "Abstract The hexagonal organization of epithelial cells represents a fundamental feature of normal tissue architecture, reflecting the precise spatial coordination that underlies healthy biological structure. Disruptions to this organization—manifesting as spatially aberrant spots with abnormal gene expression and misplaced positioning—are closely associated with disease initiation and progression. Here, we introduce SPADE, a computational framework that integrates single-cell RNA sequencing and spatial transcriptomics data to quantitatively characterize and detect spatial aberrancy. SPADE leverages a variational autoencoder coupled with Gaussian mixture modeling for cell-type embedding and spatial deconvolution, and incorporates conformal prediction to enable uncertainty-calibrated identification of aberrant spots. Through extensive validation, SPADE demonstrates superior performance in identifying biologically meaningful aberrant spots.",
+      "cited_by": 0,
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7203539645",
+      "key": "zhang2026detection",
+      "topics": [
+        "tissue_uncertainty"
+      ],
+      "notes": [
+        {
+          "why_relevant": "Recent conformal use in spatial transcriptomics.",
+          "how_we_differ": "Anomaly detection, not imputation intervals."
+        }
+      ]
+    }
+  }
+}

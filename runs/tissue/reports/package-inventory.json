@@ -1,0 +1,79 @@
+{
+ "archive": "dist/TISSUE-mcp.zip",
+ "sha256": "4ea9c096eb4d6f15ba1f7d3613dde3aadc3d1e0968e721885b7e3eaf260369a0",
+ "size": 54231,
+ "files": [
+  {
+   "path": "TISSUE-mcp/USAGE.md",
+   "sha256": "9cb3078a6734f959f4b8e0ecfe306b70ddffcbfebee35764128d5618b4a9da2f"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/LICENSE",
+   "sha256": "9fdd0b78a8e56875ba0a76ba9bd252fef66dd70360059f11b9c999adc36c80e0"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/README.md",
+   "sha256": "e97d648651f7687332e7421af1980e4f90f9b19937618e90cfdcb1d333693a8d"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/pyproject.toml",
+   "sha256": "5fc8b649c3d2bce24a82b488e69bcc05b0a143c5276f7c72db1590c49bcb18c8"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/__init__.py",
+   "sha256": "59b7bfeb69ab76009ec6c9b2ea3638c5c156b84a09cb6b9a41aaa79f50c13ba3"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/downstream.py",
+   "sha256": "675a835d8c3be7b814a9e0557358476ff296a4600647eb1b2cd06989b6b3e597"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/experiments.py",
+   "sha256": "994440ff5bb32d2f098fc08972514001e5e56bd4ec077bc8ea284a3b15ed0a10"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/main.py",
+   "sha256": "b922c6f2421fe9b4b76a99b37d15e9639bd6f851ecb8858927062c079bc73a5a"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/utils.py",
+   "sha256": "08fb4fb0d2f96271a6e6252770b5e834ca69117c375fb0e6633ea11d509547f2"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/dimensionality_reduction.py",
+   "sha256": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/main.py",
+   "sha256": "39dbc79ecb8e62332f3029f464c979be8d0c1f9fd983fbe16988d9a845a87018"
+  },
+  {
+   "path": "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/principal_vectors.py",
+   "sha256": "b7999b8f6c633db3725e92ffc2cb05dcd93027ebb9d907309b9a767743a4c145"
+  },
+  {
+   "path": "TISSUE-mcp/src/TISSUE_mcp.py",
+   "sha256": "76deed55e33d16e326e30782312775e7b751bc2c0862720ae7c195d55df1387c"
+  },
+  {
+   "path": "TISSUE-mcp/src/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "TISSUE-mcp/src/requirements.txt",
+   "sha256": "6006ca3d90988090add6e28d245b82a24455251757aa5ad1373b972c8518e623"
+  },
+  {
+   "path": "TISSUE-mcp/src/tools/tissue_downstream.py",
+   "sha256": "7733aa1a4cc3a57df80d86b6b2b0b7d150d1e70b6805a6a0f72965ead1095455"
+  },
+  {
+   "path": "TISSUE-mcp/src/tools/tissue_upstream.py",
+   "sha256": "b646e5fc7ed68f7347aad03a356bac307e9844dfa68938d3d8d4c49959090ef9"
+  }
+ ]
+}

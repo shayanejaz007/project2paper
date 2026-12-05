@@ -1,0 +1,76 @@
+{
+ "summary": "The paper studies the ComputeID Python SDK (v2.0.0), which offers one passport interface for devices, agents and workloads. It makes the central design choice that the client keeps no trust state, so every is_trusted() call is a fresh server query. Against a loopback mock server the authors report 30/30 semantic cases correct. In a 20-scenario ablation, live verification is 20/20 correct and a re-implemented 1.x-style local-flag baseline is 8/20 correct with 12 false trusts. Request cost is linear in N (one request per check). A static audit finds no signing, hashing or Merkle code in the SDK and inconsistent algorithm names across the documents. The paper states plainly that the cryptography, audit trail and Trust Score were not evaluated.",
+ "strengths": [
+  "Honest about scope: the limitations are specific (mock server, re-implemented baseline, 204/AttributeError path untested, no attestation binding, no client-checkable log).",
+  "The related work is broad, cited and well synthesised, and it positions ComputeID at the online-revocation end of the design space.",
+  "The method section is concrete about the request layer, error model, three-condition trust rule and PassportOffice behaviour, and it separates what the SDK does from what the backend is said to do.",
+  "The experiments mostly measure what they claim to. The no-caching result, the error mapping, and the point that the SDK-versus-bare-requests gap comes from connection reuse are all stated carefully.",
+  "The static audit of the gap between documentation claims (immutable, hybrid signing) and what the code contains is useful."
+ ],
+ "weaknesses": [
+  {
+   "section": "general",
+   "severity": "major",
+   "comment": "The contribution is thin relative to the framing. The title, abstract and introduction promise passports with permission certificates and an immutable audit trail, but the evaluated artefact is a 381-line HTTP client. The headline results (live verification beats a stale local flag) are close to tautological: the paper itself says the 8/20 vs 20/20 result 'follows by construction' and depends on a scenario mix in which 60% of events changed server state.",
+   "suggestion": "Reframe the contribution as a design principle plus a client-semantics characterisation, and remove 'removes stale trust' as a headline result. State in the abstract that the ablation illustrates the mechanism, not a rate. Drop the 20/20 vs 8/20 comparison from the conclusion, or present it as an illustration."
+  },
+  {
+   "section": "experiments",
+   "severity": "major",
+   "comment": "The 30/30 and 20/20 results are correct-by-construction checks against a mock server written by the authors, which returns the flags the scenarios require. They test whether the SDK's boolean logic matches the authors' own specification, not whether any deployed system behaves correctly. The abstract and conclusion nonetheless lead with these numbers as findings.",
+   "suggestion": "Label these results as unit-level conformance tests of the client rule. Place the loopback-mock caveat next to the first headline number in the abstract and conclusion, not only as a closing clause."
+  },
+  {
+   "section": "experiments",
+   "severity": "major",
+   "comment": "The baseline is a re-implementation of the 1.x check written from a changelog, and the 1.x code was a local in-memory simulation that never talked to a server. Comparing to it is a comparison with a straw man: 1.x had no server in whose state 'revoked elsewhere' could occur. No comparison is made with realistic alternatives (cached status with a TTL, batch endpoint, signed short-lived credentials, OCSP-style stapling), although the discussion proposes them as remedies.",
+   "suggestion": "Say explicitly that the baseline represents a class of local-flag checks and not a competing system. Frame the cost comparison as one request per check against zero requests, and move the batching/TTL remedies to future work without implying they were assessed. Pose the missing comparison under questions for the authors."
+  },
+  {
+   "section": "experiments",
+   "severity": "minor",
+   "comment": "The scaling section (Table 1) shows that N sequential requests take N times the per-request time. That is expected from the implementation and is not an empirical finding. The 5 repetitions are too few for the quoted two-decimal precision, and no spread is reported. The overhead of 0.016 ms and -0.015 ms is presented at three decimals.",
+   "suggestion": "Report the range or standard deviation, round to the precision the measurements support, and shorten the subsection to a sentence plus the table. The Table 1 numbers might be better as a compact statement."
+  },
+  {
+   "section": "introduction",
+   "severity": "minor",
+   "comment": "The contribution list repeats the numbers already given in the preceding paragraph (30/30, 8 vs 20, 12, 17 endpoints, 34 methods). The first contribution, a 'unified passport model with a contextual Trust Score, trust graph and revocation-impact query', credits features that were not evaluated and whose formula is not in the repository.",
+   "suggestion": "Cut the numerals from the contribution bullets, and describe the Trust Score and trust graph as interfaces the SDK exposes, not as contributions of this paper. Cut the repeated counts in the Method and Experiments sections."
+  },
+  {
+   "section": "related_work",
+   "severity": "minor",
+   "comment": "The section is long (six paragraphs, dozens of citations) for an 8-page paper and includes areas only loosely related to the evaluated artefact (post-quantum TLS performance, GPU Dilithium, confidential-GPU overhead benchmarks). Several sentences end with a statement about ComputeID that the paper does not test ('the design rationale these papers support').",
+   "suggestion": "Condense the post-quantum and tamper-evident-logging paragraphs to the works that bear on the claims. Remove the phrase on design rationale and keep only what the evidence supports."
+  },
+  {
+   "section": "method",
+   "severity": "minor",
+   "comment": "The Trust Score, trust graph, algorithm lists and design history take up much of the section though none are evaluated. The statement that the SDK is 'a thin client' while the paper's title and framing concern the system's identity and audit guarantees blurs the object of study.",
+   "suggestion": "Shorten the Trust Score and cryptography subsections, and say once at the start of the paper that the object of study is the client SDK, with the backend described only from its documentation."
+  },
+  {
+   "section": "discussion",
+   "severity": "minor",
+   "comment": "Limitations are stated well, but scope caveats are repeated across the introduction, experiments setup, 'What the results establish', the discussion and the abstract. The scope limitation appears about five times.",
+   "suggestion": "Keep the full statement in the Limitations subsection and shorten the others to a clause or remove them. Delete the 'What the results establish' subsection, which repeats the earlier results."
+  },
+  {
+   "section": "abstract",
+   "severity": "minor",
+   "comment": "'Identity systems for AI compute should verify live, and bound that cost with batching or short-lived caching' is a recommendation the evidence does not reach: batching and caching were not tested and short-lived caching reintroduces the staleness the paper argues against.",
+   "suggestion": "Replace with a statement of what was shown: the SDK's live check costs one request per check and has no staleness window against the mock, and its listing cost is linear in N."
+  }
+ ],
+ "scores": {"soundness": 3, "clarity": 4, "significance": 2, "originality": 2},
+ "recommendation": "weak reject",
+ "questions_for_authors": [
+  "Can any experiment run against the hosted service, even a small one, to check that the server's verify route returns the fields the SDK relies on and to measure how fast a revocation becomes visible?",
+  "How does live verification compare, on cost and on staleness, with a TTL-cached status check or a batch status endpoint? Is the batch endpoint available server-side?",
+  "Did the 1.x baseline have any server-side state at all? If not, what would a false-trust decision mean in a 1.x deployment?",
+  "How does the SDK behave when the server returns a 204 on a verify route? An integration test would settle what is currently reasoned from the code.",
+  "Which signature algorithm does the backend actually use (ML-DSA-65, ML-DSA-87 or Dilithium3)? Can the documents be reconciled?",
+  "What is the spread across the 5 timing repetitions?"
+ ]
+}

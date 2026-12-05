@@ -1,0 +1,4 @@
+$ python3 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/helpers/merge_json_reports.py' --pattern 'reports/executed_notebook_*.json' --prefix executed_notebook_ --out reports/executed_notebooks.json --only-ids-from reports/selection.json
+
+[exit 0]
+merged 2 reports -> reports/executed_notebooks.json: readme_upstream, test_downstream

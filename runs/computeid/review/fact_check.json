@@ -1,0 +1,20 @@
+{"pass": true,
+ "checked": {"numbers": 45, "citations": 20, "claims": 30},
+ "issues": [
+  {"section": "conclusion", "severity": "minor",
+   "problem": "\"revoked passports are never trusted on stale local state\" is stronger than the evidence: 20 mock scenarios and 30 semantic cases, client logic only.",
+   "evidence": "experiments/evidence.json e1, e22; the runs use a loopback mock server.",
+   "fix": "Write: \"in the tested scenarios the live check never trusted a revoked passport on stale local state\"."},
+  {"section": "experiments", "severity": "minor",
+   "problem": "\"A planned figure was not produced; the scaling data fit in Table 1.\" This talks about how the paper was produced.",
+   "evidence": "experiments/evidence.json lists figures as not produced; the paper should not mention the plan.",
+   "fix": "Delete the sentence."},
+  {"section": "related_work", "severity": "minor",
+   "problem": "\"SPIFFE/SPIRE replaces static secrets with short-lived attested workload identities\" has no citation. The X.509 citation in the same sentence does not support it.",
+   "evidence": "literature/library.json: cooper2008internet is RFC 5280, which covers certificate and CRL profiles. pappu2025spiffe or falcao2022supporting are the closest SPIFFE entries.",
+   "fix": "Add a citation to pappu2025spiffe or falcao2022supporting to that clause, or cut the clause."},
+  {"section": "experiments", "severity": "minor",
+   "problem": "The scope limits (mock server only, loopback, baseline re-implemented) are restated in Setup, the baseline paragraph, \"What the results establish\", and the Discussion limitations. The rules ask for each limitation once, in the Limitations part.",
+   "evidence": "paper/sections/experiments.tex Setup and last subsection; paper/sections/discussion.tex Limitations.",
+   "fix": "Shorten the repeats in experiments.tex and keep the full statement in the Limitations subsection."}
+ ]}

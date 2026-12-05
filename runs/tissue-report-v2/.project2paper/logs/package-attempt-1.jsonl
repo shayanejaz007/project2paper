@@ -1,0 +1,5 @@
+$ ./p2p numbers --strict && ./p2p cite-check && ./p2p report
+[exit 0]
+numbers check passed: every decimal, percentage and large count traces to evidence (62 recorded values)
+cite check passed: 27 distinct paper(s) cited out of 34 in the library, all resolved
+report: reports/paper-report.md; package: dist/tissue-reproduction-paper.zip (sha256 594ecf8bbc39)

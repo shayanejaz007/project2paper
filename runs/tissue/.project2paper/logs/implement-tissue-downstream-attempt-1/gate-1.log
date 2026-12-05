@@ -1,0 +1,3 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue/TISSUE-env/Scripts/python' -c "import ast; ast.parse(open('src/tools/tissue_downstream.py').read())"
+[exit 0]
+

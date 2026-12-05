@@ -1,0 +1,79 @@
+\section{Experiments and Results}
+\label{sec:experiments}
+
+This section reports three questions. \textbf{Q1:} do TISSUE's 67\% calibrated intervals cover the measured expression of the held-out gene (plp1) at or above the nominal level of 0.77? \textbf{Q2:} does the agent-built pipeline reproduce the direct run exactly, and does the comparison detect a real difference? \textbf{Q3:} how did the pipeline runs themselves turn out? All results come from recorded runs of the analysis described in Section~\ref{sec:method}.
+
+\subsection{Setup}
+
+The configuration is that of Section~\ref{sec:method_analysis}: held-out plp1, 3405 spatial cells, and 67\% intervals at alpha 0.23, so the nominal level is 0.77. For each cell we record the point prediction and the lower and upper interval bounds, and report interval coverage together with Pearson and Spearman correlation, mean absolute error and median interval width.
+
+Computation A is the direct run of TISSUE. Computation B is the agent's execution of the TISSUE tutorial, and computation C uses the agent-built MCP tools. We compare B and C against A per cell and call two computations identical when the maximum absolute difference is at most 1e-9. The negative control repeats the analysis with CV seed 7 instead of 444; it was applied to computation C only. The pipeline was run twice; for each run we record the outcome of the workflow integrity check, the number of agent attempts, spend and tokens. Tangram and gimVI were planned but were not installed or validated, so there are no results for them.
+
+\subsection{Q1: Interval coverage for held-out plp1}
+
+The 67\% intervals cover plp1 in 0.859912 of cells (2928 of 3405), which is 0.089912 above the nominal 0.77. The held-out evidence is this single gene: plp1 coverage exceeds the nominal level on this dataset. The mean coverage over the calibration genes, 0.788688 (0.018688 above nominal), is computed on the genes the intervals were calibrated on. It is an in-sample consistency check, not a held-out test, and it shows that calibration behaves as intended on its own genes. Plp1 is covered more generously than the calibration genes on average.
+
+This coverage coexists with weak point predictions (Table~\ref{tab:abc}). The Pearson correlation between predicted and measured plp1 is 0.309694, the Spearman correlation is 0.207297, and the mean absolute error is 2.395890. The median interval width is 7.262453 expression units. The intervals are thus wide relative to the signal in the prediction.
+
+\begin{table}[t]
+\centering
+\caption{Held-out plp1 results. Computations A (direct run), B (agent tutorial execution) and C (agent-built MCP tools) give identical values (maximum absolute difference 0.0).}
+\label{tab:abc}
+\begin{tabular}{lr}
+\toprule
+Metric & A, B and C \\
+\midrule
+Pearson $r$ & 0.309694 \\
+Spearman $\rho$ & 0.207297 \\
+Mean absolute error & 2.395890 \\
+Interval coverage (nominal 0.77) & 0.859912 \\
+Median interval width & 7.262453 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2: Agreement of the three computations and the negative control}
+
+The three computations agree exactly. Over all 3405 cells, the maximum absolute difference between A and B is 0.0 for the measured values, predictions and both interval bounds, and the maximum absolute difference between A and C is 0.0 for predictions and both bounds. All metrics in Table~\ref{tab:abc} are therefore equal across A, B and C.
+
+The comparison is able to see a calibration-seed change. In the negative control (applied to C) with CV seed 7, the interval bounds differ from computation A by up to 1.211189. Plp1 coverage changes to 0.857562, a shift of 0.002349 from 0.859912, and the median interval width changes to 7.127216. The point predictions are unchanged (difference 0.0), as expected because the seed affects only the calibration cross-validation. Table~\ref{tab:control} collects these numbers. A coverage comparison alone would barely register this change; the per-cell bound comparison does.
+
+\begin{table}[t]
+\centering
+\caption{Negative control (CV seed 7 instead of 444) compared with computation A for held-out plp1.}
+\label{tab:control}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Computation A & Seed 7 \\
+\midrule
+Max abs difference, interval bounds & -- & 1.211189 \\
+Max abs difference, predictions & -- & 0.0 \\
+Interval coverage & 0.859912 & 0.857562 \\
+Median interval width & 7.262453 & 7.127216 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q3: Pipeline runs}
+
+The first pipeline run failed the workflow integrity check and the second passed (Table~\ref{tab:runs}). In run 1 the check reported a SHA-256 mismatch (a changed artifact) for the environment requirements report, and no assignments passed. The run's reports show a second fault: the environment omitted wpca, which TISSUE's requirements file has commented out. The \texttt{weighted\_PCA} step failed in the first executor attempt, and the verifier reported wpca missing from the environment requirements. Run 1 also showed that independent verification works: the verifier for the downstream TISSUE tools ended with 30 tests, all passing after one fix, namely that an unknown group now raises an error.
+
+These two faults led to enforced file ownership and a fixed environment step. In run 2 the environment installed wpca (0.1), harmonypy (0.0.6) and spatialde (1.1.3), and the integrity check passed with 8 passed assignments. A provider usage limit of 5 hours blocked the first attempts of two executor stages, \texttt{readme\_upstream} and \texttt{test\_downstream}; each needed 2 attempts. Run 2 took 19 attempts over 16 assignments.
+
+\begin{table}[t]
+\centering
+\caption{Pipeline runs 1 and 2. Spend and tokens are reported as recorded for each run; run 2 included usage-limit pauses, so the two are not a controlled comparison.}
+\label{tab:runs}
+\begin{tabular}{llrrr}
+\toprule
+Run & Integrity check & Attempts & Spend (USD) & Tokens \\
+\midrule
+1 & failed (SHA-256 mismatch on environment requirements) & 16 & 2.2478 & 2,508,414 \\
+2 & passed & 19 & 2.6293 & 3,434,066 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary of results}
+
+On the bundled test data, the 67\% intervals for held-out plp1 cover 0.859912 of cells against a nominal 0.77, and the calibration genes, an in-sample check, average 0.788688. The three computations A, B and C are identical per cell, and the comparison detects a changed CV seed in C. The pipeline reached this agreement only in its second run, after the first failed its integrity check.

@@ -1,0 +1,68 @@
+{
+ "scan_metadata": {
+  "repository": "TISSUE",
+  "paper": "TISSUE: uncertainty-calibrated prediction of single-cell spatial transcriptomics improves downstream analyses (Nat Methods 2024)",
+  "scan_date": "2026-11-16",
+  "commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf",
+  "files_evaluated": 4,
+  "files_included": 2,
+  "success": true,
+  "explanation": "No notebooks; README tutorials and test.py are the runnable sources. Filter empty (no restriction)."
+ },
+ "tutorials": [
+  {
+   "path": "test.py",
+   "title": "TISSUE basic functionality test (upstream)",
+   "module": "tissue_upstream",
+   "suggested_tools": [
+    {
+     "tool_name": "tissue_predict_spatial_gene_expression",
+     "source_section": "test.py: load_paired_datasets/preprocess_data/predict_gene_expression; README Tutorial 1",
+     "description": "Predict held-out gene expression in spatial data from paired scRNAseq (spage/knn/tangram) with cross-validated leave-one-out predictions.",
+     "primary_input": "Spatial counts, locations, scRNAseq counts text files (tests/data) and target genes",
+     "outputs": "AnnData with obsm predicted_expression and combined_loo_expression (exported as tables)",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_calibrate_prediction_intervals",
+     "source_section": "test.py: build_spatial_graph/conformalize_spatial_uncertainty/conformalize_prediction_interval; README Tutorial 1",
+     "description": "Build spatial graph, compute cell-centric variability and calibration scores, produce calibrated prediction intervals.",
+     "primary_input": "AnnData with predicted expression (output of prediction) plus alpha_level, graph params",
+     "outputs": "obsm {method}_predicted_expression_lo/_hi interval tables, calibration scores",
+     "applicable_to_new_data": true
+    }
+   ]
+  },
+  {
+   "path": "README.md",
+   "title": "TISSUE README tutorials (downstream)",
+   "module": "tissue_downstream",
+   "suggested_tools": [
+    {
+     "tool_name": "tissue_test_differential_expression_multiple_imputation",
+     "source_section": "test.py: multiple_imputation_testing; README downstream tutorial",
+     "description": "Multiple-imputation t-test (or wilcoxon) of predicted gene expression between conditions using TISSUE score distributions.",
+     "primary_input": "Calibrated AnnData, condition column in obs, group1/group2",
+     "outputs": "per-gene p-values / statistics table",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_filter_uncertain_cells_pca",
+     "source_section": "test.py: detect_uncertain_cells and filtered_PCA; README downstream tutorial",
+     "description": "Detect high-uncertainty cells (otsu or proportion, optional stratification) and compute PCA on filtered cells.",
+     "primary_input": "Calibrated AnnData with interval obsm, imp_method, proportion",
+     "outputs": "kept cell indices and PCA embedding",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_compute_weighted_pca",
+     "source_section": "README: tissue.downstream.weighted_PCA",
+     "description": "Weighted PCA using inverse prediction-interval width weights (wpca).",
+     "primary_input": "Calibrated AnnData, imp_method, n_components",
+     "outputs": "PCA embedding (and weights)",
+     "applicable_to_new_data": true
+    }
+   ]
+  }
+ ]
+}

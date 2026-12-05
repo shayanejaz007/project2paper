@@ -1,0 +1,4 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\.venv\Scripts\python.exe' 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\workflows/../presets/project2paper/scripts/p2p.py' run-check ablation_local_flag_vs_live
+[exit 0]
+experiment ablation_local_flag_vs_live: 11 metric(s) recorded with log
+

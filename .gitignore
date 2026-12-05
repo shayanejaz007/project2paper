@@ -1,0 +1,23 @@
+# environments, caches, local settings
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.env
+tools/tectonic/
+/dist/
+
+# your own runs go under runs/ and are not tracked; the runs shipped with the repository are
+runs/*
+!runs/*.ps1
+!runs/*.txt
+!runs/tissue/
+!runs/tissue-run2/
+!runs/tissue-report/
+!runs/tissue-report-v2/
+!runs/sfl-paper/
+!runs/computeid/
+runs/*/tmp/
+runs/*/*-env/
+runs/*/repo/
+runs/*/experiments/data/

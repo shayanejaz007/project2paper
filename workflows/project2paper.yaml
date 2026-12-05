@@ -1,0 +1,478 @@
+# project2paper: a team of specialist agents writes a research paper about a project.
+#
+#   project2paper run -p runs/my-paper --set project=/path/to/your/project \
+#       --set notes="what you think the contribution is" --set venue="NeurIPS workshop, 4 pages"
+#
+# Built on the Paper2Agent pattern (one fresh agent per job, exclusive file ownership, independent
+# checkers, hard gates). Each part of the paper has its own agent:
+#
+#   intake         shell copies the project in  ->  scout studies it and writes the project brief
+#   research       literature_researcher x N topics (parallel)  ||  experiment_planner  ->  library + refs.bib
+#                  >> AUTHOR APPROVAL 1: the experiment plan, before anything is run
+#   experiments    experiment_runner x M experiments (parallel)  ->  analyst writes the evidence file
+#                  >> AUTHOR APPROVAL 2: the results and findings, before the paper is written from them
+#   outline        editor fixes thesis, contributions, terminology and per-section plans
+#   draft_core     related_work_writer || method_writer || results_writer
+#   draft_frame    introduction_writer || discussion_writer         (read the core sections first)
+#   draft_summary  conclusion_writer -> abstract_writer             (abstract and final title come last)
+#   review         fact_checker || peer_reviewer (neither wrote anything)  ->  per-section revision plan
+#   revise         reviser x sections with issues (parallel)
+#   polish         style_editor reads the whole paper: one voice, no repetition, no defensive hedging
+#   final_check    final_checker (fresh): resolves issues, citations and numbers must pass
+#   assemble       typesetter builds main.tex / PDF  ->  report + zip
+#
+# What the program (not a model) enforces:
+#   * citations: only papers returned by OpenAlex/arXiv or supplied in your .bib can be cited
+#   * numbers:   every decimal, percentage and count >= 100 must trace to recorded evidence
+#   * sections:  LaTeX lint, no placeholders, minimum substance, figures exist, enough distinct citations,
+#                no text about how the paper was produced, no pile-up of defensive disclaimers
+#   * independence: checkers are different agents and sessions from every writer
+#
+# Give different jobs to different models, for example:
+#   --model peer_reviewer=openai:MODEL --model results_writer=anthropic:MODEL
+
+name: project2paper
+description: >
+  Write a research paper about a project with specialist agents (literature, experiments, one writer
+  per section, independent fact-check and peer review), with program-checked citations and numbers.
+
+vars:
+  project: {required: true, help: "folder or git URL of the project the paper is about"}
+  name: {default: "${project|stem}", help: "short name used for the output package"}
+  notes: {default: "", help: "your own words on what the contribution is and what to emphasise"}
+  venue: {default: "a general computer-science venue, about 8 pages", help: "target venue and length"}
+  authors: {default: "Anonymous", help: "author line for the title block (LaTeX)"}
+  experiments: {default: run, help: "run = agents run experiments from the project; existing = only use results you already have; none = no empirical claims"}
+  experiment_minutes: {default: 20, help: "time limit per experiment"}
+  approve: {default: ask, help: "ask = the author approves the experiment plan before anything runs, and the results before the paper is written; auto = no stops (unattended runs)"}
+  max_experiments: {default: 6}
+  results_dir: {default: "", help: "folder with results/logs you already have"}
+  bib: {default: "", help: "your own .bib file; its entries are always citable"}
+  sources: {default: "", help: "comma-separated outputs of earlier paper2skill / paper2mcp / paper2agent runs to draw on"}
+  lit_search: {default: "on", help: "on = search OpenAlex and arXiv; off = cite only from your .bib"}
+  max_topics: {default: 6, help: "maximum literature topics (one researcher each)"}
+  lit_per_query: {default: 8}
+  template: {default: "", help: "your venue's LaTeX template (see presets/project2paper/template.tex)"}
+  ai_disclosure: {default: "true", help: "include a short 'Use of AI assistance' paragraph"}
+  contact_email: {default: "", help: "optional email sent to OpenAlex for its faster 'polite pool'"}
+  model: {default: "", help: "model for every agent (default: your provider's default)"}
+  p2p: "${workflow_dir}/../presets/project2paper"
+  check: "'${python}' '${workflow_dir}/../presets/project2paper/scripts/p2p.py'"
+
+max_parallel: 4
+
+# Typical cost of one assignment, measured on a small project with a small, fast model. The scale
+# turns it into the range shown by `project2paper plan`, `estimate` and at the start of a run.
+estimate:
+  scale: {time: [0.8, 4.0], tokens: [0.8, 3.0]}
+  note: >-
+    Small projects on a fast model sit near the low end; large projects, online literature search,
+    long experiments and slower, larger models sit toward the high end.
+
+preamble: |
+  ## project2paper
+  Run folder (your working directory): ${project_root}
+  The project under study is copied to project/ (read it; never modify it). Other source material is
+  under sources/ (see sources/manifest.json).
+  Target venue: ${venue}
+  Experiment mode: ${experiments} (limit ${experiment_minutes} minutes per experiment)
+  Literature search: ${lit_search} (off = only the references already registered can be cited; see ./p2p lit-list)
+  Author's notes: ${notes}
+  Helper: ./p2p   (deterministic checks and literature search; run from the run folder)
+  Shared files: brief/project_brief.md, brief/brief.json, literature/library.json, literature/notes/,
+  experiments/plan.json, experiments/evidence.json, paper/outline.json, paper/sections/*.tex
+
+agent_defaults:
+  model: "${model}"
+  tools: [Read, Write, Edit, Bash, Glob, Grep]
+  permission_mode: bypassPermissions
+  max_turns: 100
+
+agents:
+  shell: {kind: shell, role: coordinator, description: "Deterministic steps (intake, merges, packaging)"}
+
+  scout:
+    role: scout
+    description: Studies the project and writes the brief everyone works from.
+    system_prompt_file: ["${p2p}/roles/scout.md", "${p2p}/roles/rules.md"]
+  literature_researcher:
+    role: researcher
+    description: Finds and reads real published work on one topic.
+    system_prompt_file: ["${p2p}/roles/literature_researcher.md", "${p2p}/roles/rules.md"]
+  experiment_planner:
+    role: planner
+    description: Decides which experiments the paper's claims need.
+    system_prompt_file: ["${p2p}/roles/experiment_planner.md", "${p2p}/roles/rules.md"]
+  experiment_runner:
+    role: experimenter
+    description: Runs one experiment and records the raw result.
+    max_turns: 150
+    system_prompt_file: ["${p2p}/roles/experiment_runner.md", "${p2p}/roles/rules.md"]
+  analyst:
+    role: analyst
+    description: Turns raw results into the evidence file, tables and figures.
+    system_prompt_file: ["${p2p}/roles/analyst.md", "${p2p}/roles/rules.md"]
+  editor:
+    role: editor
+    description: "Plans the paper: thesis, contributions, terminology, section plans."
+    system_prompt_file: ["${p2p}/roles/editor.md", "${p2p}/roles/rules.md"]
+
+  related_work_writer:
+    role: writer
+    description: Writes the related-work section from the literature library.
+    system_prompt_file: ["${p2p}/roles/writer_common.md", "${p2p}/roles/related_work_writer.md", "${p2p}/roles/rules.md"]
+  method_writer:
+    role: writer
+    description: Writes the method / system-design section from the code.
+    system_prompt_file: ["${p2p}/roles/writer_common.md", "${p2p}/roles/method_writer.md", "${p2p}/roles/rules.md"]
+  results_writer:
+    role: writer
+    description: Writes the experiments section from the evidence file only.
+    system_prompt_file: ["${p2p}/roles/writer_common.md", "${p2p}/roles/results_writer.md", "${p2p}/roles/rules.md"]
+  introduction_writer:
+    role: writer
+    description: Writes the introduction after the core sections exist.
+    system_prompt_file: ["${p2p}/roles/writer_common.md", "${p2p}/roles/introduction_writer.md", "${p2p}/roles/rules.md"]
+  discussion_writer:
+    role: writer
+    description: Writes discussion and limitations.
+    system_prompt_file: ["${p2p}/roles/writer_common.md", "${p2p}/roles/discussion_writer.md", "${p2p}/roles/rules.md"]
+  conclusion_writer:
+    role: writer
+    description: Writes the conclusion.
+    system_prompt_file: ["${p2p}/roles/writer_common.md", "${p2p}/roles/conclusion_writer.md", "${p2p}/roles/rules.md"]
+  abstract_writer:
+    role: writer
+    description: Writes the abstract and final title last, from the finished sections.
+    system_prompt_file: ["${p2p}/roles/abstract_writer.md", "${p2p}/roles/rules.md"]
+
+  fact_checker:
+    role: fact_checker
+    description: Independent check of every number, claim and citation against the evidence.
+    system_prompt_file: ["${p2p}/roles/fact_checker.md", "${p2p}/roles/rules.md"]
+  peer_reviewer:
+    role: reviewer
+    description: Independent referee report, as a demanding reviewer would write it.
+    tools: [Read, Write, Glob, Grep]
+    system_prompt_file: ["${p2p}/roles/peer_reviewer.md", "${p2p}/roles/rules.md"]
+  reviser:
+    role: reviser
+    description: Resolves the issues raised for one section.
+    system_prompt_file: ["${p2p}/roles/reviser.md", "${p2p}/roles/rules.md"]
+  style_editor:
+    role: editor
+    description: Reads the whole paper and removes repetition, hedging and inconsistency without changing claims.
+    system_prompt_file: ["${p2p}/roles/style_editor.md", "${p2p}/roles/rules.md"]
+  final_checker:
+    role: final_checker
+    description: Fresh independent check that issues are resolved; may make minimal corrections.
+    system_prompt_file: ["${p2p}/roles/final_checker.md", "${p2p}/roles/rules.md"]
+  typesetter:
+    role: typesetter
+    description: Makes the LaTeX build without changing content.
+    system_prompt_file: ["${p2p}/roles/typesetter.md", "${p2p}/roles/rules.md"]
+
+stages:
+  # ------------------------------------------------------------------ 1
+  - id: intake
+    description: copy the project in, then study it
+    tasks:
+      - id: prepare
+        agent: shell
+        retries: 0
+        owns: [sources/manifest.json, p2p]
+        run: |
+          set -euo pipefail
+          printf '#!/usr/bin/env bash\nexec %q %q "$@"\n' "$P2P_python" "$P2P_p2p/scripts/p2p.py" > p2p
+          chmod +x p2p
+          ./p2p intake
+        expects: [sources/manifest.json, p2p]
+      - id: brief
+        estimate: {minutes: 1.2, input_tokens: 260000, output_tokens: 13000}
+        agent: scout
+        depends_on: [prepare]
+        owns: [brief]
+        expects: [brief/project_brief.md, brief/brief.json]
+        checks:
+          - {cmd: "${check} brief-check"}
+        prompt: |
+          Study the project in project/ and write brief/project_brief.md and brief/brief.json as your role
+          describes. Plan at most ${max_topics} literature topics (when literature search is off, run
+          ./p2p lit-list first and plan only topics those references can support). Take the author's notes into account, but
+          verify them against the project: the brief records what is true, not what is hoped.
+          Finish by running ./p2p brief-check.
+
+  # ------------------------------------------------------------------ 2
+  - id: research
+    description: one literature researcher per topic, in parallel with the experiment planner
+    tasks:
+      - id: literature
+        estimate: {minutes: 1.5, input_tokens: 450000, output_tokens: 10000, fanout: 5}
+        agent: literature_researcher
+        foreach: {file: brief/brief.json, path: lit_topics, key: id}
+        retries: 2
+        on_failure: exclude
+        exclude_kind: topic
+        owns: ["literature/notes/${key}.md", "literature/selected/${key}.json", "literature/found/${key}.json"]
+        report: "literature/reports/${key}.json"
+        checks:
+          - {cmd: "${check} lit-check --topic ${key}"}
+        prompt: |
+          Your topic id is `${key}`: ${item.title}
+          Why the paper needs it: ${item.why}
+          Suggested queries: ${item.queries|json}
+          Use `--topic ${key}` on every ./p2p literature command. Write literature/notes/${key}.md and
+          literature/selected/${key}.json, then run ./p2p lit-check --topic ${key}.
+      - id: library
+        agent: shell
+        depends_on: [literature]
+        retries: 0
+        owns: [literature/library.json, paper/refs.bib]
+        run: ./p2p lit-merge
+        expects: [literature/library.json, paper/refs.bib]
+      - id: plan_experiments
+        estimate: {minutes: 0.7, input_tokens: 220000, output_tokens: 6000}
+        agent: experiment_planner
+        owns: [experiments/plan.json]
+        expects: [experiments/plan.json]
+        checks:
+          - {cmd: "${check} plan-check"}
+        prompt: |
+          Plan the evidence for this paper in mode `${experiments}`: at most ${max_experiments} experiments
+          of at most ${experiment_minutes} minutes each. Write experiments/plan.json and run ./p2p plan-check.
+          The author reviews and approves this plan before anything is run, so make each procedure
+          specific (settings, seeds, sizes) and do not execute the project's code yourself.
+    approval:
+      id: experiment_plan
+      title: experiment plan
+      question: "Approve this plan? Nothing is run until you do."
+      when: {json: experiments/plan.json, where: experiments, nonempty: true}
+      files: [experiments/plan.json]
+      show: "${check} plan-show"
+      redo: plan_experiments
+
+  # ------------------------------------------------------------------ 3
+  - id: experiments
+    description: one runner per experiment; failed experiments are recorded as not run
+    max_parallel: 2   # experiments compete for the same GPU, CPU and memory
+    tasks:
+      - id: run_experiment
+        estimate: {minutes: 1.0, input_tokens: 220000, output_tokens: 7000, fanout: 3, max_minutes: "${experiment_minutes}"}
+        agent: experiment_runner
+        foreach: {file: experiments/plan.json, path: experiments, key: id, allow_empty: true}
+        retries: 1
+        on_failure: exclude
+        exclude_kind: experiment
+        owns: ["experiments/runs/${key}"]
+        report: "experiments/reports/${key}.json"
+        checks:
+          - {cmd: "${check} run-check ${key}"}
+        prompt: |
+          Run experiment `${key}` (${item.kind}): ${item.question}
+          Procedure: ${item.procedure}
+          Starting command: ${item.command}
+          Metric: ${item.metric}
+          Time limit: ${experiment_minutes} minutes. Work in experiments/runs/${key}/, write result.json and
+          log.txt there, then run ./p2p run-check ${key}.
+      - id: analyze
+        estimate: {minutes: 1.5, input_tokens: 620000, output_tokens: 20000}
+        agent: analyst
+        depends_on: [run_experiment]
+        owns: [experiments/evidence.json, experiments/summary.md, experiments/analysis, paper/figures]
+        expects: [experiments/evidence.json, experiments/summary.md]
+        checks:
+          - {cmd: "${check} evidence-check"}
+        prompt: |
+          Build experiments/evidence.json and experiments/summary.md from the completed runs and the
+          existing evidence in the plan. Keep analysis scripts in experiments/analysis/ and figures in
+          paper/figures/. Finish by running ./p2p evidence-check. The author reviews summary.md and the
+          evidence before the paper is written from them.
+    approval:
+      id: results
+      title: results and findings
+      question: "May the paper be written from these results and findings?"
+      when: {json: experiments/evidence.json, where: findings, nonempty: true}
+      files: [experiments/evidence.json, experiments/summary.md]
+      show: "${check} results-show"
+      redo: analyze
+
+  # ------------------------------------------------------------------ 4
+  - id: outline
+    tasks:
+      - id: plan_paper
+        estimate: {minutes: 0.9, input_tokens: 200000, output_tokens: 11000}
+        agent: editor
+        owns: [paper/outline.json, paper/meta.json]
+        expects: [paper/outline.json, paper/meta.json]
+        checks:
+          - {json: paper/outline.json, where: thesis, nonempty: true}
+          - {json: paper/outline.json, where: sections.experiments.points, nonempty: true}
+          - {json: paper/meta.json, where: title, nonempty: true}
+        prompt: |
+          Plan the paper for: ${venue}. Write paper/outline.json and paper/meta.json as your role describes.
+
+  # ------------------------------------------------------------------ 5
+  - id: draft_core
+    description: the three evidence-bearing sections, written in parallel by different agents
+    tasks:
+      - id: write_related_work
+        estimate: {minutes: 0.5, input_tokens: 160000, output_tokens: 5000}
+        agent: related_work_writer
+        owns: [paper/sections/related_work.tex]
+        checks: [{cmd: "${check} section-check related_work"}]
+        prompt: "Your section id is `related_work`. Write paper/sections/related_work.tex."
+      - id: write_method
+        estimate: {minutes: 0.5, input_tokens: 230000, output_tokens: 5000}
+        agent: method_writer
+        owns: [paper/sections/method.tex]
+        checks: [{cmd: "${check} section-check method"}]
+        prompt: "Your section id is `method`. Write paper/sections/method.tex."
+      - id: write_experiments
+        estimate: {minutes: 0.9, input_tokens: 390000, output_tokens: 11000}
+        agent: results_writer
+        owns: [paper/sections/experiments.tex]
+        checks: [{cmd: "${check} section-check experiments"}]
+        prompt: "Your section id is `experiments`. Write paper/sections/experiments.tex."
+
+  # ------------------------------------------------------------------ 6
+  - id: draft_frame
+    description: sections that frame the core, written after it exists
+    tasks:
+      - id: write_introduction
+        estimate: {minutes: 0.5, input_tokens: 140000, output_tokens: 4500}
+        agent: introduction_writer
+        owns: [paper/sections/introduction.tex]
+        checks: [{cmd: "${check} section-check introduction"}]
+        prompt: "Your section id is `introduction`. Write paper/sections/introduction.tex."
+      - id: write_discussion
+        estimate: {minutes: 0.7, input_tokens: 245000, output_tokens: 8000}
+        agent: discussion_writer
+        owns: [paper/sections/discussion.tex]
+        checks: [{cmd: "${check} section-check discussion"}]
+        prompt: "Your section id is `discussion`. Write paper/sections/discussion.tex."
+
+  # ------------------------------------------------------------------ 7
+  - id: draft_summary
+    description: conclusion, then the abstract and final title, from the finished sections
+    tasks:
+      - id: write_conclusion
+        estimate: {minutes: 0.3, input_tokens: 140000, output_tokens: 3000}
+        agent: conclusion_writer
+        owns: [paper/sections/conclusion.tex]
+        checks: [{cmd: "${check} section-check conclusion"}]
+        prompt: "Your section id is `conclusion`. Write paper/sections/conclusion.tex."
+      - id: write_abstract
+        estimate: {minutes: 0.4, input_tokens: 270000, output_tokens: 5000}
+        agent: abstract_writer
+        depends_on: [write_conclusion]
+        owns: [paper/sections/abstract.tex, paper/meta.json]
+        checks: [{cmd: "${check} section-check abstract"}]
+        prompt: "Write paper/sections/abstract.tex and set the final title in paper/meta.json."
+    gates:
+      - {cmd: "${check} cite-check"}
+
+  # ------------------------------------------------------------------ 8
+  - id: review
+    description: two independent reviews by agents that wrote nothing
+    tasks:
+      - id: fact_check
+        estimate: {minutes: 1.6, input_tokens: 620000, output_tokens: 23000}
+        agent: fact_checker
+        independent_from: [write_related_work, write_method, write_experiments, write_introduction,
+                           write_discussion, write_conclusion, write_abstract]
+        owns: [review/fact_check.json]
+        checks:
+          - {json: review/fact_check.json, where: issues}
+        prompt: |
+          Fact-check the draft in paper/sections/ and write review/fact_check.json.
+      - id: peer_review
+        estimate: {minutes: 1.1, input_tokens: 270000, output_tokens: 15000}
+        agent: peer_reviewer
+        independent_from: [write_related_work, write_method, write_experiments, write_introduction,
+                           write_discussion, write_conclusion, write_abstract]
+        owns: [review/peer_review.json]
+        checks:
+          - {json: review/peer_review.json, where: recommendation, nonempty: true}
+          - {json: review/peer_review.json, where: weaknesses}
+        prompt: |
+          Review the draft in paper/sections/ for: ${venue}. Write review/peer_review.json.
+      - id: revision_plan
+        agent: shell
+        depends_on: [fact_check, peer_review]
+        retries: 0
+        owns: [review/revision_plan.json]
+        run: ./p2p revision-plan
+        expects: [review/revision_plan.json]
+
+  # ------------------------------------------------------------------ 9
+  - id: revise
+    description: one reviser per section that has issues
+    tasks:
+      - id: revise
+        estimate: {minutes: 0.4, input_tokens: 110000, output_tokens: 3500, fanout: 5}
+        agent: reviser
+        foreach: {file: review/revision_plan.json, path: sections, key: id, allow_empty: true}
+        owns: ["paper/sections/${key}.tex", "review/revisions/${key}.json"]
+        expects: ["review/revisions/${key}.json"]
+        checks: [{cmd: "${check} section-check ${key}"}]
+        prompt: |
+          Your section id is `${key}`. Resolve its issues from review/revision_plan.json:
+          ${item.issues|json}
+
+  # ------------------------------------------------------------------ 10
+  - id: polish
+    description: one editor reads the whole paper and makes it read as a single piece
+    tasks:
+      - id: polish
+        estimate: {minutes: 1.5, input_tokens: 450000, output_tokens: 15000}
+        agent: style_editor
+        owns: [paper/sections, review/style_edit.json]
+        expects: [review/style_edit.json]
+        checks:
+          - {cmd: "${check} section-check abstract introduction related_work method experiments discussion conclusion"}
+          - {cmd: "${check} cite-check"}
+        prompt: |
+          Read the whole paper and edit paper/sections/*.tex so it reads as one coherent, non-repetitive,
+          confident piece, within the limits of your role. Run ./p2p numbers before you start and again when
+          you finish: your edits must not add any unmatched number. Write review/style_edit.json.
+
+  # ------------------------------------------------------------------ 11
+  - id: final_check
+    description: a fresh checker confirms the fixes; citations and numbers must pass the program checks
+    tasks:
+      - id: final_check
+        estimate: {minutes: 1.0, input_tokens: 590000, output_tokens: 13500}
+        agent: final_checker
+        independent_from: [write_related_work, write_method, write_experiments, write_introduction,
+                           write_discussion, write_conclusion, write_abstract, revise, polish]
+        retries: 3
+        owns: [paper/sections, review/final_check.json, review/derived_numbers.json]
+        checks:
+          - {json: review/final_check.json, where: pass, equals: true}
+          - {cmd: "${check} cite-check"}
+          - {cmd: "${check} numbers --strict"}
+          - {cmd: "${check} section-check abstract introduction related_work method experiments discussion conclusion"}
+        prompt: |
+          Carry out the final check and write review/final_check.json.
+
+  # ------------------------------------------------------------------ 12
+  - id: assemble
+    description: build the paper and package it
+    tasks:
+      - id: typeset
+        estimate: {minutes: 0.3, input_tokens: 60000, output_tokens: 1000}
+        agent: typesetter
+        retries: 3
+        owns: [paper/sections, paper/main.tex, paper/main.pdf, paper/build.json]
+        expects: [paper/main.tex]
+        checks:
+          - {cmd: "${check} assemble", timeout: 900}
+        prompt: |
+          Run ./p2p assemble and fix LaTeX syntax problems until it succeeds.
+      - id: package
+        agent: shell
+        depends_on: [typeset]
+        retries: 0
+        owns: [reports/paper-report.md, dist]
+        run: ./p2p numbers --strict && ./p2p cite-check && ./p2p report
+        expects: [reports/paper-report.md]

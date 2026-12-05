@@ -1,0 +1,25 @@
+{
+ "topic": "hardware_attestation",
+ "queries": [
+  "remote attestation TPM",
+  "GPU confidential computing attestation",
+  "hardware root of trust device identity",
+  "NVIDIA H100 confidential computing",
+  "remote attestation survey"
+ ],
+ "selected": [
+  "banks2021remote",
+  "tan2011tpm",
+  "wagner2024dds",
+  "emran2025tpm",
+  "frazelle2019securing",
+  "sisinni2026hardware",
+  "oktenli2026blade",
+  "volos2018graviton",
+  "dhanuskodi2023creating",
+  "gu2025blueprint",
+  "mohan2024securing",
+  "zhu2024confidential"
+ ],
+ "note": "Notes mention extra keys (fu2016tpm, wagner2020establishing, nyman2014citizen, deng2022strongbox, yang2026implement, delignatlavaud2025transparent, chrapek2025confidential) that are registered but not in selected."
+}

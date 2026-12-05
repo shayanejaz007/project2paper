@@ -1,0 +1,2 @@
+(3405, 31) (1000, 32)
+{'shape': [3405, 31], 'rna_shape': [1000, 32], 'pearson': 0.3096940521625915, 'coverage': 0.8599118942731278, 'mean_width': 7.578434488134711, 'obsm_keys': ['spatial', 'spage_predicted_expression', 'spage_predicted_expression_uncertainty', 'spage_predicted_expression_score', 'spage_predicted_expression_error', 'spage_predicted_expression_groups', 'spage_predicted_expression_lo', 'spage_predicted_expression_hi']}

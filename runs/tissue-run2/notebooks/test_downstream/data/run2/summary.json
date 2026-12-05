@@ -1,0 +1,27 @@
+{
+ "mi_return": "['spage_A_B_tstat', 'spage_A_B_pvalue', 'spage_A_B_varw', 'spage_A_B_varb', 'spage_A_B_poolmean']",
+ "uns_keys": [
+  "conf_genes_used",
+  "target_genes_used",
+  "spatial_neighbors",
+  "spage_predicted_expression_kg",
+  "spage_predicted_expression_kc",
+  "alpha",
+  "spage_A_B_tstat",
+  "spage_A_B_pvalue",
+  "spage_A_B_varw",
+  "spage_A_B_varb",
+  "spage_A_B_poolmean"
+ ],
+ "weighted_pca_error": null,
+ "pc_keys": [
+  "spage_predicted_expression_PC15_",
+  "spage_predicted_expression_PC5_"
+ ],
+ "n_keep_detect": 2938,
+ "n_keep_filtered": 2938,
+ "shape": [
+  3405,
+  31
+ ]
+}

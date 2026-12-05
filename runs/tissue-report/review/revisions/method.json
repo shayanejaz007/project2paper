@@ -1,0 +1,5 @@
+{"section":"method","actions":[
+{"issue":"six tools count","action":"fixed","detail":"Replaced with 'further tools'; named the two tools used."},
+{"issue":"names project2paper","action":"fixed","detail":"Now 'a workflow adapted from Paper2Agent'."},
+{"issue":"file ownership inconsistent","action":"fixed","detail":"Method states ownership was declared but not enforced in run 1 and enforced in run 2; integrity check described as hash mismatch that does not name the editing stage. Attribution of the edit to a later stage in related_work/discussion belongs to those sections."},
+{"issue":"reproducibility details incomplete","action":"fixed","detail":"Added tool names and call parameters, commit 2dd4bd2, seed 444 shared by A/B/C and the no-effect --seed; replaced the loose conformal paraphrase with a citation to Sun et al. B's parameters are stated as the README parameters; no tutorial notebook parameters beyond those are recorded. The reason SpaGE is deterministic was not documented in sources, so not added."}]}

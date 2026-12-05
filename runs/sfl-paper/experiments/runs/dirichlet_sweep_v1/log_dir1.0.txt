@@ -1,0 +1,18 @@
+device cuda NVIDIA GeForce RTX 3080 torch 2.14.1+cu126
+client sizes {0: 3902, 1: 5192, 2: 5152, 3: 5896, 4: 6035, 5: 3859, 6: 3897, 7: 4977, 8: 3759, 9: 7331}
+label dist {0: [322, 56, 969, 581, 184, 452, 180, 267, 787, 104], 1: [376, 1151, 837, 38, 1206, 349, 540, 4, 594, 97], 2: [204, 1267, 114, 1343, 32, 511, 846, 488, 143, 204], 3: [91, 836, 74, 258, 952, 1563, 859, 117, 783, 363], 4: [62, 298, 437, 1431, 994, 48, 125, 1819, 365, 456], 5: [118, 438, 1180, 136, 521, 146, 355, 810, 123, 32], 6: [135, 152, 452, 145, 8, 471, 442, 315, 188, 1589], 7: [475, 44, 320, 144, 179, 201, 1149, 192, 393, 1880], 8: [82, 745, 207, 329, 397, 962, 151, 558, 201, 127], 9: [3135, 13, 410, 595, 527, 297, 353, 430, 1423, 148]}
+[v1] round 1/15 shard_mean=13.00 global=13.00 t=24s
+[v1] round 2/15 shard_mean=36.50 global=36.50 t=48s
+[v1] round 3/15 shard_mean=46.37 global=46.37 t=71s
+[v1] round 4/15 shard_mean=52.28 global=52.28 t=94s
+[v1] round 5/15 shard_mean=52.23 global=52.23 t=118s
+[v1] round 6/15 shard_mean=54.30 global=54.30 t=142s
+[v1] round 7/15 shard_mean=57.45 global=57.45 t=165s
+[v1] round 8/15 shard_mean=62.40 global=62.40 t=189s
+[v1] round 9/15 shard_mean=63.49 global=63.49 t=212s
+[v1] round 10/15 shard_mean=64.90 global=64.90 t=236s
+[v1] round 11/15 shard_mean=66.76 global=66.76 t=259s
+[v1] round 12/15 shard_mean=67.80 global=67.80 t=283s
+[v1] round 13/15 shard_mean=70.42 global=70.42 t=306s
+[v1] round 14/15 shard_mean=70.95 global=70.94 t=330s
+[v1] round 15/15 shard_mean=72.63 global=72.63 t=353s

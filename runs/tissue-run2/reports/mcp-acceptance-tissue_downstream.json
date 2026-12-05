@@ -1,0 +1,261 @@
+[
+ {
+  "name": "mi-reference",
+  "tool": "tissue_test_multiple_imputation",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "condition": "condition",
+   "group1": "A",
+   "group2": "B",
+   "n_imputations": 2,
+   "seed": 0
+  },
+  "required_inputs": [
+   "adata_path",
+   "condition",
+   "group1",
+   "group2"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "num_genes": 32,
+   "n_imputations": 2,
+   "uns_keys": [
+    "spage_A_B_tstat",
+    "spage_A_B_pvalue",
+    "spage_A_B_varw",
+    "spage_A_B_varb",
+    "spage_A_B_poolmean"
+   ]
+  },
+  "min_artifacts": 2,
+  "unique_artifacts": true
+ },
+ {
+  "name": "mi-repeat",
+  "tool": "tissue_test_multiple_imputation",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "condition": "condition",
+   "group1": "A",
+   "group2": "B",
+   "n_imputations": 2,
+   "seed": 0
+  },
+  "required_inputs": [
+   "adata_path",
+   "condition",
+   "group1",
+   "group2"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "num_genes": 32
+  },
+  "min_artifacts": 2,
+  "unique_artifacts": true
+ },
+ {
+  "name": "mi-bad-group",
+  "tool": "tissue_test_multiple_imputation",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "condition": "condition",
+   "group1": "Z",
+   "group2": "B",
+   "n_imputations": 2,
+   "seed": 0
+  },
+  "required_inputs": [
+   "adata_path",
+   "condition",
+   "group1",
+   "group2"
+  ],
+  "error_contains": "not found"
+ },
+ {
+  "name": "mi-bad-condition",
+  "tool": "tissue_test_multiple_imputation",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "condition": "nope",
+   "group1": "A",
+   "group2": "B",
+   "n_imputations": 2,
+   "seed": 0
+  },
+  "required_inputs": [
+   "adata_path",
+   "condition",
+   "group1",
+   "group2"
+  ],
+  "error_contains": "not in adata.obs"
+ },
+ {
+  "name": "detect-reference",
+  "tool": "tissue_detect_uncertain_cells",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "stratification_column": "condition"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "n_cells": 3405,
+   "n_kept": 2938,
+   "n_dropped": 467
+  },
+  "min_artifacts": 2,
+  "unique_artifacts": true
+ },
+ {
+  "name": "detect-repeat",
+  "tool": "tissue_detect_uncertain_cells",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "stratification_column": "condition"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "n_kept": 2938
+  },
+  "min_artifacts": 2,
+  "unique_artifacts": true
+ },
+ {
+  "name": "detect-bad-strat",
+  "tool": "tissue_detect_uncertain_cells",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "stratification_column": "nope"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "error_contains": "not in adata.obs"
+ },
+ {
+  "name": "fpca-reference",
+  "tool": "tissue_compute_filtered_pca",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "stratification_column": "condition"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "n_kept": 2938,
+   "pc_shape": [
+    3405,
+    15
+   ],
+   "obsm_key": "spage_predicted_expression_PC15_"
+  },
+  "min_artifacts": 3,
+  "unique_artifacts": true
+ },
+ {
+  "name": "fpca-repeat",
+  "tool": "tissue_compute_filtered_pca",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "stratification_column": "condition"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "n_kept": 2938
+  },
+  "min_artifacts": 3,
+  "unique_artifacts": true
+ },
+ {
+  "name": "fpca-bad-method",
+  "tool": "tissue_compute_filtered_pca",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "imp_method": "knn"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "error_contains": "missing"
+ },
+ {
+  "name": "wpca-reference",
+  "tool": "tissue_compute_weighted_pca",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "n_components": 5
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "pc_shape": [
+    3405,
+    5
+   ],
+   "obsm_key": "spage_predicted_expression_PC5_"
+  },
+  "min_artifacts": 3,
+  "unique_artifacts": true
+ },
+ {
+  "name": "wpca-repeat",
+  "tool": "tissue_compute_weighted_pca",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "n_components": 5
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "artifact_root": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+  "expected_subset": {
+   "pc_shape": [
+    3405,
+    5
+   ]
+  },
+  "min_artifacts": 3,
+  "unique_artifacts": true
+ },
+ {
+  "name": "wpca-bad-method",
+  "tool": "tissue_compute_weighted_pca",
+  "arguments": {
+   "adata_path": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/data/tissue_downstream/adata_final.h5ad",
+   "output_dir": "C:/Users/tariq/Downloads/project2paper-1.0.0/project2paper/runs/tissue-run2/tests/results/tissue_downstream/acceptance",
+   "imp_method": "knn"
+  },
+  "required_inputs": [
+   "adata_path"
+  ],
+  "error_contains": "missing"
+ }
+]

@@ -1,0 +1,122 @@
+{
+ "success": true,
+ "archive": "dist/TISSUE-mcp.zip",
+ "archive_sha256": "4ea9c096eb4d6f15ba1f7d3613dde3aadc3d1e0968e721885b7e3eaf260369a0",
+ "integrity_testzip": "ok",
+ "packaged_file_hashes": {
+  "TISSUE-mcp/USAGE.md": "9cb3078a6734f959f4b8e0ecfe306b70ddffcbfebee35764128d5618b4a9da2f",
+  "TISSUE-mcp/repo/TISSUE/LICENSE": "9fdd0b78a8e56875ba0a76ba9bd252fef66dd70360059f11b9c999adc36c80e0",
+  "TISSUE-mcp/repo/TISSUE/README.md": "e97d648651f7687332e7421af1980e4f90f9b19937618e90cfdcb1d333693a8d",
+  "TISSUE-mcp/repo/TISSUE/pyproject.toml": "5fc8b649c3d2bce24a82b488e69bcc05b0a143c5276f7c72db1590c49bcb18c8",
+  "TISSUE-mcp/repo/TISSUE/tissue/__init__.py": "59b7bfeb69ab76009ec6c9b2ea3638c5c156b84a09cb6b9a41aaa79f50c13ba3",
+  "TISSUE-mcp/repo/TISSUE/tissue/downstream.py": "675a835d8c3be7b814a9e0557358476ff296a4600647eb1b2cd06989b6b3e597",
+  "TISSUE-mcp/repo/TISSUE/tissue/experiments.py": "994440ff5bb32d2f098fc08972514001e5e56bd4ec077bc8ea284a3b15ed0a10",
+  "TISSUE-mcp/repo/TISSUE/tissue/main.py": "b922c6f2421fe9b4b76a99b37d15e9639bd6f851ecb8858927062c079bc73a5a",
+  "TISSUE-mcp/repo/TISSUE/tissue/utils.py": "08fb4fb0d2f96271a6e6252770b5e834ca69117c375fb0e6633ea11d509547f2",
+  "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/dimensionality_reduction.py": "47f5bb301685005d3854807f0cfc8a696c2988a8fdaebf75a97988bd60fe0e1c",
+  "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/main.py": "39dbc79ecb8e62332f3029f464c979be8d0c1f9fd983fbe16988d9a845a87018",
+  "TISSUE-mcp/repo/TISSUE/tissue/SpaGE/principal_vectors.py": "b7999b8f6c633db3725e92ffc2cb05dcd93027ebb9d907309b9a767743a4c145",
+  "TISSUE-mcp/src/TISSUE_mcp.py": "76deed55e33d16e326e30782312775e7b751bc2c0862720ae7c195d55df1387c",
+  "TISSUE-mcp/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TISSUE-mcp/src/requirements.txt": "6006ca3d90988090add6e28d245b82a24455251757aa5ad1373b972c8518e623",
+  "TISSUE-mcp/src/tools/tissue_downstream.py": "7733aa1a4cc3a57df80d86b6b2b0b7d150d1e70b6805a6a0f72965ead1095455",
+  "TISSUE-mcp/src/tools/tissue_upstream.py": "b646e5fc7ed68f7347aad03a356bac307e9844dfa68938d3d8d4c49959090ef9"
+ },
+ "extracted_files_match_archive": true,
+ "mismatches": [],
+ "extraction_location": "tmp/delivery-check/extracted copy/TISSUE-mcp",
+ "interpreter": {
+  "python": "CPython 3.11.17 (MSC v.1944 64 bit)",
+  "venv": "tmp/delivery-check/extracted copy/TISSUE-mcp/.venv",
+  "tissue_import_origin": ".venv/Lib/site-packages/tissue (installed from bundled ./repo/TISSUE)",
+  "launched_with": "-I, PYTHONPATH unset"
+ },
+ "install": {
+  "command": "uv venv --python 3.11 .venv; uv pip install -r src/requirements.txt (from package root)",
+  "exit_code": 0,
+  "uv_pip_check": "All installed packages are compatible (189 packages)",
+  "log": "tmp/delivery-check/install.log"
+ },
+ "verification": {
+  "command": "verify_mcp_server.py --server src/TISSUE_mcp.py --expected reports/expected-mcp-tools.json --cases tmp/delivery-check/cases.json --require-all-tools",
+  "report": "tmp/delivery-check/verify-report.json",
+  "log": "tmp/delivery-check/verify.log",
+  "cases_checked": 13
+ },
+ "cases": [
+  {
+   "name": "tissue-predict-reference",
+   "tool": "tissue_predict_spatial_gene_expression",
+   "success": true
+  },
+  {
+   "name": "tissue-predict-repeat",
+   "tool": "tissue_predict_spatial_gene_expression",
+   "success": true
+  },
+  {
+   "name": "tissue-predict-missing-gene",
+   "tool": "tissue_predict_spatial_gene_expression",
+   "success": true
+  },
+  {
+   "name": "tissue-calibrate-reference",
+   "tool": "tissue_calibrate_prediction_intervals",
+   "success": true
+  },
+  {
+   "name": "tissue-calibrate-repeat",
+   "tool": "tissue_calibrate_prediction_intervals",
+   "success": true
+  },
+  {
+   "name": "tissue-calibrate-missing-file",
+   "tool": "tissue_calibrate_prediction_intervals",
+   "success": true
+  },
+  {
+   "name": "mi-ttest",
+   "tool": "tissue_test_differential_expression_multiple_imputation",
+   "success": true
+  },
+  {
+   "name": "mi-bad-group",
+   "tool": "tissue_test_differential_expression_multiple_imputation",
+   "success": true
+  },
+  {
+   "name": "mi-missing-file",
+   "tool": "tissue_test_differential_expression_multiple_imputation",
+   "success": true
+  },
+  {
+   "name": "fpca-fraction",
+   "tool": "tissue_filter_uncertain_cells_pca",
+   "success": true
+  },
+  {
+   "name": "fpca-bad-column",
+   "tool": "tissue_filter_uncertain_cells_pca",
+   "success": true
+  },
+  {
+   "name": "wpca-default",
+   "tool": "tissue_compute_weighted_pca",
+   "success": true
+  },
+  {
+   "name": "wpca-missing-method",
+   "tool": "tissue_compute_weighted_pca",
+   "success": true
+  }
+ ],
+ "output_files_produced": 28,
+ "limitations": [
+  "Tested only on Windows 11, CPython 3.11.17",
+  "Inputs copied from tests/data (kept outside ZIP) to tmp/delivery-check/inputs; only paths were rewritten",
+  "Verifier checks JSON subsets/artifact existence; numerical comparison with upstream relies on prior scientific verification reports",
+  "Small test data only; optional upstream methods not covered"
+ ],
+ "verifier_identity": "delivery_verifier (Claude Sonnet 5.5), independent of package authors"
+}

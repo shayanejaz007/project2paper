@@ -1,0 +1,69 @@
+# Paper2Agent (combined) — upstream skills/paper2agent/SKILL.md
+#
+# Paper + its code in one run: Paper2Skill and Paper2MCP run concurrently as two nested project2paper
+# runs with separate work directories, then the verified outputs are staged into
+#
+#   dist/<project>-agent/
+#   ├── skill/<paper-name>/
+#   └── mcp/<repository-name>-mcp/
+#
+# Give paper=..., repo_url=..., or both. If a requested component fails, the result is "partial".
+# Each nested run keeps its own ledger, so either one can be resumed or inspected on its own:
+#   project2paper status -p <project>/skill-work      project2paper status -p <project>/mcp-work
+
+name: paper2agent
+description: >
+  Turn a paper (PDF + supplements) and/or its code repository into a reviewed paper skill and a
+  tested MCP server, combined into one agent package.
+
+vars:
+  paper: {default: "", help: "comma-separated paper PDF/xlsx/... paths or URLs (enables Paper2Skill)"}
+  skill_name: {default: "paper", help: "identifier for the paper skill (<skill_name>-paper)"}
+  title: {default: ""}
+  main: {default: ""}
+  repo_url: {default: "", help: "code repository URL/path (enables Paper2MCP)"}
+  route: {default: auto}
+  tutorial_filter: {default: ""}
+  api_key_env: {default: ""}
+  model: {default: ""}
+  project_name: {default: "${skill_name}", help: "name of the combined dist/<project_name>-agent folder"}
+  af: "'${python}' -m project2paper"
+  helpers: "${workflow_dir}/../presets/helpers"
+
+agents:
+  shell: {kind: shell, role: coordinator}
+
+stages:
+  - id: components
+    description: Paper2Skill and Paper2MCP in parallel (nested runs; each has its own gates)
+    tasks:
+      - id: paper_skill
+        agent: shell
+        on_failure: continue
+        retries: 0
+        owns: [skill-work]
+        run: |
+          set -euo pipefail
+          if [ -z "$P2P_paper" ]; then echo "no paper given; skipping Paper2Skill"; exit 0; fi
+          ${af} run '${workflow_dir}/paper2skill.yaml' -p skill-work \
+            --set "paper=$P2P_paper" --set "skill_name=$P2P_skill_name" --set "title=$P2P_title" \
+            --set "main=$P2P_main" --set "input_base=$P2P_invocation_dir" --set "model=$P2P_model"
+      - id: code_mcp
+        agent: shell
+        on_failure: continue
+        retries: 0
+        owns: [mcp-work]
+        run: |
+          set -euo pipefail
+          if [ -z "$P2P_repo_url" ]; then echo "no repo_url given; skipping Paper2MCP"; exit 0; fi
+          ${af} run '${workflow_dir}/paper2mcp.yaml' -p mcp-work \
+            --set "repo_url=$P2P_repo_url" --set "route=$P2P_route" --set "tutorial_filter=$P2P_tutorial_filter" \
+            --set "api_key_env=$P2P_api_key_env" --set "model=$P2P_model"
+
+  - id: combine
+    tasks:
+      - id: stage_outputs
+        agent: shell
+        owns: ["dist/${project_name}-agent", reports/combined.json]
+        run: python3 '${helpers}/paper2agent_combine.py'
+        expects: [reports/combined.json]

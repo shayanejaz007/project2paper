@@ -1,0 +1,53 @@
+{
+  "working_title": "ComputeID: Passports for Devices, Workloads and AI Agents with Live Verification and Contextual Trust Scoring",
+  "one_sentence": "We describe the design of ComputeID's server-backed identity client, which unifies device, workload and agent passports with live per-call verification, contextual per-action trust scores and a trust graph with revocation-impact preview, and we evaluate its client-side behaviour and its limits.",
+  "paper_type": "system",
+  "problem": "GPUs, workloads and autonomous AI agents lack a common verifiable identity, bounded capability model, audit trail and revocation mechanism; naive SDKs can also give a false sense of security by checking only local state.",
+  "approach": "A thin Python client (computeid.py) over a hosted API that issues hybrid classical and post-quantum signed passports, performs live verification on every trust check, computes a contextual per-action Trust Score, models delegation in a trust graph, and previews revocation impact.",
+  "contributions": [
+    "A unified passport interface for devices, workloads and agents (register, verify, revoke) with capability checks and server-side action logging.",
+    "Live-verification design: no client-side trust state, so is_trusted and PassportOffice always re-verify against the server and fail loudly through a typed error.",
+    "A contextual per-action Trust Score with a trust-graph relationship dimension and a revocation-impact query.",
+    "A documented case study of moving from a local simulation (1.x) to a genuinely server-backed client (2.0.0), with an account of what the SDK does and does not guarantee."
+  ],
+  "facts": [
+    {"id": "f1", "statement": "The SDK is a single Python module of 381 lines", "value": 381, "source": "project/computeid.py"},
+    {"id": "f2", "statement": "Package version is 2.0.0 and it depends on requests>=2.28.0 with Python>=3.8", "value": "2.0.0", "source": "project/setup.py"},
+    {"id": "f3", "statement": "Default request timeout is 15 seconds", "value": 15, "source": "project/computeid.py"},
+    {"id": "f4", "statement": "The integration test file defines 15 tests in one class, requiring a live backend and COMPUTEID_TEST_API_KEY", "value": 15, "source": "project/tests/test_computeid.py"},
+    {"id": "f5", "statement": "Trust Score decision values are ALLOW, CONDITIONAL_ALLOW and DENY", "value": 3, "source": "project/README.md"},
+    {"id": "f6", "statement": "Trust Score covers five dimensions: identity, authority, integrity, evidence, relationship", "value": 5, "source": "project/CHANGELOG.md"},
+    {"id": "f7", "statement": "Three passport types: agent, device, workload", "value": 3, "source": "project/CHANGELOG.md"},
+    {"id": "f8", "statement": "Agent passports carry RSA-2048 and ML-DSA-65 (FIPS 204) signatures; device passports use ML-DSA-87", "value": "RSA-2048 + ML-DSA-65; ML-DSA-87", "source": "project/INTEGRATION.md"},
+    {"id": "f9", "statement": "The whitepaper names CRYSTALS-Dilithium3 and Kyber768 and a 60-second revocation propagation design goal", "value": 60, "source": "project/ComputeID-Whitepaper.pdf"},
+    {"id": "f10", "statement": "Versions before 2.0.0 were purely local in-memory simulations that made no network calls", "value": "1.x", "source": "project/CHANGELOG.md"},
+    {"id": "f11", "statement": "is_trusted requires signature_valid and pq_signature_valid true and status active, via a fresh GET each call", "value": true, "source": "project/computeid.py"},
+    {"id": "f12", "statement": "The committed dist artefact is version 1.1.0, older than the 2.0.0 source", "value": "1.1.0", "source": "project/dist/computeid_sdk-1.1.0.tar.gz"},
+    {"id": "f13", "statement": "The project is released under the MIT license; whitepaper is version 1.0 dated May 2026", "value": "MIT", "source": "project/LICENSE"}
+  ],
+  "lit_topics": [
+    {"id": "workload_identity", "title": "Workload and machine identity frameworks", "why": "Closest existing approaches to issuing verifiable identities to software and services (SPIFFE/SPIRE, X.509, DIDs and verifiable credentials).", "queries": ["SPIFFE SPIRE workload identity", "decentralized identifiers verifiable credentials", "machine identity certificate management"]},
+    {"id": "hardware_attestation", "title": "Remote attestation of hardware and GPUs", "why": "Device identity requires proof that hardware is genuine; compare with TPM and confidential-computing GPU attestation.", "queries": ["remote attestation TPM", "GPU confidential computing attestation", "hardware root of trust device identity"]},
+    {"id": "agent_identity_security", "title": "Identity, authorization and security for AI agents", "why": "Motivation and competing proposals for agent authentication, delegation and capability limits.", "queries": ["authentication authorization LLM agents identity", "AI agent security delegation capabilities", "agentic AI accountability audit"]},
+    {"id": "post_quantum_signatures", "title": "Post-quantum signatures and hybrid certificates", "why": "Justify ML-DSA/Dilithium plus RSA dual signing.", "queries": ["CRYSTALS-Dilithium digital signature", "hybrid post-quantum certificates migration", "ML-DSA FIPS 204"]},
+    {"id": "capability_trust_models", "title": "Capability-based access control and trust scoring", "why": "Ground per-action contextual trust scores, delegation graphs and revocation propagation.", "queries": ["capability-based security delegation", "trust management delegation graph revocation", "zero trust architecture continuous verification"]},
+    {"id": "tamper_evident_logs", "title": "Tamper-evident audit logs", "why": "Assess the claimed immutable audit trail against known append-only log designs.", "queries": ["tamper-evident logging", "certificate transparency Merkle log", "audit logging for AI systems"]}
+  ],
+  "measurable": [
+    "Client error mapping for 4xx/5xx/timeout/non-JSON responses against a local stdlib mock HTTP server, using the real requests code path (new script run with python; requests must be installed).",
+    "HTTP calls issued per is_trusted() and per PassportOffice.get_active_agents() as a function of tracked agents N, counted at the mock server.",
+    "Client overhead latency per call against a zero-delay mock server.",
+    "Static API-surface counts: lines, public methods, endpoints (grep on project/computeid.py).",
+    "Demonstration that is_trusted() returns False after a mock server revokes a passport and when only one of the two signature flags is valid.",
+    "Real-server latency and revocation-propagation time (needs computeid-backend and an API key; not available)."
+  ],
+  "risks": [
+    "The repo is a thin REST client; the cryptography, audit trail and Trust Score live in a closed backend and cannot be assessed.",
+    "The SDK does no signature checking itself and trusts server-supplied validity flags.",
+    "No hardware attestation, so the device-identity and GPU-fraud claims are unsupported by the code.",
+    "The audit trail is vendor-hosted, so its immutability is an assertion, not a demonstrated property.",
+    "Algorithm names are inconsistent across README, INTEGRATION.md and the whitepaper.",
+    "Tests need live infrastructure and no results are recorded; the whitepaper's 60 s revocation and compliance claims are unverified.",
+    "No comparison with SPIFFE, DIDs/VCs or attestation systems; single-vendor and centralised, so novelty is limited to integration and design."
+  ]
+}

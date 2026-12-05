@@ -1,0 +1,10 @@
+{
+ "section": "discussion",
+ "actions": [
+  {
+   "issue": "hypothesis paragraphs long, mixed labelling, overstated 'extends them'",
+   "action": "fixed",
+   "detail": "Replaced 'agrees/extends' with 'is consistent with'; added one statement that the three explanations are untested; shortened each to one or two sentences; dropped the li2023convergence citation."
+  }
+ ]
+}

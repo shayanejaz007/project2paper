@@ -1,0 +1,27 @@
+{
+ "route": "python",
+ "tutorials": [
+  {
+   "id": "readme_upstream",
+   "module": "tissue_upstream",
+   "source": "repo/TISSUE/README.md",
+   "title": "README Tutorials 1-2",
+   "tools": [
+    "tissue_predict_gene_expression",
+    "tissue_calibrate_prediction_intervals"
+   ]
+  },
+  {
+   "id": "test_downstream",
+   "module": "tissue_downstream",
+   "source": "repo/TISSUE/test.py",
+   "title": "test.py downstream (README Tutorials 3-6)",
+   "tools": [
+    "tissue_test_multiple_imputation",
+    "tissue_detect_uncertain_cells",
+    "tissue_compute_filtered_pca",
+    "tissue_compute_weighted_pca"
+   ]
+  }
+ ]
+}

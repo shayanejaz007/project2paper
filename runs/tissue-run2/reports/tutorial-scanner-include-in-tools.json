@@ -1,0 +1,76 @@
+{
+ "scan_metadata": {
+  "repository": "TISSUE",
+  "paper": "TISSUE: uncertainty-calibrated prediction of single-cell spatial transcriptomics improves downstream analyses (Nat Methods 2024)",
+  "commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf",
+  "scan_date": "2026-11-17",
+  "files_evaluated": 4,
+  "files_included": 2,
+  "success": true,
+  "explanation": "README tutorials 1-6 and test.py map to the public tissue.main / tissue.downstream API. No filter applied."
+ },
+ "tutorials": [
+  {
+   "path": "README.md",
+   "module": "tissue_upstream",
+   "title": "README Tutorials 1-2",
+   "suggested_tools": [
+    {
+     "tool_name": "tissue_predict_gene_expression",
+     "source_section": "Tutorial 1; tissue.main.load_paired_datasets/preprocess_data/predict_gene_expression",
+     "description": "Impute held-out genes in spatial data from paired scRNAseq (SpaGE default, knn) with cross-validation",
+     "primary_input": "spatial counts, locations and scRNAseq count text files (or h5ad); genes to predict; method; n_folds",
+     "outputs": "h5ad with obsm['<method>_predicted_expression']",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_calibrate_prediction_intervals",
+     "source_section": "Tutorial 2; build_spatial_graph, conformalize_spatial_uncertainty, conformalize_prediction_interval",
+     "description": "Build spatial graph, compute cell-centric variability/calibration scores and per-gene prediction intervals",
+     "primary_input": "h5ad with predicted expression obsm key; alpha_level; grouping params",
+     "outputs": "h5ad with _lo/_hi obsm intervals, optional wasserstein, CSV of PI widths",
+     "applicable_to_new_data": true
+    }
+   ]
+  },
+  {
+   "path": "test.py",
+   "module": "tissue_downstream",
+   "title": "test.py (README Tutorials 3-6 downstream)",
+   "suggested_tools": [
+    {
+     "tool_name": "tissue_test_multiple_imputation",
+     "source_section": "Tutorial 3; test.py 'Testing TISSUE multiple imputation t-test'; tissue.downstream.multiple_imputation_testing",
+     "description": "Hypothesis testing between two condition groups using multiple imputations",
+     "primary_input": "calibrated h5ad, obs condition column, group1/group2, n_imputations",
+     "outputs": "per-gene t-statistics and p-values table",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_detect_uncertain_cells",
+     "source_section": "Tutorial 4; tissue.downstream.detect_uncertain_cells",
+     "description": "Select confident cells to keep based on PI width matrix",
+     "primary_input": "h5ad with _hi/_lo intervals, proportion (float or 'otsu'), optional stratification column",
+     "outputs": "kept cell indices/names (CSV), filtered h5ad",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_compute_filtered_pca",
+     "source_section": "Tutorial 5; test.py 'filtered_PCA'; tissue.downstream.filtered_PCA",
+     "description": "PCA on TISSUE-filtered predicted expression",
+     "primary_input": "calibrated h5ad, method name, proportion, stratification, n_components",
+     "outputs": "PC matrix CSV, keep indices",
+     "applicable_to_new_data": true
+    },
+    {
+     "tool_name": "tissue_compute_weighted_pca",
+     "source_section": "Tutorial 6; tissue.downstream.weighted_PCA",
+     "description": "Weighted PCA (wpca) with weights from inverse PI width",
+     "primary_input": "calibrated h5ad, method name, weighting, binarize params, n_components",
+     "outputs": "PC matrix CSV",
+     "applicable_to_new_data": true
+    }
+   ]
+  }
+ ]
+}

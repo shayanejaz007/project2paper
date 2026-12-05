@@ -1,0 +1,103 @@
+{
+ "scan_metadata": {
+  "repository": "TISSUE",
+  "paper": "TISSUE: uncertainty-calibrated prediction of single-cell spatial transcriptomics improves downstream analyses (Nat Methods 2024)",
+  "scan_date": "2026-11-16",
+  "commit": "2dd4bd2f5fbb7edcd827c7bea3db8b4108f2e3bf",
+  "files_evaluated": 4,
+  "files_included": 2,
+  "success": true,
+  "explanation": "No notebooks; README tutorials and test.py are the runnable sources. Filter empty (no restriction)."
+ },
+ "tutorials": [
+  {
+   "path": "test.py",
+   "title": "TISSUE basic functionality test (upstream)",
+   "description": "TISSUE basic functionality test (upstream)",
+   "type": "script",
+   "include_in_tools": true,
+   "reason_for_include_or_exclude": "Runnable reference on tests/data."
+  },
+  {
+   "path": "README.md",
+   "title": "TISSUE README tutorials (downstream)",
+   "description": "TISSUE README tutorials (downstream)",
+   "type": "markdown",
+   "include_in_tools": true,
+   "reason_for_include_or_exclude": "Runnable reference on tests/data."
+  },
+  {
+   "path": "tissue/experiments.py",
+   "title": "tissue/experiments.py",
+   "description": "Benchmark scripts requiring intermediate datasets not in repo",
+   "type": "script",
+   "include_in_tools": false,
+   "reason_for_include_or_exclude": "Benchmark scripts requiring intermediate datasets not in repo"
+  },
+  {
+   "path": "tissue/utils.py",
+   "title": "tissue/utils.py",
+   "description": "Save/load helpers; internal",
+   "type": "script",
+   "include_in_tools": false,
+   "reason_for_include_or_exclude": "Save/load helpers; internal"
+  }
+ ],
+ "tool_review": [
+  {
+   "candidate": "tissue_predict_spatial_gene_expression",
+   "implementation": "test.py: load_paired_datasets/preprocess_data/predict_gene_expression; README Tutorial 1",
+   "verification": "test.py on tests/data; compare with direct upstream call",
+   "decision": "expose",
+   "owner": "tissue_upstream"
+  },
+  {
+   "candidate": "tissue_calibrate_prediction_intervals",
+   "implementation": "test.py: build_spatial_graph/conformalize_spatial_uncertainty/conformalize_prediction_interval; README Tutorial 1",
+   "verification": "test.py on tests/data; compare with direct upstream call",
+   "decision": "expose",
+   "owner": "tissue_upstream"
+  },
+  {
+   "candidate": "tissue_test_differential_expression_multiple_imputation",
+   "implementation": "test.py: multiple_imputation_testing; README downstream tutorial",
+   "verification": "test.py on tests/data; compare with direct upstream call",
+   "decision": "expose",
+   "owner": "tissue_downstream"
+  },
+  {
+   "candidate": "tissue_filter_uncertain_cells_pca",
+   "implementation": "test.py: detect_uncertain_cells and filtered_PCA; README downstream tutorial",
+   "verification": "test.py on tests/data; compare with direct upstream call",
+   "decision": "expose",
+   "owner": "tissue_downstream"
+  },
+  {
+   "candidate": "tissue_compute_weighted_pca",
+   "implementation": "README: tissue.downstream.weighted_PCA",
+   "verification": "test.py on tests/data; compare with direct upstream call",
+   "decision": "expose",
+   "owner": "tissue_downstream"
+  },
+  {
+   "candidate": "multiple_imputation_spatialde / gene_signature",
+   "decision": "defer",
+   "reason": "Need extra dependencies (SpatialDE) / signature dirs without test data"
+  },
+  {
+   "candidate": "tangram_impute/gimvi_impute",
+   "decision": "defer",
+   "reason": "Optional heavy dependencies; no test coverage"
+  },
+  {
+   "candidate": "load_paired_datasets, preprocess_data, build_spatial_graph",
+   "decision": "internal",
+   "reason": "Merged into prediction/calibration tools"
+  },
+  {
+   "candidate": "experiments.group_*",
+   "decision": "omit",
+   "reason": "Benchmark code needing external intermediates"
+  }
+ ]
+}

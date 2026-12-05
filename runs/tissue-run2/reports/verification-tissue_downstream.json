@@ -1,0 +1,66 @@
+{
+ "module": "tissue_downstream",
+ "verifier": "test_verifier (fresh, not implementer)",
+ "implementation_run": "implement[tissue_downstream] attempt 1",
+ "production_files": {
+  "src/tools/tissue_downstream.py": "86a00c56262701c41df9330192b937d888b16a80d6428c53229abc31670dffc5"
+ },
+ "implementation_hash_before_repair": "03b2583deb8d5cdb17707d6bfd4ce8903a45f8db95a6a351df1e0703913cded7",
+ "read_only_shared_dependencies": [
+  "repo/TISSUE (tissue.downstream)",
+  "notebooks/test_downstream/data/run1 reference artifacts"
+ ],
+ "source_call_review": "Each tool calls tissue.downstream.{multiple_imputation_testing,detect_uncertain_cells,filtered_PCA,weighted_PCA} directly; no scientific logic reimplemented. Wrapper only validates inputs, casts proportion/groups, assembles stats table from adata.uns keys, and writes artifacts.",
+ "scientific_comparisons": "All outputs compared to saved reference run1 (test.py/driver): MI tstat/pvalue/varw/varb/poolmean (rtol 1e-6), detect keep indices (2938/3405 exact), filtered PCA kept indices + PC15 matrix, weighted PCA weights (rtol 1e-9) + PC5 matrix; plus new direct upstream calls for changed tests (wilcoxon_*, swapped groups, symmetric, proportions 0.1/0.3, stratification, n_components, scale/normalize, weighting/pca_method/log_transform).",
+ "error_checks": "missing column/group/obsm/imp_method/file, invalid enum and proportion, oversized n_components all raise MCP tool errors; input h5ad hash unchanged; repeated calls produce disjoint artifact dirs.",
+ "repairs": [
+  {
+   "attempt": 1,
+   "issue": "Optional (str|None) params output_dir and stratification_column lacked a top-level schema description because Annotated string metadata is dropped for unions",
+   "fix": "Changed to `str | None = Field(None, description=...)` in src/tools/tissue_downstream.py; verified all params described via test_all_tools_param_descriptions"
+  },
+  {
+   "attempt": 1,
+   "issue": "Test-side only: reference detect_keep.npy stores obs names as strings; CSV index/cell read as ints",
+   "fix": "test comparisons cast types; no tolerance relaxed"
+  }
+ ],
+ "commands": [
+  {
+   "cmd": "TISSUE-env/Scripts/python -m pytest tests/code/tissue_downstream -q",
+   "exit": 0,
+   "result": "25 passed",
+   "log": "tests/logs/tissue_downstream/pytest_final.log"
+  },
+  {
+   "cmd": "verify_mcp_server.py --server tests/data/tissue_downstream/stdio_server.py --expected tests/results/tissue_downstream/expected.json --cases reports/mcp-acceptance-tissue_downstream.json --require-all-tools",
+   "exit": 0,
+   "result": "13 cases succeeded over real stdio",
+   "log": "tests/logs/tissue_downstream/mcp_verify.log",
+   "report": "tests/results/tissue_downstream/mcp_report.json"
+  }
+ ],
+ "test_files": {
+  "tests/code/tissue_downstream/conftest.py": "d55882cb20cb0309da958ae3f9d0e7cc28df912b361fc0a4a9312effdf0c527f",
+  "tests/code/tissue_downstream/test_tissue_compute_filtered_pca.py": "53e106280836384312dae5bd05d7e8ea022df2711d166c701e03adabbf8755ba",
+  "tests/code/tissue_downstream/test_tissue_compute_weighted_pca.py": "b0876683d78b560f33a9d3410761901a2465ccd59451d8eec14ecb34c68cd41e",
+  "tests/code/tissue_downstream/test_tissue_detect_uncertain_cells.py": "05d910973898a8336d83a330057ee2062311b9f5caaaa67ed9dda0d3b7411348",
+  "tests/code/tissue_downstream/test_tissue_test_multiple_imputation.py": "b5aba15c0aab3d2009b0b9735de7042c47c59a311cd9158780a32cc26d184b06"
+ },
+ "test_totals": {
+  "passed": 25,
+  "failed": 0
+ },
+ "attempts_per_tool": {
+  "tissue_test_multiple_imputation": 1,
+  "tissue_detect_uncertain_cells": 1,
+  "tissue_compute_filtered_pca": 1,
+  "tissue_compute_weighted_pca": 1
+ },
+ "exclusions": [],
+ "limitations": [
+  "Fixture is a single small dataset (3405 cells x 31 genes) from the TISSUE tests data; MI uses 2 imputations as in test.py.",
+  "log_transform with default weighting yielded weights identical to reference (upstream behavior), so only direct-upstream equality was asserted there.",
+  "Stdio check used a thin launcher tests/data/tissue_downstream/stdio_server.py; final server packaging belongs to coordinator."
+ ]
+}

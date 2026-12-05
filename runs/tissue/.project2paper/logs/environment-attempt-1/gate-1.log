@@ -1,0 +1,4 @@
+$ 'C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue/TISSUE-env/Scripts/python' -c 'import fastmcp, sys; print(sys.version)'
+[exit 0]
+3.11.17 (main, Oct  9 2026, 15:19:27) [MSC v.1944 64 bit (AMD64)]
+

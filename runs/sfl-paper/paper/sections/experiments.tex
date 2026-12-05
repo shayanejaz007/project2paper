@@ -1,0 +1,157 @@
+\section{Experiments and Results}
+\label{sec:experiments}
+
+The experiments answer five questions. Q1: does the code implement the model split, the partitions and the algorithms correctly and reproducibly? Q2: how skewed is the repository split compared with IID and Dirichlet label partitions? Q3: how do FL, SL, SFL-V1 and SFL-V2 compare on IID data over three seeds? Q4: how do they compare on the repository split, and is that comparison stable across seeds? Q5: how do Dirichlet label skew and the number of local epochs change the SFL results?
+
+\subsection{Setup}
+All runs use CIFAR-10 \citep{krizhevsky2009learning} with ResNet18 \citep{he2015deep}, simulated in a single process on one NVIDIA RTX 3080 (10 GB) with CUDA PyTorch. Every training run uses the same reduced budget: 10 clients, 15 rounds, 1 local epoch, SGD with learning rate 0.01 and momentum 0.9. The budget is identical for FL \citep{mcmahan2016communication}, SL \citep{vepakomma2018split}, SFL-V1 and SFL-V2 \citep{thapa2022splitfed}, and replaces the repository's hard-coded 200 rounds and 5 local epochs. The main comparison runs all four algorithms on the repository split and on an IID split with seeds 1234, 1 and 2. The Dirichlet sweep (Dirichlet partitions with $\alpha \in \{0.1, 0.5, 1.0\}$, plus IID) covers SFL-V1 and SFL-V2 only, and the local-epoch test (1 versus 2 epochs on the repository split) also covers these two; both use seed 1234 only. FL and SL were not run in the sweep. Wall-clock times are not reported because the GPU was shared between runs.
+
+Accuracy is the global test accuracy on the 10000 CIFAR-10 test images after round 15 unless stated as best round. Best-round accuracy is the maximum over the 15 rounds; because the round is chosen on the test set, it is optimistically biased and serves only as a sign of instability. Across seeds we report the mean and the sample standard deviation ($n-1$). For each partition we compute the mean per-client total-variation distance to uniform label frequencies (TV), the mean number of classes holding at least 1\% of a client's samples, and the client size range. The correctness tests are a separate script that checks the code directly.
+
+\subsection{Q1: correctness of the code}
+The client-side and server-side models compose to the full ResNet18 exactly, and 16 of 17 correctness checks pass (Table~\ref{tab:checks}). The maximum absolute logit difference between the composed model and the full ResNet18 is 0.0 for both the repository classes and the harness. Every one of the 50000 training indices appears exactly once in the repository split, the IID partition and each Dirichlet partition. The repository classes default to 100 output classes although CIFAR-10 has 10; the harness uses 10, and the shape tests pass for both.
+
+The one failing check demands bit-exact equality of FedAvg over identical models, which differs by at most $5.96\times 10^{-8}$ in a parameter. This is floating-point rounding of the average: FedAvg of two different models matches their manual mean with a maximum difference of 0.0. For determinism we ran each algorithm twice with the same seed for one round. The maximum absolute difference in accuracy and in weights is 0.0 for FL, SL, SFL-V1 and SFL-V2. The accuracy of these one-round runs was 10.0\%, so the test establishes identical weights, not trained-model behaviour.
+
+\begin{table}[t]
+\centering
+\caption{Correctness checks, grouped: 17 run, 16 passed. The single failure is bit-exact equality of FedAvg over identical models, which differs by $5.96\times 10^{-8}$ (float rounding).}
+\label{tab:checks}
+\small
+\begin{tabular}{lcc}
+\toprule
+Check group & Checks & Passed \\
+\midrule
+Split equals full ResNet18 (repository classes, harness) & 2 & 2 \\
+Output shapes (repository classes, harness) & 2 & 2 \\
+Partition is an exact cover (repository, IID, Dirichlet 0.1, 0.5, 1.0) & 5 & 5 \\
+Repository file structure and label counts & 2 & 2 \\
+FedAvg (identical models; mean of two models) & 2 & 1 \\
+Determinism with the same seed (FL, SL, SFL-V1, SFL-V2) & 4 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2: partition heterogeneity}
+The repository split is about as skewed as a Dirichlet partition with $\alpha = 0.1$ (Table~\ref{tab:partitions}, Figure~\ref{fig:heat}). Its mean TV is 0.7163 against 0.6927 for Dirichlet 0.1, and a client holds on average 3.7 classes with at least 1\% of its samples against 3.9. TV falls to 0.4493 for Dirichlet 0.5, 0.363 for Dirichlet 1.0 and 0.01738 for IID, where every client holds all 10 classes. The repository split also has unequal client sizes, from 1384 to 8920 samples, whereas every IID client has 5000.
+
+\begin{table}[t]
+\centering
+\caption{Partition heterogeneity (10 clients, seed 1234). All partitions cover 50000 unique indices. The repository split has a TV close to Dirichlet 0.1 and far above Dirichlet 1.0 and IID.}
+\label{tab:partitions}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Partition & Mean TV & Classes $\geq$1\% & Min size & Max size \\
+\midrule
+Repository (cifar0.1.txt) & 0.7163 & 3.7 & 1384 & 8920 \\
+Dirichlet 0.1 & 0.6927 & 3.9 & 963 & 10189 \\
+Dirichlet 0.5 & 0.4493 & 8.1 & 3399 & 7712 \\
+Dirichlet 1.0 & 0.363 & 9.2 & 3759 & 7331 \\
+IID & 0.01738 & 10.0 & 5000 & 5000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.32\linewidth}\centering\small (a)\\\includegraphics[width=\linewidth]{figures/heatmap_repo.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering\small (b)\\\includegraphics[width=\linewidth]{figures/heatmap_dir0.1.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering\small (c)\\\includegraphics[width=\linewidth]{figures/heatmap_dir0.5.png}\end{minipage}\\[4pt]
+\begin{minipage}[t]{0.32\linewidth}\centering\small (d)\\\includegraphics[width=\linewidth]{figures/heatmap_dir1.0.png}\end{minipage}\hspace{0.04\linewidth}
+\begin{minipage}[t]{0.32\linewidth}\centering\small (e)\\\includegraphics[width=\linewidth]{figures/heatmap_iid.png}\end{minipage}
+\caption{Per-client label distribution heatmaps: (a) repository split, (b) Dirichlet 0.1, (c) Dirichlet 0.5, (d) Dirichlet 1.0, (e) IID. Panels (a) and (b) concentrate each client on a few classes, while (d) and (e) spread every client over most classes.}
+\label{fig:heat}
+\end{figure}
+
+\subsection{Q3: four algorithms on IID data}
+On IID data all four algorithms learn, and SL is highest in every seed (Table~\ref{tab:final}, Figure~\ref{fig:curves}). The FL sanity check passes: FL reaches 75.94\% at seed 1234, far above the 10\% chance level. The 3-seed mean final accuracy is 76.18\% for FL, 86.34\% for SL, 77.49\% for SFL-V1 and 76.51\% for SFL-V2, with standard deviations of 1.5, 0.81, 0.54 and 0.62 (Table~\ref{tab:mean}). SL exceeds SFL-V1 by 8.85 points, a lead several times the seed standard deviations and the only separated difference on IID data. SFL-V1 exceeds SFL-V2 by 0.98 points, and FL (76.18\%) and SFL-V2 (76.51\%) differ by less than their standard deviations, so FL, SFL-V1 and SFL-V2 are within seed variation. These numbers describe 15 rounds, not converged accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Final-round global test accuracy (\%) per split and seed (15 rounds, 10 clients, 1 local epoch). On IID data SL is highest in every seed; on the repository split the leader changes with the seed.}
+\label{tab:final}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Split & Seed & FL & SL & SFL-V1 & SFL-V2 \\
+\midrule
+Repository & 1234 & 16.38 & 10.0 & 13.25 & 15.26 \\
+Repository & 1 & 12.54 & 10.34 & 25.02 & 13.39 \\
+Repository & 2 & 30.0 & 13.12 & 14.64 & 9.99 \\
+IID & 1234 & 75.94 & 86.82 & 77.27 & 76.28 \\
+IID & 1 & 77.78 & 85.4 & 77.1 & 76.04 \\
+IID & 2 & 74.81 & 86.79 & 78.1 & 77.21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Final global test accuracy (\%), mean $\pm$ sample standard deviation over seeds 1234, 1 and 2. The IID-minus-repository gap in mean accuracy at this budget is 56.54 points for FL, 59.85 for SFL-V1 and 63.63 for SFL-V2.}
+\label{tab:mean}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Split & FL & SL & SFL-V1 & SFL-V2 \\
+\midrule
+Repository & 19.64 $\pm$ 9.18 & 11.15 $\pm$ 1.71 & 17.64 $\pm$ 6.43 & 12.88 $\pm$ 2.67 \\
+IID & 76.18 $\pm$ 1.5 & 86.34 $\pm$ 0.81 & 77.49 $\pm$ 0.54 & 76.51 $\pm$ 0.62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/curves_main}
+\caption{Global test accuracy per round, mean and one standard deviation over seeds 1234, 1 and 2, for the four algorithms on the IID and repository splits. IID curves are smooth and ordered; repository curves oscillate and overlap.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Q4: four algorithms on the repository split}
+At 15 rounds and 1 local epoch, all four algorithms stay close to chance on the repository split, and they cannot be ranked (Tables~\ref{tab:final} and~\ref{tab:mean}). Mean final accuracy is 19.64\% for FL, 11.15\% for SL, 17.64\% for SFL-V1 and 12.88\% for SFL-V2, with standard deviations of 9.18, 1.71, 6.43 and 2.67. Many individual runs end at or near the 10\% chance level: SL is 10.0\% at seed 1234 and SFL-V2 is 9.99\% at seed 2. The IID-minus-repository gaps in mean accuracy (56.54 points for FL, 59.85 for SFL-V1, 63.63 for SFL-V2) are therefore specific to this budget; they compare trained IID models with runs that have mostly not yet learned, and are not a converged cost of heterogeneity. The best algorithm changes with the seed: SFL-V1 reaches 25.02\% at seed 1, FL reaches 30.0\% at seed 2, and SFL-V2 is highest at seed 1234 among the SFL variants but lowest at seed 2. The standard deviations are as large as the differences between algorithm means. The runs are unstable rather than converged: accuracy oscillates strongly from round to round (Figure~\ref{fig:curves}), and at seed 1234 the best-round accuracy of FL is 30.84\% and of SFL-V1 30.19\%, against final values of 16.38\% and 13.25\%.
+
+\subsection{Q5: Dirichlet sweep and local epochs}
+In the single-seed sweep, accuracy of both SFL variants falls as Dirichlet skew grows, and SFL-V1 is above SFL-V2 at each of the three alphas (Table~\ref{tab:dir}, Figure~\ref{fig:sweep}). SFL-V1 reaches 72.63\% at $\alpha = 1.0$, 66.91\% at $\alpha = 0.5$ and 27.76\% at $\alpha = 0.1$, against 77.27\% on IID. SFL-V2 reaches 50.03\%, 47.05\% and 15.09\%, against 76.28\% on IID. The SFL-V1 lead over SFL-V2 is 22.6 points at $\alpha = 1.0$, 19.86 at $\alpha = 0.5$ and 12.67 at $\alpha = 0.1$. Each alpha is one run on one partition draw, so the V1/V2 ordering is a single-draw observation. It is not confirmed on the repository split, where SFL-V2 is above SFL-V1 at seed 1234 (15.26\% against 13.25\%) and the 3-seed means are 17.64\% for SFL-V1 and 12.88\% for SFL-V2 with standard deviations of 6.43 and 2.67. Matching label statistics also did not give matching accuracy: the repository split and Dirichlet 0.1 have close TV and class counts (Table~\ref{tab:partitions}), yet SFL-V1 scores 27.76\% on Dirichlet 0.1 and 13.25\% on the repository split at the same seed. At this budget, partition statistics do not predict accuracy at the level of individual runs.
+
+\begin{table}[t]
+\centering
+\caption{Heterogeneity sweep: final global test accuracy (\%) of SFL-V1 and SFL-V2 on Dirichlet partitions, seed 1234, 15 rounds, 1 local epoch. The IID column is the main IID run. Both variants decline with skew; SFL-V1 is higher at each alpha in this single-seed sweep.}
+\label{tab:dir}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Algorithm & $\alpha = 0.1$ & $\alpha = 0.5$ & $\alpha = 1.0$ & IID \\
+\midrule
+SFL-V1 & 27.76 & 66.91 & 72.63 & 77.27 \\
+SFL-V2 & 15.09 & 47.05 & 50.03 & 76.28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/dirichlet_sweep}
+\caption{Final test accuracy of SFL-V1 and SFL-V2 versus Dirichlet concentration, seed 1234; the dotted line is 10\% chance.}
+\label{fig:sweep}
+\end{figure}
+
+In the local-epoch test (Table~\ref{tab:epochs}), 2 local epochs gave higher final accuracy than 1 for both SFL variants on the repository split at seed 1234. This is one seed on a split where the seed-to-seed standard deviation of the 1-epoch runs is 6.43 and 2.67 points (Table~\ref{tab:mean}), so the differences are of the same size as seed variation and do not show a reliable effect.
+
+\begin{table}[t]
+\centering
+\caption{Local epochs 1 versus 2 on the repository split (seed 1234, 15 rounds): final and best-round accuracy (\%). Single seed.}
+\label{tab:epochs}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Final, 1 epoch & Final, 2 epochs & Difference & Best, 1 epoch & Best, 2 epochs \\
+\midrule
+SFL-V1 & 13.25 & 16.53 & 3.28 & 30.19 & 34.48 \\
+SFL-V2 & 15.26 & 21.0 & 5.74 & 15.39 & 21.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary of results}
+The measurements establish three things. The code is correct at the level tested: the split reproduces the full network exactly, partitions are exact covers, and seeded runs reproduce identically, with one averaging check failing at float rounding. On IID data SL is ahead by about 9 points at 15 rounds (86.34\% against 77.49\% for SFL-V1 and 76.51\% for SFL-V2), while FL, SFL-V1 and SFL-V2 are within seed variation. On the repository split all four algorithms stay close to chance at this budget with unstable curves, so the IID gaps of 56.54 to 63.63 points are budget-specific and the algorithms cannot be ranked from three seeds. In the single-seed Dirichlet sweep both SFL variants lose accuracy as skew grows, and SFL-V1 is above SFL-V2 there, an ordering the repository split does not reproduce.

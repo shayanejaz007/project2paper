@@ -1,0 +1,3 @@
+$ test 'python' != r || test -s 'src/r_scripts/tissue_downstream.R'
+[exit 0]
+

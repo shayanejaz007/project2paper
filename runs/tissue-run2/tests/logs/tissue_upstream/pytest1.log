@@ -1,0 +1,417 @@
+C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFF.F..F.F.F...                                                          [100%]
+================================== FAILURES ===================================
+_________________________________ test_schema _________________________________
+
+    def test_schema():
+        from fastmcp import Client
+        from tissue_upstream import tissue_upstream_mcp
+    
+        async def go():
+            async with Client(tissue_upstream_mcp) as c:
+                return {t.name: t for t in await c.list_tools()}
+        t = asyncio.run(go())["tissue_calibrate_prediction_intervals"]
+        assert t.inputSchema["required"] == ["adata_path"]
+>       assert all(p.get("description") for p in t.inputSchema["properties"].values())
+E       assert False
+E        +  where False = all(<generator object test_schema.<locals>.<genexpr> at 0x00000201FC535E70>)
+
+tests\code\tissue_upstream\test_tissue_calibrate_prediction_intervals.py:26: AssertionError
+______________________ test_matches_reference_intervals _______________________
+
+chain = ('C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue-run2\\tests\\results\\tissue_upstream\...spage_predicted_expression_score', 'spage_predicted_expression_error', 'spage_predicted_expression_groups', ...], ...})
+
+    def test_matches_reference_intervals(chain):
+        path, c = chain
+        assert {"message", "reference", "artifacts"} <= set(c) and len(c["artifacts"]) == 2
+        got = anndata.read_h5ad(c["artifacts"][0]["path"])
+        ref = anndata.read_h5ad(REF / "readme_upstream_result.h5ad")
+        assert set(got.obsm.keys()) == set(ref.obsm.keys())
+        for k in ref.obsm.keys():
+            a, b = got.obsm[k], ref.obsm[k]
+            if hasattr(b, "values"):
+                assert list(a.columns) == list(b.columns)
+                a, b = a.values, b.values
+            if np.asarray(b).dtype.kind in "fi":
+                np.testing.assert_allclose(np.asarray(a, float), np.asarray(b, float), rtol=1e-4, atol=1e-5, equal_nan=True, err_msg=k)
+        k = "spage_predicted_expression"
+        lo, hi = got.obsm[k + "_lo"]["plp1"].values, got.obsm[k + "_hi"]["plp1"].values
+        texp = np.load(REF / "target_expn.npy").flatten()
+        assert np.mean((texp >= lo) & (texp <= hi)) == pytest.approx(0.8599118942731278, abs=1e-3)
+>       assert c["mean_interval_width"] == pytest.approx(7.578434488134711, rel=1e-3)
+E       assert 13.061256654293592 == 7.578434488134711 ± 0.00757843
+E         
+E         comparison failed
+E         Obtained: 13.061256654293592
+E         Expected: 7.578434488134711 ± 0.00757843
+
+tests\code\tissue_upstream\test_tissue_calibrate_prediction_intervals.py:47: AssertionError
+----------------------------- Captured log setup ------------------------------
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING  matplotlib.style.core:core.py:213 In C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+_____________________________ test_csv_consistent _____________________________
+
+chain = ('C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue-run2\\tests\\results\\tissue_upstream\...spage_predicted_expression_score', 'spage_predicted_expression_error', 'spage_predicted_expression_groups', ...], ...})
+
+    def test_csv_consistent(chain):
+        _, c = chain
+        df = pd.read_csv(c["artifacts"][1]["path"])
+>       assert list(df.columns) == ["gene", "mean_interval_width"] and list(df.gene) == ["plp1"]
+E       AssertionError: assert (['gene', 'mea...terval_width'] == ['gene', 'mea...terval_width']
+E         
+E         Use -v to get more diff and ['plp1', 'ald..., 'hexb', ...] == ['plp1']
+E         
+E         Left contains 31 more items, first extra item: 'aldoc'
+E         Use -v to get more diff)
+
+tests\code\tissue_upstream\test_tissue_calibrate_prediction_intervals.py:53: AssertionError
+____________________ test_graph_method_vs_direct_upstream _____________________
+
+chain = ('C:\\Users\\tariq\\Downloads\\project2paper-1.0.0\\project2paper\\runs\\tissue-run2\\tests\\results\\tissue_upstream\...spage_predicted_expression_score', 'spage_predicted_expression_error', 'spage_predicted_expression_groups', ...], ...})
+
+    def test_graph_method_vs_direct_upstream(chain):
+        import tissue.main
+        path, _ = chain
+>       r = run(dict(adata_path=path, graph_method="knn", n_neighbors=10, output_dir=str(OUT / "knn")))
+
+tests\code\tissue_upstream\test_tissue_calibrate_prediction_intervals.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\code\tissue_upstream\test_tissue_calibrate_prediction_intervals.py:6: in run
+    return asyncio.run(call("tissue_calibrate_prediction_intervals", args, err))
+C:\Users\tariq\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\asyncio\runners.py:44: in run
+    return loop.run_until_complete(main)
+C:\Users\tariq\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\asyncio\base_events.py:649: in run_until_complete
+    return future.result()
+tests\code\tissue_upstream\conftest.py:29: in call
+    r = await c.call_tool(name, args)
+TISSUE-env\lib\site-packages\fastmcp\client\mixins\tools.py:336: in call_tool
+    return await self._parse_call_tool_result(
+TISSUE-env\lib\site-packages\fastmcp\client\mixins\tools.py:272: in _parse_call_tool_result
+    return await _parse_call_tool_result(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+name = 'tissue_calibrate_prediction_intervals'
+result = CallToolResult(meta={'io.modelcontextprotocol/serverInfo': {'name': 'tissue_upstream', 'version': '4.0.3'}}, content=[... method not recognized", annotations=None, meta=None)], structured_content=None, is_error=True, result_type='complete')
+tool_output_schemas = {}
+list_tools_fn = <bound method ClientSession.list_tools of <mcp.client.session.ClientSession object at 0x000002018C19F760>>
+client_name = 'Client-5788', raise_on_error = True
+
+    async def _parse_call_tool_result(
+        name: str,
+        result: mcp_types.CallToolResult,
+        tool_output_schemas: dict[str, dict[str, Any] | None],
+        list_tools_fn: Any,  # Callable[[], Awaitable[None]]
+        client_name: str | None = None,
+        raise_on_error: bool = False,
+    ) -> CallToolResult:
+        """Parse an mcp_types.CallToolResult into our CallToolResult dataclass.
+    
+        Args:
+            name: Tool name (for schema lookup)
+            result: Raw MCP protocol result
+            tool_output_schemas: Dictionary mapping tool names to their output schemas
+            list_tools_fn: Async function to refresh tool schemas if needed
+            client_name: Optional client name for logging
+            raise_on_error: Whether to raise ToolError on errors
+    
+        Returns:
+            CallToolResult: Parsed result with structured data
+        """
+        # Local import: CallToolResult is under TYPE_CHECKING at module level to
+        # avoid a circular import (client.client -> mixins.tools -> client.client),
+        # but we need the concrete class here to construct the return value.
+        from fastmcp.client.client import CallToolResult
+    
+        data = None
+        if result.is_error and raise_on_error:
+            if result.content and isinstance(result.content[0], mcp_types.TextContent):
+                msg = result.content[0].text
+            else:
+                msg = f"Tool '{name}' returned an error"
+>           raise ToolError(msg)
+E           fastmcp.exceptions.ToolError: Error calling tool 'tissue_calibrate_prediction_intervals': method not recognized
+
+TISSUE-env\lib\site-packages\fastmcp\client\mixins\tools.py:373: ToolError
+---------------------------- Captured stderr call -----------------------------
+[11/17/26 01:15:46] Error calling tool 'tissue_calibrate_prediction_intervals' 
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\server\server.py:1492 in call_tool                   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\base.py:440 in _run                            │
+                    │                                                         │
+                    │                 ... 9 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_upstream.py:89 in │
+                    │ tissue_calibrate_prediction_intervals                   │
+                    │                                                         │
+                    │    86 │   if predicted_key not in adata.obsm:           │
+                    │    87 │   │   raise ValueError(f"obsm key '{predicted_k │
+                    │       {list(adata.obsm.keys())}")                       │
+                    │    88 │   calib = adata.var_names                       │
+                    │ >  89 │   tissue.main.build_spatial_graph(adata, method │
+                    │    90 │   tissue.main.conformalize_spatial_uncertainty( │
+                    │       calib_genes=calib,                                │
+                    │    91 │   │   │   │   │   │   │   │   │   │   │   │     │
+                    │       k2=k2)                                            │
+                    │    92 │   tissue.main.conformalize_prediction_interval( │
+                    │       calib_genes=calib,                                │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\repo\TISSUE\tissue\main.py:238 in  │
+                    │ build_spatial_graph                                     │
+                    │                                                         │
+                    │    235 │   │   sq.gr.spatial_neighbors(adata, n_neighs= │
+                    │        coord_type="generic", set_diag=set_diag)         │
+                    │    236 │                                                │
+                    │    237 │   else:                                        │
+                    │ >  238 │   │   raise Exception ("method not recognized" │
+                    │    239 │                                                │
+                    │    240 │   # sanitize graph parameters stored in uns to │
+                    │    241 │   # - remove None/tuple entries (anndata >= 0. │
+                    │        encoding,                                        │
+                    └─────────────────────────────────────────────────────────┘
+                    Exception: method not recognized                           
+------------------------------ Captured log call ------------------------------
+ERROR    fastmcp.server.server:server.py:1541 Error calling tool 'tissue_calibrate_prediction_intervals'
+Traceback (most recent call last):
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\server\server.py", line 1492, in call_tool
+    return await tool._run(arguments or {})
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\tools\base.py", line 440, in _run
+    return await self.run(arguments)
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\tools\function_tool.py", line 389, in run
+    result = await self._run_body(
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\tools\function_tool.py", line 430, in _run_body
+    result = await self._execute(
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\tools\function_tool.py", line 477, in _execute
+    result = await call_sync_fn_in_threadpool(
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\utilities\async_utils.py", line 34, in call_sync_fn_in_threadpool
+    return await run_sync_in_threadpool(functools.partial(fn, *args, **kwargs))
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\pydantic\type_adapter.py", line 410, in validate_python
+    return self.validator.validate_python(
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\fastmcp\tools\function_tool.py", line 89, in wrapper
+    return fn(*args, **kwargs)
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\src\tools\tissue_upstream.py", line 89, in tissue_calibrate_prediction_intervals
+    tissue.main.build_spatial_graph(adata, method=graph_method, n_neighbors=n_neighbors)
+  File "C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\repo\TISSUE\tissue\main.py", line 238, in build_spatial_graph
+    raise Exception ("method not recognized")
+Exception: method not recognized
+________________________ test_schema_and_return_format ________________________
+
+    def test_schema_and_return_format():
+        from fastmcp import Client
+        from tissue_upstream import tissue_upstream_mcp
+    
+        async def go():
+            async with Client(tissue_upstream_mcp) as c:
+                return {t.name: t for t in await c.list_tools()}
+        t = asyncio.run(go())["tissue_predict_gene_expression"]
+        props = t.inputSchema["properties"]
+        assert set(t.inputSchema["required"]) == {"spatial_counts_path", "spatial_loc_path", "rnaseq_counts_path", "target_genes"}
+>       assert all(p.get("description") for p in props.values())
+E       assert False
+E        +  where False = all(<generator object test_schema_and_return_format.<locals>.<genexpr> at 0x000002018AF9F680>)
+
+tests\code\tissue_upstream\test_tissue_predict_gene_expression.py:24: AssertionError
+______________________ test_matches_reference_prediction ______________________
+
+pred = {'message': 'Predicted 1 gene(s) with spage for 3405 cells', 'reference': 'https://github.com/sunericd/TISSUE/blob/2dd...ue_upstream\\pred\\tissue_predict_27krn2tq\\predicted.h5ad'}], 'predicted_obsm_key': 'spage_predicted_expression', ...}
+
+    def test_matches_reference_prediction(pred):
+        got = anndata.read_h5ad(pred["artifacts"][0]["path"])
+        ref = anndata.read_h5ad(REF / "readme_upstream_result.h5ad")
+        k = "spage_predicted_expression"
+        assert got.shape == ref.shape == (3405, 31)
+        assert list(got.obs_names) == list(ref.obs_names) and list(got.var_names) == list(ref.var_names)
+>       assert list(got.obsm[k].columns) == list(ref.obsm[k].columns) == ["plp1"]
+E       AssertionError: assert ['plp1', 'ald..., 'hexb', ...] == ['plp1']
+E         
+E         Left contains 31 more items, first extra item: 'aldoc'
+E         Use -v to get more diff
+
+tests\code\tissue_upstream\test_tissue_predict_gene_expression.py:40: AssertionError
+______________ test_changed_target_and_method_vs_direct_upstream ______________
+
+    def test_changed_target_and_method_vs_direct_upstream():
+        import tissue.main
+        adata, rna = tissue.main.load_paired_datasets(str(D / "Spatial_count.txt"), str(D / "Locations.txt"), str(D / "scRNA_count.txt"))
+        adata.var_names = [x.lower() for x in adata.var_names]
+        rna.var_names = [x.lower() for x in rna.var_names]
+        tissue.main.preprocess_data(rna, standardize=False, normalize=True)
+        g = np.intersect1d(adata.var_names, rna.var_names)
+        tg = [x for x in g if x != "plp1"][0]
+        adata = adata[:, [x for x in g if x != tg]].copy()
+>       tissue.main.predict_gene_expression(adata, rna, [tg], method="knn", n_folds=5)
+
+tests\code\tissue_upstream\test_tissue_predict_gene_expression.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+spatial_adata = AnnData object with n_obs × n_vars = 3405 × 31
+    obsm: 'spatial'
+RNAseq_adata = AnnData object with n_obs × n_vars = 1000 × 32
+    uns: 'log1p'
+target_genes = ['acta2'], conf_genes = None, method = 'knn', n_folds = 5
+random_seed = 444, kwargs = {}
+
+    def predict_gene_expression (spatial_adata, RNAseq_adata,
+                                 target_genes, conf_genes=None,
+                                 method="spage", n_folds=None, random_seed=444, **kwargs):
+        '''
+        Leverages one of several methods to predict spatial gene expression from a paired spatial and scRNAseq dataset
+    
+        Parameters
+        ----------
+            spatial_adata [AnnData] = spatial data
+            RNAseq_adata [AnnData] = RNAseq data, RNAseq_adata.var_names should be superset of spatial_adata.var_names
+            target_genes [list of str] = genes to predict spatial expression for; must be a subset of RNAseq_adata.var_names
+            conf_genes [list of str] = genes in spatial_adata.var_names to use for confidence measures; Default is to use all genes in spatial_adata.var_names
+            method [str] = baseline imputation method
+                "knn" (uses average of k-nearest neighbors in RNAseq data on Harmony joint space)
+                "spage" (SpaGE imputation by Abdelaal et al., 2020)
+                "tangram" (Tangram cell positioning by Biancalani et al., 2021)
+                Others TBD
+            n_folds [None or int] = number of cv folds to use for conf_genes, cannot exceed number of conf_genes, None is keeping each gene in its own fold
+            random_seed [int] = used to see n_folds choice (defaults to 444)
+    
+        Returns
+        -------
+            Adds to adata the [numpy matrix]: spatial_adata.obsm["predicted_expression"], spatial_adata.obsm["combined_loo_expression"]
+                - matrix of predicted gene expressions (same number of rows as spatial_adata, columns are target_genes)
+        '''
+        # operate on copies so the caller's AnnData objects are not modified in place by
+        # the var_names handling below; results are written back to the callers at the end
+        spatial_orig = spatial_adata
+        RNAseq_orig = RNAseq_adata
+        spatial_adata = spatial_adata.copy()
+        RNAseq_adata = RNAseq_adata.copy()
+    
+        # change all genes to lower (on the copies)
+        target_genes = [t.lower() for t in target_genes]
+        spatial_adata.var_names = [v.lower() for v in spatial_adata.var_names]
+        RNAseq_adata.var_names = [v.lower() for v in RNAseq_adata.var_names]
+    
+        # drop duplicates if any (happens in Dataset14)
+        if RNAseq_adata.var_names.duplicated().sum() > 0:
+            RNAseq_adata = RNAseq_adata[:,~RNAseq_adata.var_names.duplicated()].copy()
+        if spatial_adata.var_names.duplicated().sum() > 0:
+            spatial_adata = spatial_adata[:,~spatial_adata.var_names.duplicated()].copy()
+    
+        # raise warning if any target_genes in spatial data already
+        if any(x in target_genes for x in spatial_adata.var_names):
+            warnings.warn("Some target_genes are already measured in the spatial_adata object!")
+    
+        # First pass over all genes using specified method
+        if method == "knn":
+>           predicted_expression_target = knn_impute(spatial_adata,RNAseq_adata,genes_to_predict=target_genes,**kwargs)
+E           TypeError: knn_impute() missing 1 required positional argument: 'n_neighbors'
+
+repo\TISSUE\tissue\main.py:327: TypeError
+============================== warnings summary ===============================
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_schema
+  C:\Users\tariq\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\abc.py:123: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+  
+  For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+  
+  For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+  
+    return _abc_subclasscheck(cls, subclass)
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_schema
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\tests\code\tissue_upstream\test_tissue_calibrate_prediction_intervals.py:25: FastMCPDeprecationWarning: Accessing `Tool.inputSchema` is deprecated; MCP SDK v2 renamed this field to `input_schema`. Update your code to read `.input_schema` instead.
+    assert t.inputSchema["required"] == ["adata_path"]
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\llvmlite\binding\ffi.py:175: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_return_dict
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_changed_target_and_method_vs_direct_upstream
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_n_pv_changes_result
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_inputs_unchanged_and_repeat_isolated
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_inputs_unchanged_and_repeat_isolated
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_errors
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\anndata\_core\anndata.py:183: ImplicitModificationWarning: Transforming to str index.
+    warnings.warn("Transforming to str index.", ImplicitModificationWarning)
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_return_dict
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_changed_target_and_method_vs_direct_upstream
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_n_pv_changes_result
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_inputs_unchanged_and_repeat_isolated
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_inputs_unchanged_and_repeat_isolated
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_errors
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\anndata\_core\anndata.py:933: UserWarning: 
+  AnnData expects .obs.index to contain strings, but got values like:
+      [0, 1, 2, 3, 4]
+  
+      Inferred to be: integer
+  
+    names = self._prep_dim_index(names, "obs")
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_return_dict
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_changed_target_and_method_vs_direct_upstream
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_n_pv_changes_result
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_inputs_unchanged_and_repeat_isolated
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_inputs_unchanged_and_repeat_isolated
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_errors
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\repo\TISSUE\tissue\main.py:80: FutureWarning: The 'delim_whitespace' keyword in pd.read_csv is deprecated and will be removed in a future version. Use ``sep='\s+'`` instead
+    locations = pd.read_csv(spatial_loc,header=0,delim_whitespace=True)
+
+tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py: 22 warnings
+tests/code/tissue_upstream/test_tissue_predict_gene_expression.py: 46 warnings
+  C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\numpy\core\fromnumeric.py:3755: FutureWarning: The behavior of DataFrame.var with axis=None is deprecated, in a future version this will reduce over both axes and return a scalar. To retain the old behavior, pass axis=0 (or do not pass axis)
+    return var(axis=axis, dtype=dtype, out=out, ddof=ddof, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_schema
+FAILED tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_matches_reference_intervals
+FAILED tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_csv_consistent
+FAILED tests/code/tissue_upstream/test_tissue_calibrate_prediction_intervals.py::test_graph_method_vs_direct_upstream
+FAILED tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_schema_and_return_format
+FAILED tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_matches_reference_prediction
+FAILED tests/code/tissue_upstream/test_tissue_predict_gene_expression.py::test_changed_target_and_method_vs_direct_upstream
+7 failed, 8 passed, 105 warnings in 133.93s (0:02:13)

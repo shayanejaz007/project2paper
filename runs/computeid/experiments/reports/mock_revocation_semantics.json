@@ -1,0 +1,16 @@
+{
+ "id": "mock_revocation_semantics",
+ "status": "completed",
+ "metrics": {
+  "state_cases_matching": 30,
+  "state_cases_total": 30,
+  "matrix_is_trusted_matching": 16,
+  "matrix_is_trusted_total": 16,
+  "http_requests_per_is_trusted_min": 1,
+  "http_requests_per_is_trusted_max": 1,
+  "repeated_calls": 10,
+  "repeated_calls_requests": 10
+ },
+ "summary": "All 30 cases matched expectations (all 16 matrix cases, including every case where either signature flag was false or status revoked, returned False except sig,pq true+active). Each is_trusted() performed exactly one GET .../verify; 10 repeated calls produced 10 requests, so no caching. The same AgentPassport object reflected an out-of-band server revoke, restoration and pq flag flip on the next call. This only shows the client logic against a mock; it does not test the real server's verification or the audit trail.",
+ "deviations": "Script lives in the run folder, not tmp/bench_client.py (ownership). The SDK has is_trusted() only for AgentPassport and PassportOffice; device/workload only have verify_*/revoke_* on the client, so those were checked by status, not is_trusted(). Mock is the author's own model of the server, not the live API. Summary line in log shows requests_per_is_trusted [0,1] and all_requests_match false only because one non-network case (reading the cached .status property, 0 requests) was mislabelled with expected 1 request; that case correctly makes 0 requests. All real is_trusted() calls made exactly 1 request."
+}

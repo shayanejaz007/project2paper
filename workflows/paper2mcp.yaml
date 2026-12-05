@@ -1,0 +1,458 @@
+# Paper2MCP replication (Python, R and CLI routes) — github.com/jmiao24/Paper2Agent, skills/paper2agent/paper2mcp
+#
+# Maps the upstream skill 1:1 onto project2paper:
+#   upstream stage                                project2paper stage(s)          specialist agents
+#   0 source/workspace setup + language routing   source_setup                 shell + coordinator
+#   1 environment & tool selection                environment_and_selection    environment_manager || tutorial_scanner
+#   2 source execution & reference results        reference_execution          tutorial_executor  x N tutorials (parallel)
+#   3 implementation, then independent verifier   implementation, verification tool_implementer x M modules, then test_verifier x M (fresh)
+#   4 MCP integration                             mcp_integration              coordinator
+#   5 runtime installation validation             runtime_validation           coordinator
+#   6 documentation & ZIP delivery                delivery                     coordinator + delivery_verifier
+#
+# Routes (upstream references/language-routing.md): stage 0 detects python | r | cli and writes
+# .pipeline/language.json; the route is exported as ${route} and every specialist is rebuilt with the
+# upstream shared role file + that route's role file. Force a route with --set route=r (or cli).
+#   python: src/tools/<module>.py calling the library API
+#   r:      src/tools/<module>.py + src/r_scripts/<module>.R pair, isolated renv runtime in r-runtime/
+#   cli:    one shared module src/tools/cli_wrapper.py (one implementer, one verifier)
+#
+# Role instructions, stage prompts and gate scripts are the upstream files, vendored
+# unchanged under presets/paper2mcp (MIT, Copyright (c) 2025 Jiacheng Miao).
+
+name: paper2mcp
+description: >
+  Convert a research code repository (Python, R or command-line route) into a tested MCP server using parallel
+  specialist agents, independent verifiers and recorded workflow gates, as in Paper2Agent.
+
+vars:
+  repo_url: {required: true, help: "GitHub URL or local path of the research repository"}
+  repo_name: {default: "${repo_url|stem}", help: "repository basename (defaults from repo_url)"}
+  tutorial_filter: {default: "", help: "optional path substring or exact tutorial title to focus on"}
+  focus_tasks: {default: "", help: "optional natural-language list of tasks to prioritise"}
+  api_key_env: {default: "", help: "name of an environment variable holding a required API key"}
+  model: {default: "", help: "model for every agent (e.g. claude-sonnet-4-20250514 as in the paper)"}
+  route: {default: auto, help: "auto (detected in stage 0) | python | r | cli"}
+  skill_root: "${workflow_dir}/../presets/paper2mcp"
+  refs: "${skill_root}/references"
+  helpers: "${workflow_dir}/../presets/helpers"
+  project_env: "${project_root}/${repo_name}-env"
+  project_python: "${project_root}/${repo_name}-env/${venv_bin}/python"
+
+  # role files per route: upstream shared role + route-specific role + route guide
+  route_specs:
+    python: &python_route
+      prompts: "${refs}/prompts"
+      environment: ["${refs}/agents/environment-python-manager.md"]
+      scanner: ["${refs}/agents/tutorial-scanner.md"]
+      executor: ["${refs}/agents/tutorial-executor.md"]
+      implementer: ["${refs}/agents/tutorial-tool-extractor-implementor.md"]
+      verifier: ["${refs}/agents/test-verifier-improver.md"]
+      notes: "Python route: each module is src/tools/<module>.py calling the library's public API."
+    auto: *python_route    # until stage 0 has detected the route
+    r:
+      prompts: "${refs}/prompts/r"
+      environment: ["${refs}/agents/environment-python-manager.md", "${refs}/agents/r/environment-r-manager.md",
+                    "${refs}/routes/r.md"]
+      scanner: ["${refs}/agents/tutorial-scanner.md", "${refs}/agents/r/tutorial-scanner-r.md", "${refs}/routes/r.md"]
+      executor: ["${refs}/agents/tutorial-executor.md", "${refs}/agents/r/tutorial-executor-r.md", "${refs}/routes/r.md"]
+      implementer: ["${refs}/agents/tutorial-tool-extractor-implementor.md",
+                    "${refs}/agents/r/tutorial-tool-extractor-r.md", "${refs}/routes/r.md"]
+      verifier: ["${refs}/agents/test-verifier-improver.md", "${refs}/agents/r/test-verifier-r.md", "${refs}/routes/r.md"]
+      notes: >-
+        R route: each module is the pair src/tools/<module>.py + src/r_scripts/<module>.R; the R runtime is the
+        renv project r-runtime/ (launcher overrides P2A_RSCRIPT / P2A_R_PROJECT). The MCP server stays Python/FastMCP.
+    cli:
+      prompts: "${refs}/prompts/cli"
+      environment: ["${refs}/agents/environment-python-manager.md", "${refs}/routes/cli.md"]
+      scanner: ["${refs}/agents/tutorial-scanner.md", "${refs}/agents/cli/tutorial-scanner-cli.md", "${refs}/routes/cli.md"]
+      executor: ["${refs}/agents/tutorial-executor.md", "${refs}/agents/cli/tutorial-executor-cli.md", "${refs}/routes/cli.md"]
+      implementer: ["${refs}/agents/tutorial-tool-extractor-implementor.md",
+                    "${refs}/agents/cli/tutorial-tool-extractor-cli.md", "${refs}/routes/cli.md"]
+      verifier: ["${refs}/agents/test-verifier-improver.md", "${refs}/agents/cli/test-verifier-cli.md", "${refs}/routes/cli.md"]
+      notes: >-
+        CLI route: every tool lives in the single module src/tools/cli_wrapper.py (module id cli_wrapper) and
+        invokes the original executable with bounded argument lists (shell=False). For an R-backed CLI also follow
+        ${refs}/agents/r/environment-r-manager.md; for other backends follow the "Environment" section of routes/cli.md.
+
+max_parallel: 4
+
+ledger:
+  path: reports/agent-runs.json
+  repository: {url: "${repo_url}", path: "repo/${repo_name}"}
+  meta_from: reports/selection.json
+  meta_keys: [route, tutorials]
+  completion_files:
+    - reports/expected-mcp-tools.json
+    - reports/mcp-acceptance-cases.json
+    - reports/mcp-project-environment.json
+    - reports/mcp-clean-environment.json
+    - src/${repo_name}_mcp.py
+    - src/requirements.txt
+    - USAGE.md
+    - dist/${repo_name}-mcp.zip
+    - reports/delivery-validation.json
+
+# Added to every agent prompt: the bound template values from upstream orchestration.md
+preamble: |
+  ## Bound values (Paper2MCP orchestration)
+  PROJECT_ROOT=${project_root}
+  REPO_NAME=${repo_name}            (source checkout: repo/${repo_name})
+  SKILL_ROOT=${skill_root}          (helpers in $SKILL_ROOT/scripts, references in $SKILL_ROOT/references)
+  PROJECT_ENV=${project_env}
+  PROJECT_PYTHON=${project_python}
+  Language route: ${route}. ${route_specs.${route}.notes}
+  User tutorial filter: "${tutorial_filter}". Requested tasks: "${focus_tasks}".
+  Credentials: if required, read them from the environment variable named "${api_key_env}"; never write
+  a key into code, notebooks, reports or tests. Run commands from the project root with explicit
+  project interpreters.
+
+agent_defaults:
+  model: "${model}"
+  tools: [Read, Write, Edit, Bash, Glob, Grep, WebFetch]
+  permission_mode: bypassPermissions
+
+agents:
+  shell:
+    kind: shell
+    role: coordinator
+    description: Deterministic steps (clone, folders, merges) — no LLM.
+
+  coordinator:
+    role: coordinator
+    description: Coordinator-owned stages (routing, selection review, integration, runtime, delivery).
+    system_prompt: |
+      You are the Paper2MCP coordinator for one coordinator-owned stage. The scheduling, run ledger,
+      phase barriers and specialist launches are handled by the deterministic project2paper engine;
+      you perform only the stage work you are assigned, following the referenced upstream stage
+      prompt exactly. Upstream references live in ${skill_root}/references. Never edit production
+      tool modules under src/tools (that requires renewed independent verification); report
+      problems instead. Never fabricate evidence, hashes or results.
+    system_prompt_file: ${skill_root}/SKILL.md
+
+  environment_manager:
+    role: environment
+    description: Builds the isolated project Python environment (upstream environment-python-manager / r/environment-r-manager).
+    system_prompt: "Relative links in the role instructions below resolve from ${refs}/agents/ (route files: ${refs}/agents/<route>/)."
+    system_prompt_file: "${route_specs.${route}.environment}"
+
+  tutorial_scanner:
+    role: scanner
+    description: Selects useful, source-bound tools (upstream tutorial-scanner).
+    system_prompt: "Relative links in the role instructions below resolve from ${refs}/agents/ (route files: ${refs}/agents/<route>/)."
+    system_prompt_file: "${route_specs.${route}.scanner}"
+
+  tutorial_executor:
+    role: executor
+    description: Runs one tutorial end-to-end to produce reference results (upstream tutorial-executor).
+    system_prompt: "Relative links in the role instructions below resolve from ${refs}/agents/ (route files: ${refs}/agents/<route>/)."
+    system_prompt_file: "${route_specs.${route}.executor}"
+
+  tool_implementer:
+    role: implementer
+    description: Wraps one module's selected operations as FastMCP tools (upstream tutorial-tool-extractor-implementor).
+    system_prompt: "Relative links in the role instructions below resolve from ${refs}/agents/ (route files: ${refs}/agents/<route>/)."
+    system_prompt_file: "${route_specs.${route}.implementer}"
+
+  test_verifier:
+    role: verifier
+    description: Fresh, independent tester/repairer for one module (upstream test-verifier-improver).
+    system_prompt: "Relative links in the role instructions below resolve from ${refs}/agents/ (route files: ${refs}/agents/<route>/)."
+    system_prompt_file: "${route_specs.${route}.verifier}"
+
+  delivery_verifier:
+    role: delivery_verifier
+    description: Independent acceptance of the extracted ZIP (upstream output-delivery step 4).
+    system_prompt: |
+      You independently validate a delivered MCP server ZIP. You did not write it. Follow
+      ${skill_root}/references/output-delivery.md "Validate the ZIP itself" steps 2-5 and
+      ${skill_root}/references/runtime-verification.md. Never fabricate results.
+
+stages:
+  # ------------------------------------------------------------------ 0
+  - id: source_setup
+    description: create workspace, clone source, decide language/hardware route
+    marker: .pipeline/source_setup_done
+    tasks:
+      - id: prepare_workspace
+        agent: shell
+        record: false
+        run: |
+          set -euo pipefail
+          mkdir -p .pipeline notebooks src/tools tests/code tests/data tests/results tests/logs tests/summary \
+                   reports tmp/inputs tmp/outputs repo dist
+          touch .pipeline/project_setup_done
+          if [ ! -d "repo/${repo_name}" ]; then
+            git clone --depth 1 --recurse-submodules "${repo_url}" "repo/${repo_name}"
+          fi
+          git -C "repo/${repo_name}" rev-parse HEAD
+          touch .pipeline/source_setup_done .pipeline/workspace_setup_done
+        retries: 1
+      - id: route_detection
+        agent: coordinator
+        record: false
+        depends_on: [prepare_workspace]
+        owns: [.pipeline/language.json]
+        expects: [.pipeline/language.json]
+        checks:
+          - {json: .pipeline/language.json, where: language, nonempty: true}
+        prompt: |
+          Follow ${skill_root}/references/prompts/language-and-gpu-detection.md and
+          ${skill_root}/references/language-routing.md for the pinned repository at repo/${repo_name}
+          and the requested scope. Write .pipeline/language.json with the fields that reference lists.
+          User route override: "${route}" ("auto" means decide from the evidence; otherwise honour it after
+          verifying that the requested interface exists, and record route_override).
+    exports:
+      route: {json: .pipeline/language.json, where: language}
+    gates:
+      - {json: .pipeline/language.json, where: language, in: [python, r, cli]}
+      - cmd: >-
+          python3 -c "import json,sys; l=json.load(open('.pipeline/language.json'))['language'];
+          sys.exit(0 if '${route}' in ('auto', l) else 'detected route '+l+' but --set route=${route} was requested')"
+
+  # ------------------------------------------------------------------ 1
+  - id: environment_and_selection
+    description: environment manager and scanner run concurrently, then the coordinator reconciles
+    marker: .pipeline/environment_and_selection_done
+    tasks:
+      - id: environment
+        agent: environment_manager
+        retries: 2
+        owns:
+          - ${repo_name}-env
+          - r-runtime
+          - reports/environment-requirements.txt
+          - reports/python-version.txt
+          - pytest.ini
+        report: reports/environment-manager_results.md
+        expects: [reports/environment-requirements.txt, reports/python-version.txt]
+        checks:
+          - {cmd: "'${project_python}' -c 'import fastmcp, sys; print(sys.version)'"}
+        prompt: |
+          Create the project environment at ${project_env} for repo/${repo_name}, install the pinned
+          research implementation and FastMCP, and register an explicit Jupyter kernel for notebook
+          execution. Route: ${route}. For the R route (or an R-backed CLI) also create the isolated renv project
+          in r-runtime/ and a project IRkernel. Follow your role instructions and ${skill_root}/references/runtime.md.
+          You are the only assignment allowed to change this environment and its requirements snapshot; later
+          stages cannot repair it. So install what the repository's tutorials, README examples and test scripts
+          actually need, not only the declared dependencies: include requirements that are commented out or listed
+          as optional in requirements files or install docs when tutorial/README code calls a function that imports
+          them, and trace function-level imports (imports inside functions) in the package modules those examples
+          call. Prove it: run every README/tutorial import and call a cheap code path that triggers each
+          function-level import you found. Record each optional package you deliberately left out, and why, in
+          your report.
+      - id: scan
+        agent: tutorial_scanner
+        retries: 2
+        owns:
+          - reports/tutorial-scanner-include-in-tools.json
+          - reports/selection.json
+        report: reports/tutorial-scanner.json
+        expects: [reports/tutorial-scanner-include-in-tools.json, reports/selection.json]
+        checks:
+          - {json: reports/selection.json, where: tutorials, nonempty: true}
+          - {json: reports/selection.json, where: route, equals: "${route}"}
+        prompt: |
+          Scan repo/${repo_name} and select tools per your role instructions and the scanner section of
+          ${skill_root}/references/tool-selection-and-wrapping.md. Tutorial filter: "${tutorial_filter}".
+
+          In addition to the two upstream reports, write the execution/module assignment file
+          reports/selection.json, which the coordinator uses to fan out work:
+          {"route": "${route}",
+           "tutorials": [{"id": "<snake_case execution id>", "module": "<snake_case owning module>",
+                          "source": "repo/${repo_name}/<repository-relative path of the tutorial/example/test>",
+                          "title": "...", "tools": ["<library_action_target tool names owned via this source>"]}]}
+          Every selected execution source appears once; several sources may share one module.
+          (CLI route: every module is "cli_wrapper".)
+          Paths must be project-relative and point at real files.
+      - id: review_selection
+        agent: coordinator
+        record: false
+        depends_on: [environment, scan]
+        owns: [reports/selection-review.json]
+        expects: [reports/selection-review.json]
+        prompt: |
+          Perform the coordinator review in ${route_specs.${route}.prompts}/setup-and-discovery.md
+          (only the review/reconciliation part — the launches and ledger are already done by the engine).
+          Inspect reports/environment-manager_results.md, reports/tutorial-scanner.json,
+          reports/tutorial-scanner-include-in-tools.json and reports/selection.json. Check concrete source
+          bindings, duplicate ownership, scope against the filter, and feasibility against the environment.
+          Write reports/selection-review.json:
+          {"approved": true|false, "notes": "...", "blocked_tutorials": [{"id": "...", "reason": "..."}]}
+          Set approved=false only if the selection cannot proceed (wrong scope, filler tools, all blocked).
+    gates:
+      - {json: reports/selection-review.json, where: approved, equals: true}
+      - {cmd: "python3 '${skill_root}/scripts/verify_workflow.py' --project-root . --through setup --report reports/workflow-validation.json"}
+
+  # ------------------------------------------------------------------ 2
+  - id: reference_execution
+    description: one executor per selected tutorial, in parallel; failures become explicit exclusions
+    marker: .pipeline/reference_execution_done
+    tasks:
+      - id: execute
+        agent: tutorial_executor
+        foreach: {file: reports/selection.json, path: tutorials, key: id}
+        retries: 4             # upstream: at most five execution attempts per source
+        on_failure: exclude
+        exclude_kind: tutorial
+        owns: ["notebooks/${key}"]
+        report: reports/executed_notebook_${key}.json
+        prompt: |
+          Execute the selected source "${item.source}" (execution id ${key}, owning module ${item.module},
+          tools ${item.tools|json}) and retain reference evidence under notebooks/${key}/ per your role
+          instructions and ${route_specs.${route}.prompts}/tutorial-execution.md. Use ${project_python} and the
+          project kernel (R route: the project IRkernel / Rscript bound to r-runtime/). Source bindings are in
+          reports/tutorial-scanner-include-in-tools.json.
+      - id: merge_execution
+        agent: shell
+        record: false
+        depends_on: [execute]
+        owns: [reports/executed_notebooks.json]
+        run: >
+          python3 '${helpers}/merge_json_reports.py' --pattern 'reports/executed_notebook_*.json'
+          --prefix executed_notebook_ --out reports/executed_notebooks.json --only-ids-from reports/selection.json
+    gates:
+      - {cmd: "python3 '${skill_root}/scripts/verify_workflow.py' --project-root . --through execution --report reports/workflow-validation.json"}
+
+  # ------------------------------------------------------------------ 3a
+  - id: implementation
+    description: one implementer per owning module, in parallel (all finish before any verifier starts)
+    marker: .pipeline/implementation_done
+    tasks:
+      - id: implement
+        agent: tool_implementer
+        foreach: {file: reports/selection.json, path: tutorials, key: module, exclude_by: id}
+        retries: 2
+        owns: ["src/tools/${key}.py", "src/r_scripts/${key}.R"]
+        report: reports/implementation-${key}.json
+        expects: ["src/tools/${key}.py"]
+        checks:
+          - {cmd: "'${project_python}' -c \"import ast; ast.parse(open('src/tools/${key}.py').read())\""}
+          - {cmd: "test '${route}' != r || test -s 'src/r_scripts/${key}.R'"}
+        prompt: |
+          Implement module "${key}": the tools assigned to this module in reports/selection.json and
+          reports/tutorial-scanner-include-in-tools.json, bound to the upstream code in repo/${repo_name}.
+          Reference evidence: reports/executed_notebooks.json and notebooks/<execution id>/ for every
+          tutorial whose module is "${key}". Follow the implementer section of
+          ${skill_root}/references/tool-selection-and-wrapping.md, ${route_specs.${route}.prompts}/tool-extraction-and-testing.md,
+          and the Python tool format exactly. The FastMCP instance must be named ${key}_mcp.
+    gates:
+      # upstream: the extraction gate checks the pre-verification snapshot; once verifiers have repaired
+      # modules, a resumed run relies on the verification/complete gates instead (workflow-state.md)
+      - cmd: "python3 '${skill_root}/scripts/verify_workflow.py' --project-root . --through extraction --report reports/workflow-validation.json"
+        skip_on_partial_resume: true
+
+  # ------------------------------------------------------------------ 3b
+  - id: verification
+    description: a FRESH verifier per module (different agent and session from every implementer)
+    marker: .pipeline/implementation_and_verification_done
+    tasks:
+      - id: verify
+        agent: test_verifier
+        foreach: {file: reports/selection.json, path: tutorials, key: module, exclude_by: id}
+        independent_from: [implement]
+        pairs_with: implement
+        retries: 5             # upstream: at most six test/repair attempts per tool
+        owns:
+          - "src/tools/${key}.py"
+          - "src/r_scripts/${key}.R"
+          - "tests/code/${key}"
+          - "tests/data/${key}"
+          - "tests/results/${key}"
+          - "tests/logs/${key}"
+          - "reports/mcp-acceptance-${key}.json"
+        report: reports/verification-${key}.json
+        expects: ["reports/mcp-acceptance-${key}.json", "tests/code/${key}/*.py"]
+        checks:
+          - {cmd: "'${project_python}' -m pytest -q tests/code/${key}", timeout: 3600}
+        prompt: |
+          Independently verify and, within bounded repairs, improve module "${key}" (src/tools/${key}.py).
+          You did not write it. Use the upstream bindings (reports/tutorial-scanner-include-in-tools.json,
+          reports/selection.json), the direct execution evidence (reports/executed_notebooks.json,
+          notebooks/), and the implementation report reports/implementation-${key}.json.
+          Follow ${skill_root}/references/runtime-verification.md for reports/mcp-acceptance-${key}.json.
+    gates:
+      - {cmd: "python3 '${skill_root}/scripts/verify_workflow.py' --project-root . --through verification --report reports/workflow-validation.json"}
+
+  # ------------------------------------------------------------------ 4
+  - id: mcp_integration
+    marker: .pipeline/mcp_integration_done
+    tasks:
+      - id: integrate
+        agent: coordinator
+        record: false
+        retries: 2
+        owns:
+          - src/${repo_name}_mcp.py
+          - src/__init__.py
+          - reports/expected-mcp-tools.json
+          - reports/mcp-acceptance-cases.json
+          - reports/mcp-project-environment.json
+          - reports/integration-notes.md
+        expects: ["src/${repo_name}_mcp.py", reports/expected-mcp-tools.json, reports/mcp-acceptance-cases.json,
+                  reports/mcp-project-environment.json]
+        checks:
+          - {json: reports/mcp-project-environment.json, where: success, equals: true}
+        prompt: |
+          Perform ${route_specs.${route}.prompts}/mcp-integration.md. Do not write .pipeline markers or
+          reports/agent-runs.json — the engine owns them. Run verify_mcp_server.py with ${project_python},
+          real stdio, --cases reports/mcp-acceptance-cases.json --require-all-tools, saving
+          reports/mcp-project-environment.json.
+    gates:
+      - {json: reports/mcp-project-environment.json, where: success, equals: true}
+
+  # ------------------------------------------------------------------ 5
+  - id: runtime_validation
+    marker: .pipeline/runtime_validation_done
+    tasks:
+      - id: runtime
+        agent: coordinator
+        record: false
+        retries: 2
+        owns: [src/requirements.txt, reports/mcp-clean-environment.json, reports/runtime-validation.md,
+               reports/environment-snapshot.txt, tmp/clean-env, tmp/clean-r-runtime]
+        expects: [src/requirements.txt, reports/mcp-clean-environment.json]
+        checks:
+          - {json: reports/mcp-clean-environment.json, where: success, equals: true}
+        prompt: |
+          Perform ${skill_root}/references/prompts/runtime-requirements.md. Build the fresh runtime under
+          tmp/clean-env (R route: also restore the R library from the lockfile into tmp/clean-r-runtime) and
+          save reports/mcp-clean-environment.json. Do not write .pipeline markers.
+
+  # ------------------------------------------------------------------ 6
+  - id: delivery
+    marker: .pipeline/delivery_done
+    write_completion: true
+    tasks:
+      - id: package
+        agent: coordinator
+        record: false
+        retries: 2
+        owns: [USAGE.md, "dist/${repo_name}-mcp.zip", reports/package-inventory.json, tmp/package]
+        expects: [USAGE.md, "dist/${repo_name}-mcp.zip"]
+        prompt: |
+          Perform ${skill_root}/references/prompts/usage-documentation.md up to and including assembling
+          dist/${repo_name}-mcp.zip per ${skill_root}/references/output-delivery.md (package contents and
+          step 1). Record the archive SHA-256 and file inventory in reports/package-inventory.json.
+          Extraction acceptance is done by a separate independent agent next; do not write
+          reports/delivery-validation.json or completion evidence.
+      - id: accept_delivery
+        agent: delivery_verifier
+        record: false
+        depends_on: [package]
+        independent_from: [implement]
+        retries: 2
+        owns: [reports/delivery-validation.json, tmp/delivery-check]
+        expects: [reports/delivery-validation.json]
+        checks:
+          - {json: reports/delivery-validation.json, where: success, equals: true}
+        prompt: |
+          Validate dist/${repo_name}-mcp.zip independently: extract it under "tmp/delivery-check/extracted copy"
+          (path with a space), install per its USAGE.md into a new environment there, start the server,
+          and run real MCP calls for every tool in reports/expected-mcp-tools.json using the cases in
+          reports/mcp-acceptance-cases.json (rewrite paths to the new location). Write
+          reports/delivery-validation.json with: success, archive path and sha256, packaged file hashes,
+          extraction location, interpreter identity, install results, per-case outcomes, limitations,
+          and verifier_identity.
+    gates:
+      - {cmd: "python3 '${skill_root}/scripts/verify_workflow.py' --project-root . --through complete --report reports/workflow-validation.json"}

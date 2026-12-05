@@ -1,0 +1,1 @@
+{"id":"dirichlet_sweep_v2","status":"blocked","blockers":["experiments/code/sfl_harness.py does not exist","venv PyTorch 2.11.0+cu128 fails to import (WinError 127, cudnn_cnn64_9.dll); only CPU torch 2.10.0 in miniconda, torch.cuda.is_available() False"],"note":"No training was run; no result.json written."}

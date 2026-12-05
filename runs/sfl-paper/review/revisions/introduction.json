@@ -1,0 +1,4 @@
+{"section":"introduction","actions":[
+{"issue":"empirical studies examine the impact of data distribution","action":"fixed","detail":"Reworded to an empirical study of the cut layer's effect on the two SFL variants."},
+{"issue":"client drift cited to zhao/li","action":"fixed","detail":"Added karimireddy2020scaffold for client drift; zhao/li now support weight divergence and lower accuracy."},
+{"issue":"fourth contribution, key idea, 'harder to find' positioning","action":"fixed","detail":"Deleted the fourth bullet and key-idea sentence; positioning sentence now states prior work and what we compare, without claiming absence."}]}

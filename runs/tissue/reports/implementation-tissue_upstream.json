@@ -1,0 +1,6 @@
+{"module":"tissue_upstream","attempts":1,
+"tools":{
+"tissue_predict_spatial_gene_expression":{"upstream":["tissue.main.load_paired_datasets","preprocess_data(normalize=True)","predict_gene_expression(method=spage,n_folds,n_pv)"],"adaptations":"var names lowercased and target genes removed from spatial data as in test.py; adata saved to h5ad for hand-off","outputs":"predicted_adata.h5ad + obsm CSV"},
+"tissue_calibrate_prediction_intervals":{"upstream":["build_spatial_graph","conformalize_spatial_uncertainty(kmeans_gene_cell)","conformalize_prediction_interval"],"defaults":"alpha 0.33 (upstream default), fixed_radius, n_neighbors 15, k=4,k2=2 as in reference","outputs":"calibrated_adata.h5ad + obsm CSVs"}},
+"checks":{"smoke":"ran both tools on tests/data, target plp1, alpha 0.23; predicted shape 3405x32; lo/hi tables max abs diff vs reference 0.0"},
+"hashes":{"src/tools/tissue_upstream.py":"b646e5fc7ed68f7347aad03a356bac307e9844dfa68938d3d8d4c49959090ef9"}}

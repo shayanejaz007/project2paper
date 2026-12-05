@@ -1,0 +1,7 @@
+{"section":"experiments","actions":[
+{"issue":"A planned figure was not produced","action":"fixed","detail":"Sentence deleted."},
+{"issue":"scope limits restated","action":"fixed","detail":"Removed repeated scope statements from Setup, timing paragraph and closing subsection; the full statement remains in Discussion Limitations."},
+{"issue":"30/30 and 20/20 are correct-by-construction","action":"fixed","detail":"Section now opens by labelling the experiments as unit-level conformance tests against a mock that returns the required flags; closing subsection names the loopback mock. Abstract and conclusion belong to other sections."},
+{"issue":"baseline is a straw man; no realistic alternatives","action":"fixed","detail":"Baseline described as standing for the class of local-flag checks, comparison framed as one request versus zero. Cached/batched alternatives were not measured and are not mentioned here; the open question is left to Discussion."},
+{"issue":"scaling section expected, 5 repetitions, precision","action":"fixed","detail":"Dropped Table 1 and the per-request and overhead decimals; subsection shortened to endpoints N=1 and N=200. No spread was recorded, so none could be added; the text says so."}
+]}

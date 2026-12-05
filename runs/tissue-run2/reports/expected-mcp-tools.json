@@ -1,0 +1,8 @@
+[
+ "tissue_predict_gene_expression",
+ "tissue_calibrate_prediction_intervals",
+ "tissue_test_multiple_imputation",
+ "tissue_detect_uncertain_cells",
+ "tissue_compute_filtered_pca",
+ "tissue_compute_weighted_pca"
+]

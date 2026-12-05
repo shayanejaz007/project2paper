@@ -1,0 +1,173 @@
+{
+ "compare": {
+  "spage_A_B_tstat": {
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "spage_A_B_pvalue": {
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "spage_A_B_varw": {
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "spage_A_B_varb": {
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "spage_A_B_poolmean": {
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "detect_keep": {
+   "equal": true,
+   "n": 2938
+  },
+  "filtered_keep": {
+   "equal": true,
+   "n": 2938
+  },
+  "predicted": {
+   "shape": [
+    3405,
+    32
+   ],
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "lo": {
+   "shape": [
+    3405,
+    32
+   ],
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "hi": {
+   "shape": [
+    3405,
+    32
+   ],
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "obsm_spage_predicted_expression_PC15_": {
+   "shape": [
+    3405,
+    15
+   ],
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "obsm_spage_predicted_expression_PC5_": {
+   "shape": [
+    3405,
+    5
+   ],
+   "max_abs_diff": 0.0,
+   "allclose": true
+  },
+  "wpca_weights": {
+   "shape": [
+    3405,
+    32
+   ],
+   "max_abs_diff": 0.0,
+   "allclose": true
+  }
+ },
+ "mi": {
+  "spage_A_B_tstat": {
+   "shape": [
+    1,
+    32
+   ],
+   "first5": [
+    -0.868143164393221,
+    -0.10269319199179562,
+    3.0523845606384397,
+    3.5188697485191907,
+    2.5139226858100137
+   ]
+  },
+  "spage_A_B_pvalue": {
+   "shape": [
+    1,
+    32
+   ],
+   "first5": [
+    0.46634746073787126,
+    0.9182069439312199,
+    0.09890373318340018,
+    0.007745323457743591,
+    0.011981438350949114
+   ]
+  },
+  "spage_A_B_varw": {
+   "shape": [
+    1,
+    32
+   ],
+   "first5": [
+    0.002260321357062145,
+    0.013733187370608482,
+    0.0019968111192572254,
+    0.05763329029759313,
+    0.0014821053562926072
+   ]
+  },
+  "spage_A_B_varb": {
+   "shape": [
+    1,
+    32
+   ],
+   "first5": [
+    0.0029168550159623086,
+    4.3802442436294055e-05,
+    0.0035311750550397784,
+    0.02086589350035486,
+    1.6446823472828702e-05
+   ]
+  },
+  "spage_A_B_poolmean": {
+   "shape": [
+    1,
+    32
+   ],
+   "first5": [
+    -0.07071826159876449,
+    -0.012063233818991437,
+    0.26068103468186854,
+    1.049379413567317,
+    0.09758345832044923
+   ]
+  }
+ },
+ "hashes": {
+  "notebooks\\test_downstream\\data\\run1\\adata_final.h5ad": "99e3b5763d5985f708527b18291609d48fd2cf8293e6e8555abef8aa336846af",
+  "notebooks\\test_downstream\\data\\run1\\detect_keep.npy": "ee7a17fec99d33bfd9fca7a8e65e62f19dde56254fb1a4a7c37836806c6b97d2",
+  "notebooks\\test_downstream\\data\\run1\\filtered_keep.npy": "ee7a17fec99d33bfd9fca7a8e65e62f19dde56254fb1a4a7c37836806c6b97d2",
+  "notebooks\\test_downstream\\data\\run1\\hi.npy": "ff3e0c5ec4c982cf4abe6cb1708cccd23cf6f4e5b39e09582dd1e9e195fac946",
+  "notebooks\\test_downstream\\data\\run1\\lo.npy": "e32deea96dc2cf8440ade20642595548c34c0e815f35153da47d3bb71eb9e0f1",
+  "notebooks\\test_downstream\\data\\run1\\mi_poolmean.npy": "ffd615d15a95719f43e1a1d420213ee802680a63dc3c2240442b9899e92d2b55",
+  "notebooks\\test_downstream\\data\\run1\\mi_pvalue.npy": "93ef768f865e203b34e702ff2187908d935707a7caf9fdf4f1f2592e6a0d5767",
+  "notebooks\\test_downstream\\data\\run1\\mi_tstat.npy": "770eb79fd6ab2a3afc060d9d4fe0d9b7406a57149ef6a405a171ffd7936777b1",
+  "notebooks\\test_downstream\\data\\run1\\mi_varb.npy": "2eec1de160457881473f94a3ba7fc04cde730c4b0fdaa0334ab9700f39da862e",
+  "notebooks\\test_downstream\\data\\run1\\mi_varw.npy": "0f9222eeead4e163422f50757e9a5aebf3b75d263407e888ea5a969f3e1cde6c",
+  "notebooks\\test_downstream\\data\\run1\\obs.csv": "bf3d2e74345a7f31c096aaee20baa8b54b6eeac62eac3e6ee8a1b7c57f8c1388",
+  "notebooks\\test_downstream\\data\\run1\\obsm_spage_predicted_expression_PC15_.npy": "f8ce27c9dba349c6649ead33bfbe267e7a5d56d4bca59b1d918304b1b39e2176",
+  "notebooks\\test_downstream\\data\\run1\\obsm_spage_predicted_expression_PC5_.npy": "9e5e24893d5cd336e04ed2e222efac2518de6cf72a2a23c681cb3b0492ee581b",
+  "notebooks\\test_downstream\\data\\run1\\predicted.npy": "0bf70345122b12efde22bcc6ace520b8a40ad29d5916f6fe9c78869fedd35ffe",
+  "notebooks\\test_downstream\\data\\run1\\summary.json": "f417b3300e9974d91e59677b73aac1bebbc1c6e4b5f341e896db46015344f8a3",
+  "notebooks\\test_downstream\\data\\run1\\uns_spage_A_B_poolmean.csv": "747d0a60fd76be32eaefcf4ee3b7caa4a4f62460e09333441ab01a6e7028835b",
+  "notebooks\\test_downstream\\data\\run1\\uns_spage_A_B_pvalue.csv": "44e7912a95e7b807b8f353bf5d4599ab17f7e5c4d14f85888e421435075823ce",
+  "notebooks\\test_downstream\\data\\run1\\uns_spage_A_B_tstat.csv": "de597a60db99d2c14cbc970f2d37ab0298952806356d327db6c4af9e8d8d5646",
+  "notebooks\\test_downstream\\data\\run1\\uns_spage_A_B_varb.csv": "a53e22ef0265a29652c63d38ade81c3f07a421731a112627fd2653c1f622ec87",
+  "notebooks\\test_downstream\\data\\run1\\uns_spage_A_B_varw.csv": "a2f232907c26f298e5aa6c410b99428a72acf3231193238687439cc5419e5327",
+  "notebooks\\test_downstream\\data\\run1\\wpca_weights.npy": "625602a83b0e880bde3e97bceaa7d7295f430111d75a8a9090810a67a366e30a",
+  "repo\\TISSUE\\tests\\data\\Locations.txt": "3297b8e374656088f98cc991432591a74224ea7b3ff72b0999eb590f5f015b06",
+  "repo\\TISSUE\\tests\\data\\scRNA_count.txt": "bb1336a20e5fe1a8fb8da584edd687fa84c6c6b75ac6bc239b12f733868e8ad3",
+  "repo\\TISSUE\\tests\\data\\Spatial_count.txt": "32f628942df8467818321abaabd118f77814f3362c8a0fe234c2fa4f0c57efbc"
+ }
+}

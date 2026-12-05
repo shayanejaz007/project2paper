@@ -1,0 +1,26 @@
+## environment (environment-attempt-1)
+I created TISSUE-env with CPython 3.11.17 and installed tissue-sc from repo/TISSUE (commit 2dd4bd2f) together with fastmcp 4.0.3. The install also pulled in pytest, pytest-asyncio, papermill, nbclient, ipykernel and jupytext. The README asks for Python 3.8, but I used 3.11 because squidpy resolved to 1.8.2. `uv pip check` passes, and importing tissue, squidpy and fastmcp works; I didn't run the repo's tests. tissue is a non-editable copy in site-packages, so it needs a reinstall after any source change. I registered the kernel `tissue-env` ("Python (tissue-env)"), and its kernelspec points at the project python.exe. No GPU is needed and torch isn't installed. The optional dependencies commented out in requirements.txt (wpca, tangram, harmonypy, scvi-tools, spatialde) are not installed, and a tutorial may need some of them. I also wrote pytest.ini and the environment report.
+
+## execute[tissue_downstream_readme] (execute-tissue-downstream-readme-attempt-1)
+I ran all 27 README code blocks through a native script driver (`run_readme.py`), working from `repo/TISSUE` so the relative `tests/data` paths resolve. Attempt 2 succeeded. Attempt 1 failed only at `weighted_PCA`, because `wpca` isn't installed in TISSUE-env, so I installed `wpca==0.1` into a side directory (`notebooks/tissue_downstream_readme/_deps`) and set PYTHONPATH for attempt 2. TISSUE-env itself is unchanged, so the environment manager should install `wpca==0.1` there before tool implementation.
+
+Results: the held-out `plp1` multiple-imputation test gave t = -3.12619 and P = 0.00252, identical in both runs. Otsu filtering kept 2867 of 3405 cells (the README shows 2862). Logistic regression gave accuracy 0.789 and ROC-AUC 0.870. The filtered PCA is 2867×15 and the weighted PCA is 3405×15. The small differences from the README likely come from newer library versions (Python 3.11).
+
+Replay from the saved h5ad: `filtered_PCA` reproduced exactly (sign-invariant diff 0), and `weighted_PCA` matched to about 6e-14. `multiple_imputation_testing` is stochastic across all genes (max |Δt| 1.25), so it needs a seed or loose tolerances.
+
+One more caveat: in attempt 1, block 26 (the WPCA plot) still ran because `filtered_PCA` had already written the same `obsm` key. Only attempt 2 counts as WPCA evidence.
+
+## implement[tissue_downstream] (implement-tissue-downstream-attempt-1)
+I implemented `src/tools/tissue_downstream.py` with three tools on `tissue_downstream_mcp`. They are `tissue_test_differential_expression_multiple_imputation`, `tissue_filter_uncertain_cells_pca` and `tissue_compute_weighted_pca`. Each is a thin wrapper over `tissue.downstream.multiple_imputation_testing`, `filtered_PCA` and `weighted_PCA`. They take a calibrated TISSUE h5ad path and write CSVs to a fresh directory. I ran a smoke check on `notebooks/tissue_upstream_test/reference_adata.h5ad`, adding a synthetic A/B condition column. All three tools ran. The multiple-imputation test covered 32 genes, filtered PCA kept 2938 of 3405 cells, and weighted PCA produced 5 components. `wpca` is not installed in TISSUE-env, so `tissue_compute_weighted_pca` fails there until `wpca==0.1` is installed. I ran the check with `PYTHONPATH` pointing at `notebooks/tissue_downstream_readme/_deps`, where the readme executor had put it. The smoke script is `reports/smoke_downstream.py`, and the handoff report is `reports/implementation-tissue_downstream.json`.
+
+## verify[tissue_downstream] (verify-tissue-downstream-attempt-1)
+I verified all 3 tools of tissue_downstream. The suite has 30 tests and 30 pass. In the first run 12 failed, mostly from my own test expectations. That run also showed an unknown group silently returned all-NaN output. I added a check in src/tools/tissue_downstream.py so an unknown group1 or group2 now raises an error, and the second run passed. The tools call tissue.downstream directly. Their CSVs match fresh direct upstream calls in full, NaN-aware, on the reference_adata fixture. That fixture uses synthetic condition and strat columns. The tests also cover changed inputs and parameters, MCP tool errors, byte-identical inputs after calls, and distinct output directories on repeated calls.
+
+Open issue: wpca 0.1 is not installed in TISSUE-env and is missing from reports/environment-requirements.txt. Without it, tissue_compute_weighted_pca fails in the real environment and stdio server. My tests fall back to the vendored wpca copy in notebooks/tissue_downstream_readme/_deps. The `wpca-default` acceptance case will fail until the environment manager installs wpca==0.1.
+
+I did not run scripts/verify_mcp_server.py or the stdio packaging check. The coordinator still needs to run both. In reports/verification-tissue_downstream.json, `implementation_run_id` is null because I had no run ID to record.
+
+## environment: recorded SHA-256 of reports/environment-requirements.txt
+a6d0a5c795d3648940ef293a529acfa41e8d68eafc0b9ee0e643267eedf2529d
+## current SHA-256 of that file
+539847271094063fe4ec33848b2ae144a068e25086f86bb2523877b6efd1024b

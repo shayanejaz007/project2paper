@@ -1,0 +1,277 @@
+{
+ "findings": [
+  {
+   "id": "e1",
+   "statement": "Held-out plp1 prediction-interval coverage in the direct run (nominal 0.77, alpha 0.23), 3405 cells",
+   "value": 0.8599118942731278,
+   "unit": "fraction",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e2",
+   "statement": "Nominal coverage target for the intervals (1 - alpha, alpha 0.23)",
+   "value": 0.77,
+   "unit": "fraction",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e3",
+   "statement": "Mean coverage of the calibration genes (nominal 0.77)",
+   "value": 0.7886883615176922,
+   "unit": "fraction",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e4",
+   "statement": "Median prediction-interval width for plp1",
+   "value": 7.262452678301736,
+   "unit": "expression units",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e5",
+   "statement": "Pearson r between predicted and measured plp1",
+   "value": 0.3096940521625914,
+   "unit": "r",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e6",
+   "statement": "Spearman rho between predicted and measured plp1",
+   "value": 0.20729669546927226,
+   "unit": "rho",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e7",
+   "statement": "Mean absolute error of the plp1 prediction",
+   "value": 2.3958904145983775,
+   "unit": "expression units",
+   "kind": "existing",
+   "source": "sources/results/direct_run/metrics.json"
+  },
+  {
+   "id": "e8",
+   "statement": "Derived: plp1 coverage minus nominal = 0.8599118942731278 - 0.77",
+   "value": 0.08991189427312773,
+   "unit": "fraction",
+   "kind": "measured",
+   "source": "experiments/analysis/build_evidence.py"
+  },
+  {
+   "id": "e9",
+   "statement": "Derived: calibration-gene coverage minus nominal = 0.7886883615176922 - 0.77",
+   "value": 0.018688361517692154,
+   "unit": "fraction",
+   "kind": "measured",
+   "source": "experiments/analysis/build_evidence.py"
+  },
+  {
+   "id": "e10",
+   "statement": "Derived: number of plp1 cells inside their interval = coverage x 3405",
+   "value": 2928,
+   "unit": "cells",
+   "kind": "measured",
+   "source": "experiments/analysis/build_evidence.py"
+  },
+  {
+   "id": "e11",
+   "statement": "Maximum absolute per-cell difference between A (direct) and B (agent tutorial execution) for actual, pred, lo, hi",
+   "value": 0.0,
+   "unit": "abs diff",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e12",
+   "statement": "Maximum absolute per-cell difference between A (direct) and C (agent-built MCP tools) for pred, lo, hi",
+   "value": 0.0,
+   "unit": "abs diff",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e13",
+   "statement": "Comparison tolerance for identical",
+   "value": 1e-09,
+   "unit": "abs diff",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e14",
+   "statement": "Number of cells compared per quantity",
+   "value": 3405,
+   "unit": "cells",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e15",
+   "statement": "Negative control (CV random_seed 7 instead of default 444): max abs difference in interval bounds lo and hi",
+   "value": 1.211189086494925,
+   "unit": "abs diff",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e16",
+   "statement": "Negative control: max abs difference in point predictions (unchanged)",
+   "value": 0.0,
+   "unit": "abs diff",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e17",
+   "statement": "Negative control: plp1 interval coverage",
+   "value": 0.8575624082232012,
+   "unit": "fraction",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e18",
+   "statement": "Negative control: median interval width",
+   "value": 7.127215971680535,
+   "unit": "expression units",
+   "kind": "existing",
+   "source": "sources/results/comparison/comparison.json"
+  },
+  {
+   "id": "e19",
+   "statement": "Derived: coverage change under negative control = 0.8599118942731278 - 0.8575624082232012",
+   "value": 0.0023494860499265746,
+   "unit": "fraction",
+   "kind": "measured",
+   "source": "experiments/analysis/build_evidence.py"
+  },
+  {
+   "id": "e20",
+   "statement": "Pipeline run 1: workflow integrity check failed (success=false); recorded error: SHA-256 mismatch (changed artifact) for reports/environment-requirements.txt; 0 assignments passed",
+   "value": 0,
+   "unit": "passed assignments",
+   "kind": "existing",
+   "source": "sources/results/pipeline_evidence/run1_verify_workflow.json"
+  },
+  {
+   "id": "e21",
+   "statement": "Pipeline run 1: 16 attempts, total agent spend 2.2478 USD, 2,508,414 tokens",
+   "value": 2.2478,
+   "unit": "USD",
+   "kind": "existing",
+   "source": "sources/results/pipeline_evidence/run1_status.txt"
+  },
+  {
+   "id": "e22",
+   "statement": "Pipeline run 2: workflow integrity check passed (success=true) with 8 passed assignments; 19 attempts over 16 assignments, spend 2.6293 USD, 3,434,066 tokens",
+   "value": 8,
+   "unit": "passed assignments",
+   "kind": "existing",
+   "source": "sources/results/pipeline_evidence/run2_verify_workflow.json"
+  },
+  {
+   "id": "e23",
+   "statement": "Pipeline run 2: executor stages readme_upstream and test_downstream each needed 2 attempts after a 5-hour provider usage limit blocked the first attempts",
+   "value": 2,
+   "unit": "attempts",
+   "kind": "existing",
+   "source": "sources/results/pipeline_evidence/run2_usage_limit_blocks.txt"
+  },
+  {
+   "id": "e24",
+   "statement": "Run 1 environment omitted wpca (commented out in TISSUE requirements); weighted_PCA failed in executor attempt 1 and the verifier reported wpca missing from the environment requirements. The run 2 environment installed wpca==0.1, harmonypy==0.0.6 and spatialde==1.1.3",
+   "value": 1,
+   "unit": "environment fix",
+   "kind": "existing",
+   "source": "sources/results/pipeline_evidence/run1_wpca_evidence.md"
+  },
+  {
+   "id": "e25",
+   "statement": "Run 1 tissue_downstream verifier: 30 tests, all passing after one fix (an unknown group now raises an error)",
+   "value": 30,
+   "unit": "tests",
+   "kind": "existing",
+   "source": "sources/results/pipeline_evidence/run1_wpca_evidence.md"
+  }
+ ],
+ "tables": [
+  {
+   "id": "t1",
+   "caption": "Computations A (direct run), B (agent tutorial execution) and C (agent-built MCP tools) for held-out plp1; values are identical in all three (max abs difference 0.0).",
+   "columns": [
+    "Metric",
+    "A, B and C"
+   ],
+   "rows": [
+    [
+     "Pearson r",
+     "0.309694"
+    ],
+    [
+     "Spearman rho",
+     "0.207297"
+    ],
+    [
+     "Mean absolute error",
+     "2.395890"
+    ],
+    [
+     "plp1 interval coverage (nominal 0.77)",
+     "0.859912"
+    ],
+    [
+     "Median interval width",
+     "7.262453"
+    ]
+   ],
+   "source": "sources/results/comparison/comparison.md"
+  },
+  {
+   "id": "t2",
+   "caption": "Pipeline runs 1 and 2.",
+   "columns": [
+    "Run",
+    "Integrity check",
+    "Attempts",
+    "Spend (USD)",
+    "Tokens"
+   ],
+   "rows": [
+    [
+     "1",
+     "failed (SHA-256 mismatch on environment requirements)",
+     "16",
+     "2.2478",
+     "2,508,414"
+    ],
+    [
+     "2",
+     "passed",
+     "19",
+     "2.6293",
+     "3,434,066"
+    ]
+   ],
+   "source": "sources/results/pipeline_evidence/run1_status.txt"
+  }
+ ],
+ "figures": [],
+ "not_supported": [
+  "TISSUE's coverage behaviour in general: only one gene (plp1), one dataset (bundled test data) and one method (SpaGE) were evaluated; plp1 coverage above nominal is not evidence for other genes or data.",
+  "Coverage at exactly the nominal level: plp1 coverage is above nominal, and the calibration-gene average is only slightly above it. No per-gene breakdown or confidence interval for coverage was recorded.",
+  "Robustness across package versions: A and B/C used identical package versions, so identity is expected and does not test version sensitivity.",
+  "Comparison with published numbers: none exist for this tutorial; the reference is the direct run of the published code.",
+  "Tangram and gimVI predictions: not installed or validated.",
+  "Accuracy of predictions: plp1 prediction is weak (Pearson r 0.309694); the comparison shows agreement between computations, not accuracy.",
+  "Which stage edited the requirements file in run 1: the integrity check records a SHA-256 mismatch on reports/environment-requirements.txt but does not name the stage; attribution rests on the author's account.",
+  "Cost comparison between runs is not controlled; run 2 also included usage-limit pauses and used a different Python version (3.10.22 vs 3.11.17).",
+  "No figure was produced: matplotlib is not available in this environment and tables suffice."
+ ]
+}

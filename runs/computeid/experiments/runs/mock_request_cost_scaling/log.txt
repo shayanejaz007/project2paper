@@ -1,0 +1,18 @@
+delay=0ms N=1 reqs=[1, 1, 1, 1, 1] wall_ms median=1.30 min=1.22 max=1.48 per_req=1.295
+delay=0ms N=10 reqs=[10, 10, 10, 10, 10] wall_ms median=12.86 min=12.58 max=13.27 per_req=1.286
+delay=0ms N=50 reqs=[50, 50, 50, 50, 50] wall_ms median=67.20 min=60.56 max=87.46 per_req=1.344
+delay=0ms N=100 reqs=[100, 100, 100, 100, 100] wall_ms median=125.66 min=119.69 max=140.54 per_req=1.257
+delay=0ms N=200 reqs=[200, 200, 200, 200, 200] wall_ms median=245.44 min=241.43 max=250.36 per_req=1.227
+delay=5ms N=1 reqs=[1, 1, 1, 1, 1] wall_ms median=6.96 min=6.75 max=7.11 per_req=6.963
+delay=5ms N=10 reqs=[10, 10, 10, 10, 10] wall_ms median=69.06 min=67.99 max=69.52 per_req=6.906
+delay=5ms N=50 reqs=[50, 50, 50, 50, 50] wall_ms median=343.84 min=340.61 max=351.06 per_req=6.877
+delay=5ms N=100 reqs=[100, 100, 100, 100, 100] wall_ms median=693.99 min=691.57 max=701.99 per_req=6.940
+delay=5ms N=200 reqs=[200, 200, 200, 200, 200] wall_ms median=1385.24 min=1381.66 max=1411.14 per_req=6.926
+baseline delay=0ms requests.get: median=3.501 min=2.573 max=4.619 ms/call
+baseline delay=0ms Session.get: median=1.210 min=1.195 max=1.219 ms/call
+baseline delay=0ms client.verify_agent: median=1.226 min=1.198 max=1.291 ms/call
+overhead vs requests.get: -2.274991500089527 vs Session.get: 0.01610499995877035
+baseline delay=5ms requests.get: median=10.677 min=10.119 max=12.877 ms/call
+baseline delay=5ms Session.get: median=6.961 min=6.925 max=7.076 ms/call
+baseline delay=5ms client.verify_agent: median=6.946 min=6.875 max=7.004 ms/call
+overhead vs requests.get: -3.7310770000476623 vs Session.get: -0.014517000017804094

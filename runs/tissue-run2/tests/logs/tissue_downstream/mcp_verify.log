@@ -1,0 +1,209 @@
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│                                                                             │
+│                        ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                        █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                             │
+│                                                                             │
+│                                                                             │
+│                                FastMCP 4.0.3                                │
+│                            https://gofastmcp.com                            │
+│                                                                             │
+│                 🖥  Server:      tissue_downstream, 4.0.3                    │
+│                 🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         🎉 Update available: 4.2.0                          │
+│                     Run: pip install --upgrade fastmcp                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+[11/17/26 01:20:19] INFO     Starting MCP server               transport.py:242
+                             'tissue_downstream' with                          
+                             transport 'stdio'                                 
+C:\Users\tariq\Downloads\project2paper-1.0.0\project2paper\runs\tissue-run2\TISSUE-env\lib\site-packages\llvmlite\binding\ffi.py:175: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[11/17/26 01:20:33] Error calling tool 'tissue_test_multiple_imputation'       
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\server\server.py:1492 in call_tool                   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\base.py:440 in _run                            │
+                    │                                                         │
+                    │                 ... 8 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\function_tool.py:89 in wrapper                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:75  │
+                    │ in tissue_test_multiple_imputation                      │
+                    │                                                         │
+                    │    72 │   │   g1, g2 = type(obs_vals.iloc[0])(group1),  │
+                    │    73 │   for g in (g1, g2):                            │
+                    │    74 │   │   if not (obs_vals == g).any():             │
+                    │ >  75 │   │   │   raise ValueError(f"group '{g}' not fo │
+                    │    76 │   np.random.seed(seed)                          │
+                    │    77 │   keys = multiple_imputation_testing(adata, pre │
+                    │       condition=condition, test=test,                   │
+                    │    78 │   │   │   │   │   │   │   │   │      n_imputati │
+                    │       group2=g2,                                        │
+                    └─────────────────────────────────────────────────────────┘
+                    ValueError: group 'Z' not found in adata.obs['condition']  
+[11/17/26 01:20:34] Error calling tool 'tissue_test_multiple_imputation'       
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\server\server.py:1492 in call_tool                   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\base.py:440 in _run                            │
+                    │                                                         │
+                    │                 ... 8 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\function_tool.py:89 in wrapper                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:68  │
+                    │ in tissue_test_multiple_imputation                      │
+                    │                                                         │
+                    │    65 │   adata = _read(adata_path)                     │
+                    │    66 │   pred = _check_obsm(adata, imp_method)         │
+                    │    67 │   if condition not in adata.obs:                │
+                    │ >  68 │   │   raise ValueError(f"condition '{condition} │
+                    │    69 │   obs_vals = adata.obs[condition]               │
+                    │    70 │   g1, g2 = group1, group2                       │
+                    │    71 │   if pd.api.types.is_numeric_dtype(obs_vals.dty │
+                    └─────────────────────────────────────────────────────────┘
+                    ValueError: condition 'nope' not in adata.obs              
+[11/17/26 01:20:36] Error calling tool 'tissue_detect_uncertain_cells'         
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\server\server.py:1492 in call_tool                   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\base.py:440 in _run                            │
+                    │                                                         │
+                    │                 ... 9 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:111 │
+                    │  in tissue_detect_uncertain_cells                       │
+                    │                                                         │
+                    │   108 │   pred = _check_obsm(adata, imp_method)         │
+                    │   109 │   X = adata.obsm[pred + "_hi"].values - adata.o │
+                    │   110 │   keep = np.asarray(detect_uncertain_cells(X, p │
+                    │ > 111 │   │   │   │   │   │   │   │   │   │   │    stra │
+                    │       stratification_column)))                          │
+                    │   112 │   out = _new_dir(output_dir, "tissue_detect_")  │
+                    │   113 │   mask = np.zeros(adata.n_obs, dtype=bool)      │
+                    │   114 │   mask[keep] = True                             │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:43  │
+                    │ in _strat                                               │
+                    │                                                         │
+                    │    40 │   if col is None:                               │
+                    │    41 │   │   return None                               │
+                    │    42 │   if col not in adata.obs:                      │
+                    │ >  43 │   │   raise ValueError(f"stratification column  │
+                    │    44 │   return adata.obs[col].values                  │
+                    │    45                                                   │
+                    │    46                                                   │
+                    └─────────────────────────────────────────────────────────┘
+                    ValueError: stratification column 'nope' not in adata.obs  
+[11/17/26 01:20:38] Error calling tool 'tissue_compute_filtered_pca'           
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\server\server.py:1492 in call_tool                   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\base.py:440 in _run                            │
+                    │                                                         │
+                    │                 ... 9 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:143 │
+                    │  in tissue_compute_filtered_pca                         │
+                    │                                                         │
+                    │   140 │   from tissue.downstream import filtered_PCA    │
+                    │   141 │                                                 │
+                    │   142 │   adata = _read(adata_path)                     │
+                    │ > 143 │   pred = _check_obsm(adata, imp_method)         │
+                    │   144 │   keep = np.asarray(filtered_PCA(adata, imp_met │
+                    │       proportion=_proportion(proportion),               │
+                    │   145 │   │   │   │   │   │   │   │      stratification │
+                    │   146 │   │   │   │   │   │   │   │      n_components=n │
+                    │       normalize=normalize,                              │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:31  │
+                    │ in _check_obsm                                          │
+                    │                                                         │
+                    │    28 │   pred = f"{imp_method}_predicted_expression"   │
+                    │    29 │   for k in (pred, pred + "_lo", pred + "_hi"):  │
+                    │    30 │   │   if k not in adata.obsm:                   │
+                    │ >  31 │   │   │   raise ValueError(f"adata.obsm['{k}']  │
+                    │       calibration first")                               │
+                    │    32 │   return pred                                   │
+                    │    33                                                   │
+                    │    34                                                   │
+                    └─────────────────────────────────────────────────────────┘
+                    ValueError: adata.obsm['knn_predicted_expression'] missing;
+                    run prediction and interval calibration first              
+[11/17/26 01:20:40] Error calling tool 'tissue_compute_weighted_pca'           
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\server\server.py:1492 in call_tool                   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\TISSUE-env\lib\site-packages\fastm │
+                    │ cp\tools\base.py:440 in _run                            │
+                    │                                                         │
+                    │                 ... 9 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:183 │
+                    │  in tissue_compute_weighted_pca                         │
+                    │                                                         │
+                    │   180 │   from tissue.downstream import weighted_PCA    │
+                    │   181 │                                                 │
+                    │   182 │   adata = _read(adata_path)                     │
+                    │ > 183 │   pred = _check_obsm(adata, imp_method)         │
+                    │   184 │   weights = weighted_PCA(adata, imp_method, pca │
+                    │       weighting=weighting,                              │
+                    │   185 │   │   │   │   │   │      n_components=n_compone │
+                    │       log_transform=log_transform,                      │
+                    │   186 │   │   │   │   │   │      return_weights=True)   │
+                    │                                                         │
+                    │ C:\Users\tariq\Downloads\project2paper-1.0.0\project2pa │
+                    │ per\runs\tissue-run2\src\tools\tissue_downstream.py:31  │
+                    │ in _check_obsm                                          │
+                    │                                                         │
+                    │    28 │   pred = f"{imp_method}_predicted_expression"   │
+                    │    29 │   for k in (pred, pred + "_lo", pred + "_hi"):  │
+                    │    30 │   │   if k not in adata.obsm:                   │
+                    │ >  31 │   │   │   raise ValueError(f"adata.obsm['{k}']  │
+                    │       calibration first")                               │
+                    │    32 │   return pred                                   │
+                    │    33                                                   │
+                    │    34                                                   │
+                    └─────────────────────────────────────────────────────────┘
+                    ValueError: adata.obsm['knn_predicted_expression'] missing;
+                    run prediction and interval calibration first              
+{"success": true, "mode": "calls", "cases_checked": 13, "report": "tests\\results\\tissue_downstream\\mcp_report.json"}

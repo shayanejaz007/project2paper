@@ -1,0 +1,5 @@
+{"section":"method","actions":[
+{"issue":"Tangram and gimVI reason not recorded","action":"fixed","detail":"Reworded to deliberately not installed, so not validated; reason removed."},
+{"issue":"environment step instruction wording not in evidence","action":"fixed","detail":"Now states the fixed step installed wpca, harmonypy, spatialde."},
+{"issue":"workflow description generic; numerical comparison scope only in Limitations","action":"fixed","detail":"Added a stage/runner/validator table, stated in the method that the numerical comparison covers only predict and calibrate tools, named the weighted-PCA tool, and clarified what the integrity check can catch. The other tool names and acceptance cases are not in the recorded evidence and are not listed."}
+]}

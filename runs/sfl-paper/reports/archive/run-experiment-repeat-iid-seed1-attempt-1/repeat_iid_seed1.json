@@ -1,0 +1,1 @@
+{"id":"repeat_iid_seed1","status":"blocked","reason":"experiments/code/sfl_harness.py does not exist (experiments/code holds only partition_stats.py) and I may not write outside my run folder; torch is not installed in the Python environment (no CUDA PyTorch, torch.cuda.is_available() unconfirmed). No training was run and no result.json was written."}
