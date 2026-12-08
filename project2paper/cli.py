@@ -341,6 +341,31 @@ def cmd_status(args):
         print(f"\ncompletion evidence recorded at {st['completion']['finished_at']}")
 
 
+def _paper_checks(run_dir: str, *commands: str) -> int:
+    """Run project2paper's checker (presets/project2paper/scripts/p2p.py) inside a run folder."""
+    import subprocess
+    root = Path(run_dir)
+    if not (root / "experiments").is_dir() and not (root / "paper").is_dir():
+        raise SystemExit(f"{root} is not a project2paper run folder")
+    script = Path(__file__).resolve().parent.parent / "presets" / "project2paper" / "scripts" / "p2p.py"
+    worst = 0
+    for cmd in commands:
+        rc = subprocess.run([sys.executable, str(script), cmd], cwd=root,
+                            env={**os.environ, "PYTHONUTF8": "1"}).returncode
+        worst = worst or rc
+    return worst
+
+
+def cmd_results(args):
+    """The experiments' results and findings, as the author reviews them."""
+    sys.exit(_paper_checks(args.project, "results-show"))
+
+
+def cmd_check(args):
+    """Re-check a finished paper: every number traces to a recorded result, every citation is real."""
+    sys.exit(_paper_checks(args.project, "numbers", "cite-check"))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="project2paper", description="A team of AI agents writes a well-cited "
                                  "research paper about your project (Paper2Agent architecture). The default "
@@ -400,6 +425,14 @@ def main(argv=None):
     p.add_argument("--project", "-p", required=True)
     p.add_argument("--ledger", default="reports/agent-runs.json")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("results", help="show a paper run's experiment results and findings")
+    p.add_argument("--project", "-p", required=True, help="run folder")
+    p.set_defaults(func=cmd_results)
+
+    p = sub.add_parser("check", help="re-check a paper: every number and citation against the evidence")
+    p.add_argument("--project", "-p", required=True, help="run folder")
+    p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("agents", help="list agents defined in a workflow")
     p.add_argument("workflow", nargs="?", default="project2paper", help="default: project2paper")

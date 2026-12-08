@@ -26,14 +26,30 @@ Enterprise).
    project2paper never sees your password: it runs agents through the Claude Code on your machine, which
    uses your own sign-in and your own plan's usage limits. Each person signs in with their own account.
    (An Anthropic API key or OpenRouter works too: see [Connect a model](#connect-a-model).)
-4. **Write a paper.** The bundled sample needs no web search:
+4. **Write a paper.** The settings in `examples\sfl-demo.yaml` point at the split federated learning
+   repository (3 short experiments, at most $8):
    ```powershell
-   .\p2p.ps1 run -p runs/sample --set project=examples/sample-project `
-       --set bib=examples/sample-project/refs.bib --set lit_search=off --max-usd 5
+   .\p2p.ps1 plan --config examples\sfl-demo.yaml     # what will run, and the estimate
+   .\p2p.ps1 run --config examples\sfl-demo.yaml      # run it
    ```
-   Or give it a GitHub URL, for example a repository from
-   [submission/sample_repos.txt](submission/sample_repos.txt). The run stops to ask for your approval of
-   the experiment plan and of the results; the paper ends up in `runs/<name>/paper/main.pdf`.
+   The run stops twice and asks you: first to approve the experiment plan (nothing runs before that),
+   then to approve the results (before any section is written). Press `Ctrl+C` to stop at any time; the
+   same command resumes. The paper ends up in `runs/demo-sfl/paper/main.pdf`. To use your own repository,
+   copy the settings file and change `project:`; more examples are in
+   [submission/sample_repos.txt](submission/sample_repos.txt).
+
+### Everyday commands
+
+```powershell
+.\p2p.ps1 status -p runs/sfl-paper                 # the ledger: every agent attempt and its cost
+.\p2p.ps1 results -p runs/sfl-paper                # the experiments' results and findings
+.\p2p.ps1 check -p runs/sfl-paper                  # re-check every number and citation in the paper
+.\p2p.ps1 approve -p runs/demo-sfl                 # what a run is waiting for you to approve
+.venv\Scripts\python validation\sfl_rerun.py       # re-run the training, compare with the saved log
+```
+
+`runs/sfl-paper` is the finished split federated learning run (11 experiments, paper in
+`submission/03_split_federated_learning_paper.pdf`).
 
 A team of AI agents writes a research paper about your project: they study the code, find and read the
 related literature, run the experiments, write each section, review each other's work, and build the

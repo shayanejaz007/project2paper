@@ -1,0 +1,15 @@
+# Settings for a short project2paper run on the split federated learning repository.
+#
+#   .\p2p.ps1 plan --config examples\sfl-demo.yaml
+#   .\p2p.ps1 run --config examples\sfl-demo.yaml
+#
+# The full run in runs/sfl-paper used 12 experiments of 30 minutes; this one plans at most 3 of 10.
+output_dir: runs/demo-sfl
+max_usd: 8
+verbose: true
+set:
+  project: https://github.com/TIANGeng708/Convergence-Analysis-of-Split-Federated-Learning-on-Heterogeneous-Data
+  experiments: run
+  max_experiments: 3
+  experiment_minutes: 10
+  authors: Your Name

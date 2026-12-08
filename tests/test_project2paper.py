@@ -450,6 +450,12 @@ def test_nothing_runs_before_the_plan_is_approved(tmp_path):
     assert "## Author approvals" in report and "experiment plan: approved by author" in report
     assert "results and findings: approved by author" in report and "(checked the logs)" in report
 
+    # the short inspection commands work on a finished run
+    for sub in ("results", "check"):
+        with pytest.raises(SystemExit) as e:
+            cli.main([sub, "-p", str(proj)])
+        assert e.value.code == 0, sub
+
 
 def test_requested_changes_go_back_to_the_planner(tmp_path):
     proj = tmp_path / "paper-run"

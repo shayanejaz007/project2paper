@@ -52,7 +52,8 @@ SECRET = re.compile(r"(sk-ant-[A-Za-z0-9_-]{20,}|sk-or-v1-[A-Za-z0-9]{20,}|sk-pr
 
 
 # regenerated each time the verifier's tests run (1.7 GB of .h5ad files); the test code and logs are kept
-SKIP_PREFIX = ("runs/tissue-run2/tests/results/", "runs/tissue/tests/results/")
+SKIP_PREFIX = ("runs/tissue-run2/tests/results/", "runs/tissue/tests/results/",
+               "runs/sfl-paper/experiments/data/")  # CIFAR-10; torchvision downloads it again when needed
 
 
 def wanted(p: Path) -> bool:
