@@ -157,12 +157,3 @@ cd report; tectonic tissue_report.tex                                   # or: la
 - applies the documented 67%→77% label correction, with a footnote.
 
 Then run the report check from step 4 again.
-
-## Building the submission ZIP
-
-```bash
-.venv/Scripts/python make_submission.py      # dist/project2paper-tissue-submission.zip
-```
-
-The ZIP leaves out virtual environments, cloned repositories and `.env`, and the build stops if any file
-looks like it contains a credential.

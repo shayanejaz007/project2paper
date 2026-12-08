@@ -14,7 +14,6 @@ Every paper produced in this project, as PDF.
 | Path | What it is |
 |---|---|
 | `inputs/split_federated_learning_repo/` | The split federated learning repository the instructor provided, unmodified, at commit `332a88f` (see its `SOURCE.md`). Input of paper 03. |
-| `inputs/TISSUE_paper_Sun2024_preprint.pdf` (pending) | The TISSUE paper PDF, not added yet. |
 | `inputs/TISSUE_paper.md` | Citation, DOI, preprint link, code repository and commit of TISSUE. |
 
 `sample_repos.txt` lists the GitHub repositories these papers were made from, with the commits and the exact commands to run project2paper on each.

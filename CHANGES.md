@@ -94,4 +94,4 @@ existed then failed in that setting.
 |---|---|
 | `validation/` | Direct run, three-way comparison, negative control, report-number check, pinned requirements |
 | `report/` | `build_report.py` and the final report |
-| `REPRODUCE.md`, `PROJECT_SUMMARY.md`, `make_submission.py` | Instructions, summary and packaging |
+| `REPRODUCE.md`, `PROJECT_SUMMARY.md` | Instructions and summary |

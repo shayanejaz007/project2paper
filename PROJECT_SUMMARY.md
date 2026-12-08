@@ -200,17 +200,10 @@ CIFAR-10 with ResNet18):
   - testing Tangram and gimVI;
   - a Linux re-run of the fixed engine (the tests were run on Windows only for this project).
 
-## Demo outline (about 12 minutes)
+## Demo video
 
-1. **Problem and example (1 min):** the TISSUE repository, commit, data, question and expected outputs.
-2. **Architecture (2 min):** the stages of `workflows/paper2mcp.yaml`, ownership, the ledger, and what is
-   reused from Paper2Agent versus my own work.
-3. **Live execution (2 min):** `plan`, then start `run paper2mcp` on TISSUE, stop it, and resume it.
-4. **Completed run (1.5 min):** the ledger of run 2, its logs and intermediate files; run 1 fails and run 2
-   passes `verify_workflow`.
-5. **Validation (2 min):** `compare_runs.py` prints `VALIDATION PASSED`; `check_report_numbers.py` and the
-   67%/77% error it caught.
-6. **Final output (1.5 min):** the TISSUE report's sections, table and figure.
-7. **Second repository and approvals (1.5 min):** the split federated learning paper's tests, and the
-   approval prompt.
-8. **Limits (0.5 min):** the limitations and unfinished work above.
+The recorded demo is on Google Drive: https://drive.google.com/drive/folders/1V2JnqHVqBzdF90LszNM9l7PO-WVDxUUJ?usp=sharing
+
+It runs project2paper on the split federated learning repository (`examples/sfl-demo.yaml`): the plan and
+cost estimate, the run and its stages, the ledger and checks, and the finished paper
+(`submission/03_split_federated_learning_paper.pdf`).

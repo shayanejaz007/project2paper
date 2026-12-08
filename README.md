@@ -1,6 +1,7 @@
 # project2paper
 
-
+**Demo video:** [recorded demo on Google Drive](https://drive.google.com/drive/folders/1V2JnqHVqBzdF90LszNM9l7PO-WVDxUUJ?usp=sharing). It shows project2paper writing a paper
+about the split federated learning repository, from `plan` to the finished PDF.
 
 ## Quick start after cloning (sign in with your own Claude account)
 
